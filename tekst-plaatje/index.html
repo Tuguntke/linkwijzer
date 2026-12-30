@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tekst-Plaatje Maker</title>
+<meta name="description" content="Zet een tekst om in een tekst-plaatje voor Signal of WhatsApp.">
+<meta name="theme-color" content="#1F2A44">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Tekst-Plaatje">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0BAMAAADP4xsBAAAAMFBMVEX////+///9/v/8/f/7/P/m7v24zflql/I0ce0ube0tbO0ta+0sa+0ra+0mZ+wdYeyjpOCzAAADpUlEQVR42u2bT2gUVxzHPzOzm4CQ7UsX7Em7TUAsFLo6SitSrU2JHs0hiBehl3i0XhrxKF4UBMFbSqG9eDBVlB56qLa9tFTM2hUFEZN1WT1UYptJFRWbmechf3Z2d2bzZv9AMb85vX2/9z7zm9/M9zfvz441RbcOG0ELWtCCFrSgBS1oQQta0J06UvGm4M9qeVCFLYVq0cnH9rfiZwX/hnr944UtA6Hzl1tA677L1R/p3eHL+Tl01Z+2EJBg4/FguayOFKuXoDN/VE96cL/Xym2s2nJ1llycQZ5rQf+Pc4ilYKGuxlsp+TWGfmDOHK3nwN9QU+NVbX3RBqMcUvnRA/RFvVIzirX3QwBu/+5xv7hi2J4D2JHJm3o9e7muYpL03qXif5Nhw40bAO9njANif1YG/SCURi07ZCuFWuYAleA2BqW6NFyynRVbUKppGYsWybypQp/xIh+bJwVc/i4/j8T4BdcAHQwrfojo/RX60rubhr2jEbb+Ma6p1dF3vvegITEE9mGsE7/9VMZrHHl4dw9zsrJ6Drl962xM8Hqeno+1pR89NIi1M+TNRKQz17LRztD8k3K0zeQ2+n4hyq9CygZ/JnIgVqjmAZHMWkbr7qF7v1Cdmcs0av0Yj7uEfnWqUzOwxuDtmV8odgcdXJPnWtCCFrSgBd3mCyyV+ny6nIyyTZmNVBeuJnZwirQJWveOc6+YyG11QEVEthH9wYhiJKHXm780msvYF3iWNCBzp5Vr8oS47nuJg511RTJrap3PGcyCvmnQ38knXHvyjceki9PXnebo9WOA/iZYHT2cA1DKeBtiUIF+mVlYlZzb9R3A9Lyx1xcAfcgkIK8mAFzzgLiAbxRra8gTyazVTUFyQdOtuYE20NPNu5YAPmoNPQow+2tcz5GWvXYeukBPxYueljv2uW+BlNeK189GgUol/lU72nSDoxlal4BHTVYDSks7OC3Eur85mn5R4xrPIYvnfntgWdQ12cO220aHt/prskdPu+iNf40DXC+GVJf/+C3AqrSJzhxQwLp9NfOLd44A3FTtoa37ZWB3Xe3XKm6EkCTW2SwE9f5l8yIZEXpts22LwnT2dBy9vCLgX42dBLSGtr1xgOCMTh8F0Ea7EZbR1xDWVoDnfbr3BcBspXMB0ROA/gT04yvN/6KVPNYuS3K3XJGMCD322IrTLfQUvV1CW2PYVoLmCT57srcQ/KK6gvaLhhJPjhbJCFrQgha0oAUtaEELuu54DXY58Ukr+gXhAAAAAElFTkSuQmCC">
+<style>
+:root{
+  --inkt:#1F2A44; --zacht:#55607A; --lijn:#D5DBE7; --vlak:#FFFFFF; --grond:#EEF1F7;
+  --blauw:#2C6BED; --blauw-diep:#1E50BC; --blauw-licht:#E6EEFD; --groen:#17693F; --oker:#7A4B00; --oker-licht:#FFF3DC;
+  --mono:'Roboto Mono','Courier New',monospace;
+}
+*{box-sizing:border-box}
+html{overflow-anchor:none;-webkit-text-size-adjust:100%;color-scheme:light}
+body{margin:0;background:var(--grond);color:var(--inkt);font:16px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+svg.i{width:24px;height:24px;fill:currentColor;flex:none;display:block}
+:focus-visible{outline:3px solid #F2A93B;outline-offset:2px}
+[hidden]{display:none!important}
+
+header{background:var(--inkt);color:#fff;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
+.kop{max-width:1120px;margin:auto;display:flex;align-items:center;gap:8px}
+h1{font-size:1.15rem;line-height:1.2;margin:0;flex:1;font-weight:700}
+.kopknop{min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #6C7896;background:transparent;color:#fff;border-radius:10px;padding:0 9px;font-weight:600}
+.kopknop:hover{background:#33405F}
+.kopknop span{display:none}
+
+main{max-width:1120px;margin:auto;padding:12px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.kaart{background:var(--vlak);border:1px solid var(--lijn);border-radius:14px;padding:14px;min-width:0}
+h2{font-size:1rem;margin:0 0 10px}
+
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+#tab4{grid-column:1/-1}
+.tab,.voorkeur{min-height:44px;border:1px solid var(--lijn);background:#fff;border-radius:10px;font-weight:600;padding:4px 6px;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.15}
+.tab[aria-selected=true],.voorkeur[aria-pressed=true]{background:var(--inkt);border-color:var(--inkt);color:#fff}
+.vormen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vorm{border:2px solid var(--lijn);background:#fff;border-radius:12px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8125rem;font-weight:600;min-height:84px;justify-content:space-between}
+.vorm svg{width:44px;height:48px;fill:var(--inkt)}
+.vorm:hover{border-color:#9FB0D0}
+.vorm[aria-pressed=true]{border-color:var(--blauw);background:var(--blauw-licht);color:var(--blauw-diep)}
+.vorm[aria-pressed=true] svg{fill:var(--blauw)}
+
+.balk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.groep{display:flex;border:1px solid var(--lijn);border-radius:10px;overflow:hidden}
+.groep button{border:0;background:#fff;min-height:44px;padding:0 12px;display:flex;align-items:center;gap:6px;font-weight:600}
+.groep button[aria-pressed=true]{background:var(--inkt);color:#fff}
+.groep button:focus-visible{outline-offset:-3px}
+.knop{min-height:44px;border:1px solid var(--lijn);background:#fff;border-radius:10px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.knop:hover{border-color:#9FB0D0}
+.knop[aria-pressed=true]{background:var(--blauw-licht);border-color:var(--blauw);color:var(--blauw-diep)}
+.knop[aria-pressed=false]{color:var(--zacht)}
+#raster{position:relative;display:grid;gap:1px;background:var(--lijn);border:1px solid var(--lijn);border-radius:6px;overflow:hidden;max-width:380px;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+#raster i{aspect-ratio:1/2;background:#fff;pointer-events:none}
+#raster i.mid{background:#F1F4FA}
+#raster i.aan{background:var(--blauw)}
+#raster:focus-visible i.cursor{box-shadow:inset 0 0 0 3px #F2A93B}
+.grootte{border-top:1px solid var(--lijn);margin-top:12px;padding-top:12px}
+.zoekveld{position:relative;margin-bottom:10px}
+.zoekveld label{display:block;font-weight:600;margin-bottom:6px}
+.zoekveld svg{position:absolute;left:10px;bottom:12px;color:var(--zacht)}
+.zoekveld input{width:100%;height:48px;border:1px solid #8D99B3;border-radius:10px;padding:0 10px 0 42px;background:#fff}
+.vorm span{max-width:100%;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2;overflow-wrap:break-word;hyphens:auto;text-align:center;padding:0 2px}
+#dingen{margin-top:8px}
+.uitleg{font-size:.875rem;color:var(--zacht);margin:8px 0 0}
+
+.chat{background:#DFE5F0;border-radius:12px;padding:12px;display:flex;justify-content:flex-end;min-width:0}
+.bubbel{background:var(--blauw);color:#fff;border-radius:18px 18px 4px 18px;padding:10px 12px;max-width:100%;min-width:0}
+#uit{margin:0;font-family:var(--mono);white-space:pre;line-height:1.25;font-size:14px;font-variant-ligatures:none;font-kerning:none;letter-spacing:0;min-height:1.25em}
+.status{font-size:.875rem;color:var(--zacht);margin:10px 0 0}
+.melding{display:flex;gap:8px;align-items:flex-start;background:var(--oker-licht);color:var(--oker);border-radius:10px;padding:8px 10px;font-size:.875rem;margin:8px 0 0}
+.melding svg{width:20px;height:20px}
+.tip{display:flex;gap:8px;font-size:.875rem;color:var(--zacht);margin:10px 0 0}
+.tip svg{width:20px;height:20px}
+.tip b{color:var(--inkt)}
+
+.kopieerbalk{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(255,255,255,.96);border-top:1px solid var(--lijn);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}
+#kopieer{flex:1;min-height:52px;border:0;border-radius:12px;background:var(--blauw);color:#fff;font-weight:700;font-size:1.0625rem;display:flex;align-items:center;justify-content:center;gap:8px}
+#kopieer:hover{background:var(--blauw-diep)}
+#kopieer.ok{background:var(--groen)}
+
+textarea{width:100%;min-height:132px;border:1px solid #8D99B3;border-radius:10px;padding:10px;resize:vertical;background:#fff;display:block}
+.veldkop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.veldkop h2{margin:0}
+.icoonknop{width:44px;height:44px;border:0;background:transparent;border-radius:10px;display:grid;place-items:center;color:var(--zacht);flex:none}
+.icoonknop:hover{background:var(--grond);color:var(--inkt)}
+.rij{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600}
+output{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blauw);display:block}
+.voorkeuren{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.voorkeur{font-size:.9375rem}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vink{display:flex;gap:10px;align-items:center;min-height:44px;font-size:.9375rem;margin-top:4px}
+.vink input{width:22px;height:22px;accent-color:var(--blauw);flex:none;margin:0}
+
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);color:var(--inkt);overflow:auto}
+dialog::backdrop{background:rgba(20,28,48,.6)}
+.dkop{position:sticky;top:0;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 16px;border-bottom:1px solid var(--lijn)}
+.dlijf{overflow-wrap:anywhere;padding:14px 16px 18px}
+.dlijf h3{font-size:1rem;margin:16px 0 4px}
+.dlijf ol{margin:0;padding-left:22px}
+.dlijf li{margin:3px 0}
+.dlijf p{margin:0 0 4px}
+.dlijf a{color:var(--blauw-diep)}
+
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--inkt);color:#fff;border-radius:12px;padding:4px 6px 4px 16px;display:flex;align-items:center;gap:8px;z-index:9;min-height:52px;max-width:calc(100vw - 24px);width:max-content}
+#toast button{white-space:nowrap;color:#fff;background:transparent;border:0;min-height:44px;padding:0 10px;font-weight:700;display:flex;gap:6px;align-items:center}
+
+@media (min-width:480px){.tabs{grid-template-columns:repeat(4,auto)}}
+@media (min-width:600px){.kopknop{padding:0 14px}.kopknop span{display:inline}h1{font-size:1.3rem}}
+@media (min-width:900px){
+  body{padding-bottom:0}
+  main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:20px 16px;align-items:start}
+  .links,.rechts{display:grid;gap:16px;min-width:0}
+  .rechts{position:sticky;top:16px}
+  .kopieerbalk{position:static;padding:12px 0 0;border:0;background:none}
+  #toast{bottom:24px}
+}
+@media (max-width:899px){
+  .links,.rechts{display:contents}
+  #k-vorm{order:1}#k-beeld{order:2}#k-tekst{order:3}#k-inst{order:4}
+}
+@media (prefers-reduced-motion:no-preference){.vorm,.tab,.knop,#kopieer{transition:background-color .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<header><div class="kop">
+  <h1>Tekst-Plaatje Maker</h1>
+  <button class="kopknop" id="download" aria-label="Download HTML" title="Download HTML"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-313 287-506l43-43 120 120v-371h60v371l120-120 43 43-193 193ZM220-160q-24 0-42-18t-18-42v-143h60v143h520v-143h60v143q0 24-18 42t-42 18H220Z"></path></svg><span>Download HTML</span></button>
+  <button class="kopknop" id="installeer" aria-label="Installeer App" title="Installeer App"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M260-40q-24.75 0-42.37-17.63Q200-75.25 200-100v-760q0-24 18-42t42-18h438q24.75 0 42.38 17.62Q758-884.75 758-860v150q18 3 30 16.95 12 13.96 12 31.63V-587q0 19-12 33t-30 17v437q0 24.75-17.62 42.37Q722.75-40 698-40H260Zm0-60h438v-760H260v760Zm0 0v-760 760Zm220-218 155-155-43-43-82 82v-194h-60v194l-82-82-43 43 155 155Z"></path></svg><span>Installeer App</span></button>
+</div></header>
+
+<main>
+  <div class="links">
+    <section class="kaart" id="k-vorm" aria-label="Vorm kiezen">
+      <div class="tabs" role="tablist" aria-label="Vormen"></div>
+      <div id="paneel" role="tabpanel">
+        <div class="vormen" id="vast"></div>
+        <div id="noem" hidden>
+          <div class="zoekveld"><label for="zoek">Noem een voorwerp</label><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z"></path></svg>
+            <input id="zoek" type="text" enterkeyhint="search" autocomplete="off" autocapitalize="none" placeholder="Bijvoorbeeld: racefiets"></div>
+          <p class="uitleg" id="zoekinfo" role="status" style="margin:0"></p>
+          <div class="vormen" id="dingen"></div>
+          <label class="vink"><input type="checkbox" id="details"><span>Details tonen, zoals ogen en ramen</span></label>
+        </div>
+        <div id="teken" hidden>
+          <div class="balk">
+            <div class="groep" role="group" aria-label="Gereedschap">
+              <button id="pen" aria-pressed="true"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M180-180h44l472-471-44-44-472 471v44Zm-60 60v-128l575-574q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L248-120H120Zm659-617-41-41 41 41Zm-105 64-22-22 44 44-22-22Z"></path></svg>Teken</button>
+              <button id="gum" aria-pressed="false"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M678-220h203v60H618l60-60Zm-499 60-81-84q-18-17-17.5-41.5T97-327l458-498q16-17 40.57-17 24.56 0 41.43 17l205 215q17 17 18 42t-16 42L503-160H179Zm301-60 324-352-207-217-455 503 64 66h274Zm0-260Z"></path></svg>Gum</button>
+            </div>
+            <button class="knop" id="spiegel" aria-pressed="true"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M349-120H180q-24.75 0-42.37-17.63Q120-155.25 120-180v-600q0-24.75 17.63-42.38Q155.25-840 180-840h169v60H180v600h169v60Zm103 80v-880h60v880h-60Zm163-80v-60h60v60h-60Zm0-660v-60h60v60h-60Zm165 660v-60h60q0 25-17.62 42.5Q804.75-120 780-120Zm0-165v-60h60v60h-60Zm0-165v-60h60v60h-60Zm0-165v-60h60v60h-60Zm0-165v-60q24.75 0 42.38 17.62Q840-804.75 840-780h-60Z"></path></svg>Spiegeling: <span>aan</span></button>
+            <button class="knop" id="wis"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M261-120q-24.75 0-42.37-17.63Q201-155.25 201-180v-570h-41v-60h188v-30h264v30h188v60h-41v570q0 24-18 42t-42 18H261Zm438-630H261v570h438v-570ZM367-266h60v-399h-60v399Zm166 0h60v-399h-60v399ZM261-750v570-570Z"></path></svg>Wissen</button>
+          </div>
+          <div id="raster" tabindex="0" role="application" aria-label="Tekenraster. Pijltjes verplaatsen de cursor, spatie zet een vakje aan of uit."></div>
+          <p class="uitleg">Blauwe vakjes blijven leeg in je bericht.</p>
+        </div>
+      </div>
+      <div class="grootte">
+        <div class="rij"><label for="pct">Grootte plaatje</label><output id="o-pct" for="pct"></output></div>
+        <input type="range" id="pct" min="50" max="200" step="10">
+        <p class="uitleg" id="pctinfo" style="margin:0" hidden></p>
+      </div>
+    </section>
+
+    <section class="kaart" id="k-tekst">
+      <div class="veldkop"><h2><label for="tekst">Jouw tekst</label></h2>
+        <button class="icoonknop" id="herstel" aria-label="Voorbeeldtekst terugzetten" title="Voorbeeldtekst terugzetten"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M451-122q-123-10-207-101t-84-216q0-77 35.5-145T295-695l43 43q-56 33-87 90.5T220-439q0 100 66 173t165 84v60Zm60 0v-60q100-12 165-84.5T741-439q0-109-75.5-184.5T481-699h-20l60 60-43 43-133-133 133-133 43 43-60 60h20q134 0 227 93.5T801-439q0 125-83.5 216T511-122Z"></path></svg></button></div>
+      <textarea id="tekst" spellcheck="false"></textarea>
+    </section>
+
+    <section class="kaart" id="k-inst" aria-label="Instellingen">
+      <div class="rij"><label for="breedte">Regelbreedte</label><output id="o-breedte" for="breedte"></output></div>
+      <input type="range" id="breedte" min="20" max="50" step="1">
+      <div class="voorkeuren" role="group" aria-label="Voorkeurbreedtes">
+        <button class="voorkeur" data-w="27">Signal (27)</button>
+        <button class="voorkeur" data-w="24">WhatsApp (24)</button>
+        <button class="voorkeur" data-w="42">Breed (42)</button>
+      </div>
+      <div class="twee">
+        <div><div class="rij"><label for="boven">Regels boven</label><output id="o-boven" for="boven"></output></div>
+          <input type="range" id="boven" min="0" max="5" step="1"></div>
+        <div><div class="rij"><label for="onder">Regels onder</label><output id="o-onder" for="onder"></output></div>
+          <input type="range" id="onder" min="0" max="5" step="1"></div>
+      </div>
+      <label class="vink"><input type="checkbox" id="wa"><span>WhatsApp-opmaak: zet ``` om de gekopieerde tekst</span></label>
+      <label class="vink"><input type="checkbox" id="scherp"><span>Scherpe vorm: puntjes (·) in plaats van spaties tussen woorden</span></label>
+    </section>
+  </div>
+
+  <div class="rechts">
+    <section class="kaart" id="k-beeld" aria-label="Voorbeeld">
+      <div class="chat"><div class="bubbel"><pre id="uit"></pre></div></div>
+      <p class="melding" id="tekort" role="status" hidden><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M453-280h60v-240h-60v240Zm50.5-323.2q9.5-9.2 9.5-22.8 0-14.45-9.48-24.22-9.48-9.78-23.5-9.78t-23.52 9.78Q447-640.45 447-626q0 13.6 9.48 22.8 9.48 9.2 23.5 9.2t23.52-9.2ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"></path></svg><span></span></p>
+      <p class="melding" id="letop" hidden><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="m40-120 440-760 440 760H40Zm104-60h672L480-760 144-180Zm361.5-65.68q8.5-8.67 8.5-21.5 0-12.82-8.68-21.32-8.67-8.5-21.5-8.5-12.82 0-21.32 8.68-8.5 8.67-8.5 21.5 0 12.82 8.68 21.32 8.67 8.5 21.5 8.5 12.82 0 21.32-8.68ZM454-348h60v-224h-60v224Zm26-122Z"></path></svg><span></span></p>
+      <p class="status" id="status"></p>
+      <p class="tip" id="tip"></p>
+      <div class="kopieerbalk"><button id="kopieer"><span class="ic"></span><span class="tx" aria-live="polite">Kopieer</span></button></div>
+    </section>
+  </div>
+</main>
+
+<dialog id="modal" aria-labelledby="mtitel">
+  <div class="dkop"><h2 id="mtitel" style="margin:0">Installeer als app</h2>
+    <button class="icoonknop" id="sluit" aria-label="Sluiten" title="Sluiten"><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="m249-207-42-42 231-231-231-231 42-42 231 231 231-231 42 42-231 231 231 231-42 42-231-231-231 231Z"></path></svg></button></div>
+  <div class="dlijf">
+    <p id="lokaal" class="melding" style="margin:0 0 10px" hidden><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M453-280h60v-240h-60v240Zm50.5-323.2q9.5-9.2 9.5-22.8 0-14.45-9.48-24.22-9.48-9.78-23.5-9.78t-23.52 9.78Q447-640.45 447-626q0 13.6 9.48 22.8 9.48 9.2 23.5 9.2t23.52-9.2ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"></path></svg><span>Je opent de app nu als los bestand. Zet hem eerst online (stap 1), daarna kan hij op je startscherm.</span></p>
+    <h3>1. Gratis online zetten</h3>
+    <p>Download het bestand met de knop rechtsboven en hernoem het naar <b>index.html</b>.</p>
+    <p><b>Netlify Drop</b></p>
+    <ol>
+      <li>Zet index.html in een lege map.</li>
+      <li>Sleep de map naar <a href="https://app.netlify.com/drop" target="_blank" rel="noopener">app.netlify.com/drop</a>.</li>
+      <li>Claim de site met een gratis account. Zonder claim verdwijnt hij weer.</li>
+    </ol>
+    <p style="margin-top:10px"><b>GitHub Pages</b></p>
+    <ol>
+      <li>Maak op <a href="https://github.com/new" target="_blank" rel="noopener">github.com</a> een openbare repository en upload index.html.</li>
+      <li>Ga naar Settings → Pages en kies bij Branch: main.</li>
+      <li>Open daarna gebruikersnaam.github.io/repositorynaam.</li>
+    </ol>
+    <h3>2. Android (Chrome)</h3>
+    <ol>
+      <li>Open het webadres in Chrome.</li>
+      <li>Tik op de drie puntjes rechtsboven.</li>
+      <li>Kies <b>Toevoegen aan startscherm</b> of <b>App installeren</b>.</li>
+    </ol>
+    <h3>2. iPhone (Safari)</h3>
+    <ol>
+      <li>Open het webadres in Safari.</li>
+      <li>Tik op de deelknop (vierkant met pijl omhoog).</li>
+      <li>Kies <b>Zet op beginscherm</b> en tik op <b>Voeg toe</b>.</li>
+    </ol>
+  </div>
+</dialog>
+<div id="toast" role="status" hidden><span></span><button><svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M259-200v-60h310q70 0 120.5-46.5T740-422q0-69-50.5-115.5T569-584H274l114 114-42 42-186-186 186-186 42 42-114 114h294q95 0 163.5 64T800-422q0 94-68.5 158T568-200H259Z"></path></svg>Ongedaan maken</button></div>
+
+<script>
+// Moet de eerste regel blijven: legt de pagina vast voordat het script iets wijzigt (voor Download HTML).
+const BRON = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+(() => {
+'use strict';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const ICOON = {kopieer:'<svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M300-200q-24 0-42-18t-18-42v-560q0-24 18-42t42-18h440q24 0 42 18t18 42v560q0 24-18 42t-42 18H300Zm0-60h440v-560H300v560ZM180-80q-24 0-42-18t-18-42v-620h60v620h500v60H180Zm120-180v-560 560Z"></path></svg>', ok:'<svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M378-246 154-470l43-43 181 181 384-384 43 43-427 427Z"></path></svg>', info:'<svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M453-280h60v-240h-60v240Zm50.5-323.2q9.5-9.2 9.5-22.8 0-14.45-9.48-24.22-9.48-9.78-23.5-9.78t-23.52 9.78Q447-640.45 447-626q0 13.6 9.48 22.8 9.48 9.2 23.5 9.2t23.52-9.2ZM480.27-80q-82.74 0-155.5-31.5Q252-143 197.5-197.5t-86-127.34Q80-397.68 80-480.5t31.5-155.66Q143-709 197.5-763t127.34-85.5Q397.68-880 480.5-880t155.66 31.5Q709-817 763-763t85.5 127Q880-563 880-480.27q0 82.74-31.5 155.5Q817-252 763-197.68q-54 54.31-127 86Q563-80 480.27-80Zm.23-60Q622-140 721-239.5t99-241Q820-622 721.19-721T480-820q-141 0-240.5 98.81T140-480q0 141 99.5 240.5t241 99.5Zm-.5-340Z"></path></svg>', pen:'<svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M180-180h44l472-471-44-44-472 471v44Zm-60 60v-128l575-574q8-8 19-12.5t23-4.5q11 0 22 4.5t20 12.5l44 44q9 9 13 20t4 22q0 11-4.5 22.5T823-694L248-120H120Zm659-617-41-41 41 41Zm-105 64-22-22 44 44-22-22Z"></path></svg>', zoek:'<svg class="i" viewBox="0 -960 960 960" aria-hidden="true"><path d="M796-121 533-384q-30 26-70 40.5T378-329q-108 0-183-75t-75-181q0-106 75-181t182-75q106 0 180.5 75T632-585q0 43-14 83t-42 75l264 262-44 44ZM377-389q81 0 138-57.5T572-585q0-81-57-138.5T377-781q-82 0-139.5 57.5T180-585q0 81 57.5 138.5T377-389Z"></path></svg>'};
+
+/* ---------- Maskers: '#' = spatie (vorm), '.' = tekst ----------
+   sym(): alleen de linkerhelft inclusief de middelste kolom; de rest wordt gespiegeld. */
+const sym = rijen => rijen.map(r => r + [...r.slice(0, -1)].reverse().join(''));
+const CATEGORIEEN = [
+  {naam:'Kaarten', vormen:[
+    ['Hart', sym(['...####...','.#######..','##########','##########','##########','.#########','...#######','.....#####','.......###','.........#'])],
+    ['Schoppen', sym(['.........#','.......###','.....#####','...#######','.#########','##########','##########','#######.##','..####..##','.......###','.....#####'])],
+    ['Klaver', sym(['......####','.....#####','.....#####','......####','.#####.###','##########','##########','.######.##','..####..##','.......###','.....#####'])],
+    ['Ruiten', sym(['........#','......###','....#####','..#######','#########','..#######','....#####','......###','........#'])]
+  ]},
+  {naam:'Feest & Sfeer', vormen:[
+    ['Kerstboom', sym(['.........#','.......###','.....#####','.......###','.....#####','...#######','.....#####','...#######','.#########','........##','........##'])],
+    ['Ster', sym(['.........#','........##','.......###','##########','..########','....######','....######','...#######','...####...','..###.....'])],
+    ['Maan', ['......#######','..#######....','.######......','######.......','######.......','######.......','.######......','..#######....','......#######']],
+    ['Kroon', sym(['#........#','##......##','###....###','####..####','##########','##########','##########','..........','##########'])],
+    ['Vlinder', sym(['###...##..','#####..##.','#######.##','##########','.#########','...#######','.#########','.######..#','.#####...#','..###.....'])],
+    ['Tulp', sym(['...##...##','...###.###','...#######','...#######','...#######','....######','......####','........##','##......##','####....##','.#####..##','...#######','.....#####'])]
+  ]},
+  {naam:'Symbolen', vormen:[
+    ['Anker', sym(['.......###','......##..','.......###','........##','....######','........##','........##','#.......##','###.....##','.####...##','..########','....######','.......###'])],
+    ['Zeilboot', ['........##.......','........####.....','.....#..#####....','....##..######...','...###..#######..','..####..########.','.#####..#########','.................','#################','.###############.','...###########...']],
+    ['Bliksem', ['......########','.....#######..','....#######...','...#######....','..############','.###########..','.....######...','....#####.....','...####.......','..###.........','.##...........']],
+    ['Koffiekopje', ['....##...##......','...##...##.......','....##...##......','.................','#############....','################.','#############..##','#############..##','################.','.###########.....','...#######.......','.................','#############....']],
+    ['Muzieknoot', ['....#############','....#############','....###.......###','....###.......###','....###.......###','.######....######','#######...#######','.#####.....#####.']],
+    ['Pijl', ['........##.......','........####.....','........######...','###############..','#################','###############..','........######...','........####.....','........##.......']],
+    ['Kruis', sym(['......###','......###','......###','#########','#########','#########','......###','......###','......###'])],
+    ['Smiley', sym(['......####','...#######','.#########','.####..###','#####..###','##########','###..#####','.####.....','...#######','......####'])]
+  ]}
+].map(c => ({naam:c.naam, vormen:c.vormen.map(([naam, m]) => ({naam, m:m.map(r => [...r].map(t => t === '#' ? 1 : 0))}))}));
+
+/* ---------- Kernalgoritme ---------- */
+const normaliseer = t => t.replace(/\s+/g, ' ').trim();
+const segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter('nl', {granularity:'grapheme'}) : null;
+const tekens = t => segmenter ? [...segmenter.segment(t)].map(s => s.segment) : Array.from(t);
+const isSymmetrisch = m => m.every(r => r.every((v, i) => v === r[r.length - 1 - i]));
+
+// Oneven maskers staan bij een even regelbreedte een halve positie scheef.
+// Symmetrische vormen krijgen dan een dubbele middenkolom, zodat ze exact in het midden staan.
+function pasAan(m, breedte) {
+  const b = m[0].length;
+  if ((breedte - b) % 2 === 0 || b % 2 === 0 || !isSymmetrisch(m)) return m;
+  const c = (b - 1) / 2, krap = b + 1 > breedte - 2 ? 1 : 0;
+  return m.map(r => [...r.slice(0, c - krap), r[c], r[c], ...r.slice(c + 1 + krap)]);
+}
+
+function maak(tekst, masker, breedte, boven, onder, scherp) {
+  const schoon = normaliseer(tekst), stroom = tekens(scherp ? schoon.replace(/ /g, '·') : schoon);
+  const vol = () => new Array(breedte).fill(0);
+  let rijen = [];
+  if (masker.length) {
+    const m = pasAan(masker, breedte), b = m[0].length, links = Math.floor((breedte - b) / 2);
+    rijen = m.map(r => { const v = vol(); r.forEach((w, i) => { v[links + i] = w; }); return v; });
+  }
+  const raster = [...Array.from({length:boven}, vol), ...rijen, ...Array.from({length:onder}, vol)];
+  const nodig = raster.reduce((n, r) => n + r.filter(v => !v).length, 0);
+  let p = 0;
+  const regels = [];
+  for (const r of raster) {
+    if (p >= stroom.length) break;
+    let regel = '';
+    for (const v of r) {
+      if (v) regel += ' ';
+      else if (p < stroom.length) regel += stroom[p++];
+      else break;
+    }
+    regels.push(regel);
+  }
+  let extra = 0;
+  while (p < stroom.length) { regels.push(stroom.slice(p, p + breedte).join('')); p += breedte; extra++; }
+  return {uit:regels.join('\n').trimEnd(), aantal:stroom.length, nodig, extra};
+}
+
+/* ---------- Toestand ---------- */
+const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.';
+const WA_MAX = 24; // gemeten op een telefoon: meer tekens passen niet op een regel in WhatsApp
+const KOL = 19, RIJ = 12, SLEUTEL = 'tekst-plaatje-maker';
+const leegRaster = () => Array.from({length:RIJ}, () => new Array(KOL).fill(0));
+const st = {tekst:LOREM, tab:0, vorm:'Hart', breedte:27, boven:2, onder:2, wa:false, pct:100, zoek:'', ding:null, details:false, scherp:false, spiegel:true, teken:leegRaster()};
+try {
+  const o = JSON.parse(localStorage.getItem(SLEUTEL) || '{}');
+  const getal = (v, a, b) => Number.isInteger(v) && v >= a && v <= b;
+  if (typeof o.tekst === 'string' && o.tekst.trim()) st.tekst = o.tekst;
+  if (getal(o.tab, 0, 4)) st.tab = o.tab;
+  if (CATEGORIEEN.some(c => c.vormen.some(v => v.naam === o.vorm))) st.vorm = o.vorm;
+  if (getal(o.breedte, 20, 50)) st.breedte = o.breedte;
+  if (getal(o.boven, 0, 5)) st.boven = o.boven;
+  if (getal(o.onder, 0, 5)) st.onder = o.onder;
+  if (typeof o.wa === 'boolean') st.wa = o.wa;
+  if (st.wa && st.breedte === 32) st.breedte = WA_MAX; // oude WhatsApp-voorkeur was te breed
+  if (getal(o.pct, 50, 200)) st.pct = o.pct;
+  if (typeof o.zoek === 'string') st.zoek = o.zoek;
+  if (typeof o.ding === 'string') st.ding = o.ding;
+  if (typeof o.details === 'boolean') st.details = o.details;
+  if (typeof o.scherp === 'boolean') st.scherp = o.scherp;
+  if (typeof o.spiegel === 'boolean') st.spiegel = o.spiegel;
+  if (Array.isArray(o.teken) && o.teken.length === RIJ && o.teken.every(r => Array.isArray(r) && r.length === KOL)) st.teken = o.teken.map(r => r.map(v => v ? 1 : 0));
+} catch (e) { /* opslag niet beschikbaar: gewoon met standaardwaarden starten */ }
+const bewaar = () => { try { localStorage.setItem(SLEUTEL, JSON.stringify(st)); } catch (e) {} };
+
+const zelf = () => st.tab === 3, noem = () => st.tab === 4;
+let teGroot = false;
+function masker() {
+  teGroot = false;
+  if (noem()) return st.ding ? emojiMasker(st.ding, st.pct) : [];
+  let m = [];
+  if (!zelf()) { for (const c of CATEGORIEEN) for (const v of c.vormen) if (v.naam === st.vorm) m = v.m; }
+  else {
+    // Lege rijen en kolommen rond de tekening tellen niet mee. Links en rechts gaat er evenveel af, zo blijft de plek gelijk.
+    const vol = st.teken.map(r => r.some(Boolean)), a = vol.indexOf(true), b = vol.lastIndexOf(true);
+    if (a < 0) return [];
+    let k = 0; while (k < (KOL - 1) / 2 && st.teken.every(r => !r[k] && !r[KOL - 1 - k])) k++;
+    m = st.teken.slice(a, b + 1).map(r => r.slice(k, KOL - k));
+  }
+  return schaal(m, doelBreedte(m[0].length, st.pct));
+}
+
+/* ---------- Grootte ---------- */
+// Gewenste breedte in kolommen; er blijft altijd minstens één letter naast de vorm staan.
+function doelBreedte(b, pct) {
+  if (pct === 100) return b;
+  let w = Math.round(b * pct / 100), max = st.breedte - 2;
+  if ((max - b) % 2) max--;
+  if ((w - b) % 2) w += pct > 100 ? 1 : -1;
+  if (w > max) { if (pct > 100) teGroot = true; w = pct > 100 ? Math.max(b, max) : max; }
+  return Math.max(w, 1);
+}
+function schaal(m, w) {
+  const b = m[0].length, h = m.length; if (w === b) return m;
+  const H = Math.max(1, Math.round(h * w / b)), N = 6;
+  const p = (y, x) => m[Math.min(h - 1, Math.max(0, y))][Math.min(b - 1, Math.max(0, x))];
+  const uit = Array.from({length:H}, (_, y) => Array.from({length:w}, (_, x) => {
+    let s = 0;
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const v = (y + (i + .5) / N) * h / H - .5, u = (x + (j + .5) / N) * b / w - .5, y0 = Math.floor(v), x0 = Math.floor(u), f = v - y0, g = u - x0;
+      s += (p(y0, x0) * (1 - g) + p(y0, x0 + 1) * g) * (1 - f) + (p(y0 + 1, x0) * (1 - g) + p(y0 + 1, x0 + 1) * g) * f;
+    }
+    return s / N / N >= .47 ? 1 : 0;
+  }));
+  if (isSymmetrisch(m)) uit.forEach(r => { for (let x = 0; x < w >> 1; x++) r[w - 1 - x] = r[x]; });
+  return uit;
+}
+
+/* ---------- Noem een voorwerp: Nederlandse emoji-namen (Unicode CLDR) en silhouet via canvas ---------- */
+// Namen: Unicode CLDR via emojibase-data. Copyright © Unicode, Inc., Unicode License v3 (unicode.org/license.txt); emojibase: MIT, © Miles Johnson.
+const DINGEN = `🙂|enigszins lachend gezicht|blij,enigszins,gezicht,glimlachen,lach|smiley
+💀|schedel|dood,doodshoofd,gezicht,monster,skelet,sprookje|doodshoofd
+💩|drol|grappig,monster,poep,poep met gezichtje,smiley,stinkt
+🤡|clownsgezicht|clown,gezicht
+👹|boeman|duivel,eng,fantasie,gezicht,masker,monster,oger,sprookje,verhaal,wezen
+👺|kobold|fabel,fantasie,gezicht,japans,masker,monster,mythologie,smiley,sprookje,tengu,wezen
+👻|spook|boe,fantasie,geest,gezicht,halloween,monster,spook met tong uit mond,sprookje,uitgestoken tong,wezen|geest,spook
+👽|buitenaards wezen|alien,buitenaards,fantasie,gezicht,monster,ruimte,sprookje,ufo,wezen
+👾|buitenaards monster|alien,buitenaards,game,gezicht,monster,pixels,ruimte,space invader,spel,ufo,videogame,wezen
+🤖|robot|gezicht,monster
+😺|grijnzende kat|dier,gezicht,grijnzen,kat,lach,lachen,mond,open
+😸|grijnzende kat met lachende ogen|dier,gezicht,grijns,grijnzend kattengezicht met lachende ogen,kat,lach,oog,vrolijk
+😹|kat met tranen van vreugde|dier,gezicht,kat,lach,lachen,lol,traan,tranen,vreugde
+😻|lachende kat met hartvormige ogen|dier,gezicht,hart,hartjesogen,kat,lach,lachen,liefde,oog
+😼|gniffelende kat|gezicht,grimas,ironisch,ironische lach,kat,kattenkwaad,lach,ondeugend kattengezicht,smiley,spottend
+😽|kussende kat|dier,gezicht,kat,kus,kussend kattengezicht met gesloten ogen,oog,smiley
+🙀|vermoeide kat|dier,geschokt,geschrokken kat,gezicht,kat,oh nee,smiley,verbazing,vermoeid,verrast
+😿|huilende kat|dier,gezicht,huilen,huilend,kat,traan,verdrietig
+😾|pruilende kat|boos,boos kattengezicht,dier,gezicht,kat,mokken,pruilen,smiley
+🙈|geen kwaad zien|aap,beschaamd,dier,gebaar,geen,gezicht,kwaad,niet,niet kijken,schaamte,uit den boze,verboden,verlegen,wil niet zien,zie,zien
+🙉|geen kwaad horen|aap,dier,gebaar,geen,geheim,gezicht,horen,kwaad,luisteren,niet,uit den boze,verboden,wil niet horen
+🙊|geen kwaad spreken|aap,gebaar,geen,geheim,gezicht,kwaad,niet,oeps,spreken,stiekem,uit den boze,verboden
+💘|hart met pijl|afspraakje,cupido,date,hart,hou van jou,hvj,liefde,pijl,pijl door hart,romantiek,valentijn
+💝|hart met strik|Valentijn,emotie,hart,hou van jou,hvj,liefde,strik,valentijn,xoxo
+💖|fonkelend hart|fonkelend,glinsterend,hart,hou van jou,hvj,spannend,sprankelend,xoxo
+💗|groeiend hart|emotie,groeiend,hart,hartslag,hou van jou,hvj,kloppend hart,nerveus,spannend,xoxo
+💓|kloppend hart|cardio,hart,hartslag,hou van jou,hvj,kloppen,slaan
+💞|ronddraaiende harten|draaien,draaiende harten,emotie,hart,harten,jubileum
+💕|twee harten|hart,hou van jou,hvj,jubileum,liefde,xoxo
+❣️|hart als uitroepteken|hart met druppel eronder,interpunctie,leesteken,punctuatie,teken,uitroep,uitroepteken,uitroepteken met hart
+💔|gebroken hart|alleen,breken,droevig,eenzaam,emotie,gebroken,liefdesverdriet,verdrietig
+❤️|rood hart|emotie,hart,liefde|hart
+🧡|oranje hart|oranje
+💛|geel hart|emotie,geel,hart,hou van jou,hvj,liefde
+💚|groen hart|groen,hart,hou van jou,hvj,romantisch,xoxo
+💙|blauw hart|blauw,emotie,hart,hou van jou,hvj,liefde,romantiek
+💜|paars hart|emotie,hart,hou van jou,hvj,paars
+🤎|bruin hart|bruin,hart,liefde,symbool
+🖤|zwart hart|hart,kwaad,slecht,verdorven,zwart
+🤍|wit hart|hart,liefde,symbool,wit
+👋|zwaaiende hand|ben je er,doei,groet,groeten,hallo,hand,is daar iemand,moet gaan,spreek je later,tot later,tot ziens,ttyl,zwaai,zwaaien
+🤚|achterkant van opgeheven hand|achterzijde opgestoken hand,hand,hand omhoog,handrug,opgestoken,rug van hand,vijf vingers
+🖐️|opgeheven hand met uitgestoken vingers|hand,opgeheven,stop,uitgestoken,vinger,vingers
+✋|opgeheven hand|5,hand,hoog,opgeheven,stop,vijf|hand
+🖖|Vulcaanse groet|hand,leef lang en voorspoedig,spock,star trek,vinger,vulcaanse groet,vulcan,vulcangroet
+🫱|hand naar rechts|hand,handdruk,naar rechts,rechts,reiken,schudden,vasthouden
+🫲|hand naar links|eens,hand,handdruk,links,naar links,uitgestoken hand
+🫳|handpalm omlaag|hand,laten vallen,oprapen,wegjagen,wegsturen
+🫴|handpalm omhoog|aanbieden,hand,kom,vangen,wenken
+👌|OK-handgebaar|fantastisch,geweldig,goed,hand,oké,prima,top,vingers
+🤌|samengeknepen vingers|Italiaans,gebaar,hand,handgebaar,maffia,ondervraging,samengeknepen,sarcastisch,vingers
+🤏|hand met samengeknepen vingers|beetje,gebaar voor kleine hoeveelheid,hand,klein,kleine hoeveelheid,vingers,weinig
+✌️|winnende hand|hand,peace,twee vingers,v,vredesteken
+🤞|gekruiste vingers|gekruist,geluk,hand,kruisen,vinger,vingers
+🫰|hand met wijsvinger en duim gekruist|duur,geld,hand,hart,liefde,vingerknip,vingers
+🤟|ik-hou-van-je-gebaar|HVJ,ILY,Ik hou van jou-gebaar,gebarentaal,hand
+🤘|duivelshorens|hand,hoorns,rock on,teken,vinger
+🤙|bel me-gebaar|bel mij-gebaar,bellen,hand,handgebaar voor bellen
+👈|achterkant van hand met naar links wijzende wijsvinger|achterkant,hand,links,vinger,wijs,wijsvinger,wijzen
+👉|achterkant van hand met naar rechts wijzende wijsvinger|achterkant,hand,rechts,vinger,wijs,wijsvinger,wijzen
+👆|achterkant van hand met omhoog wijzende wijsvinger|achterkant,hand,omhoog,vinger,wijs,wijsvinger,wijzen
+🖕|middelvinger|hand,midden,vinger
+👇|achterkant van hand met omlaag wijzende wijsvinger|achterkant,hand,omlaag,vinger,wijs,wijsvinger,wijzen
+☝️|omhoog wijzende wijsvinger|dit,hand,omhoog,vinger,wijs,wijsvinger,wijzen
+🫵|wijsvinger die naar de kijker wijst|aanwijzen,hand,jij,vinger,wijzen
+👍|duim omhoog|+1,duim,goed,hand,ja,leuk,omhoog|duim
+👎|duim omlaag|-1,duim,fout,hand,lichaam,niet goed,niet leuk,omlaag,slecht,stom
+✊|opgeheven vuist|gebald,hand,opgeheven,solidariteit,stoot,vuist
+👊|stotende vuist|boks,gebald,gebalde vuist,groet,hand,mee eens,stoot,vuist
+🤛|naar links gerichte vuist|linksom,naar links,vuist
+🤜|naar rechts gerichte vuist|naar rechts,rechtsom,vuist
+👏|klappende handen|applaudiseren,applaus,bidden,dankjewel,gefeliciteerd,goed gedaan,goedkeuring,hand,hoera,klappen
+🙌|juichend omhooggestoken handen|feest,gebaar,hand,handen,hoera,lof,omhoog,omhooggestoken
+🫶|handen in de vorm van een hart|handen,hart,hou,jou
+👐|open handen|hand,handen,jazz hands,open
+🤲|beide handpalmen omhoog|bidden,gebed,hand,kommetje maken met handen,palmen bij elkaar
+🤝|handdruk|deal,hand,overeenkomst,schudden,vergadering
+🙏|gevouwen handen|alsjeblieft,bedankt,bidden,buigen,dank,gebaar,gebed,geef me de vijf,gevouwen,gezegend,hand,handen tegen elkaar,high five,smeken,vragen
+✍️|schrijvende hand|hand,schrijf,schrijven
+💅|nagellak|beauty,cosmetica,hand,lak,manicure,nagel,nagels lakken,verzorging
+🤳|selfie|camera,telefoon
+💪|spierballen|aanspannen,arm,biceps,bodybuilder,flex,gewichtheffen,spannen,spier,spierbal,sportschool,sterk,strip
+🦾|armprothese|bionische arm,kunstarm,mechanische arm,prothese,toegankelijkheid
+🦿|beenprothese|bionisch been,kunstbeen,mechanisch been,prothese,toegankelijkheid
+🦵|been|gebogen,knie,ledemaat,schop,voet
+🦶|voet|enkel,schop,schoppen,stampen,trap
+👂|oor|geluid,horen,lichaam,luisteren
+🦻|oor met gehoorapparaat|doof,gehoorapparaat,oor met oorapparaat,oorapparaat,slechthorend,toegankelijkheid
+👃|neus|geur,lichaam,ruiken,stinkt
+🧠|brein|hersenen,intelligent,slim
+🫀|hart|anatomisch,cardiologie,echt,hartslag,orgaan,polsslag,rood
+🫁|longen|adem,ademhaling,inademen,lichaam,lucht,orgaan,uitademen,zuurstof
+🦷|tand|parelmoer,tandarts,tanden,wit
+🦴|bot|botten,hond,skelet,vorkbeen
+👀|ogen|gezicht,kijken,omg,ondeugend,oog,staren
+👁️|oog|lichaam,pupil,één oog|oog
+👅|tong|lichaam,lik,slurp
+👄|mond|kus,lippen,open mond,roze lippen,zoen
+🫦|mond die op lip bijt|angst,bezorgd,flirten,lippen,nerveus,ongemakkelijk,ongerust,sexy
+🧑‍🏫|docent|leraar,professor|leraar
+👼|baby-engel|baby,engel,fantasie,gezicht,kerk,sprookje|engel
+🎅|kerstman|Kerstmis,fantasie,feestdag,kerst,viering,vrolijk|kerstman
+🦸|superheld|goed,held,superkracht
+🦹|superschurk|crimineel,kwaad,schurk,slecht,superkracht
+🧙|magiër|fantasie,heks,magie,spreuk,sprookje,tovenaar,tovenares
+🧚|elfje|fantasie,mythe,persoon,pixie,sprookje,vleugels
+🧛|vampier|Dracula,bloed,eng,halloween,ondode,snijtanden,tanden,verkleden
+🧜|zeemeermin|drietand,folklore,meermin,oceaan,schepsel,sirene,sprookje,zee
+🧝|elf|In de ban van de ring-stijl,LOTR-stijl,fantasie,folklore,legolas,magisch,mythe
+🧞|geest in de fles|aladin,djinn,fantasie,geest,lamp,mythe,sprookje,wens
+🧟|zombie|eng,halloween,horror,levende doden,lopende dode,monster,ondode
+🧌|trol|fantasie,monster,trollen
+💆|persoon die hoofdmassage krijgt|gespannen,gezicht,gezichtsmassage,hoofdpijn,massage,ontspannen,persoon,relaxen,salon,spa,spanning
+💇|persoon die wordt geknipt|beauty,beroep,haar knippen,kapper,kapsalon,kapsel,kapster,salon,schaar,schoonheid
+🚶|voetganger|lopen,persoon,slenteren,stappen,struien,wandelaar,wandelen
+🧍|staande persoon|persoon,staan,staand
+🧎|knielende persoon|knielen,knielend,knieën,persoon
+🏃|hardloper|hardlopen,hollen,joggen,man,marathon,persoon,rennen,snel,sport
+🕴️|zwevende man in pak|pak,persoon,zaken,zwevend
+👯|mensen met konijnenoren|bestie,bff,dansen,danser,danseressen,feesten,konijnenoor,konijnenoren,meisje,personen,tweeling,vriendinnen,vrouw
+🧗|klimmende persoon|alpinisme,berg,bergbeklimmen,bergbeklimmer,klimmen,klimmer,sport
+🤺|schermer|degen,persoon,schermen
+🏇|jockey op renpaard|jockey,paard,paardrijden,racen,renpaard,sport
+⛷️|skiër|ski,sneeuw
+🏂|snowboarder|ski,sneeuw,snowboard,sport
+🏌️|golfer|bal,birdie,golf,golfbaan,golfbal,green,persoon die golf speelt,pga,sport
+🏄|surfer|golf,golven,oceaan,sport,strand,surfen,surfende persoon,zee
+🚣|persoon in roeiboot|boot,meer,persoon in boot,roeiboot,roeien,roeiende persoon,roeispaan,sport
+🏊|zwemmende persoon|freestyle,persoon,sport,triatlon,zwemmen,zwemmer
+⛹️|basketbalspeler|NBA,bal,basketbal,basketballer,dribbelen,persoon met bal,sport,vrije worp
+🏋️|gewichtheffer|bodybuilder,gewicht,heffer,krachtsport,krachttraining,sport,sportschool,sterk,trainen,work-out
+🚴|fietsende persoon|fiets,fietsen,fietser,persoon,sport,wielrennen
+🚵|persoon op mountainbike|berg,fiets,fietsen,fietser,mountainbiken,persoon,sport
+🤸|persoon die een radslag doet|blij,buiten,gymnastiek,olympische spelen,persoon,radslag,sport,turnen
+🤼|personen die worstelen|duel,olympische spelen,sport,toernooi,worstelaar,worstelen
+🤽|persoon die waterpolo speelt|persoon,polo,spelen,sport,water,waterpolo,zwemmen
+🤾|persoon die handbal speelt|bal,gooien,handbal,sport,springen,worp
+🤹|persoon die jongleert|balanceren,balans,beheren,hanteren,jongleren,multitasken,nummer,persoon,vaardigheid
+🐵|apengezicht|aap,banaan,dier,gezicht
+🐒|aap|banaan,dier|aap
+🦍|gorilla|dier
+🦧|orang-oetang|aap,dier
+🐶|hondengezicht|dier,gezicht,hond,huisdier,puppy,puppy’s,schattig
+🐕|hond|dier,dieren,honden,huisdier|hond
+🦮|blindengeleidehond|blind,dier,geleide,hond,toegankelijkheid
+🐩|poedel|dier,hond,pluizig
+🐺|wolf|dier,gezicht
+🦊|vos|dier,gezicht
+🦝|wasbeer|dier,nieuwsgierig,sluw
+🐱|kattengezicht|dier,gezicht,huisdier,kat,kitten
+🐈|kat|dier,dieren,huisdier,katten,kitten|poes,kat
+🦁|leeuw|Leo,alfa,brul,dier,gezicht,manen,orde,safari,sterk,sterrenbeeld
+🐯|tijgergezicht|dier,gezicht,groot,kat,roofdier,tijger
+🐅|tijger|dier,dierentuin,groot,kat,roofdier|tijger
+🐆|luipaard|dier,dierentuin,groot,kat,roofdier
+🐴|paardengezicht|boerderij,dier,dressuur,gezicht,paard,paarden
+🐎|paard|boerderij,dier,racen,renpaard,ruitersport|paard
+🦄|eenhoorn|gezicht
+🦓|zebra|dier,streep
+🦌|hert|dier
+🦬|bizon|buffel,dier,kudde,wisent
+🐮|koeiengezicht|boe,boerderij,dier,gezicht,koe,melk
+🐂|os|Taurus,boerderij,dier,dieren,sterrenbeeld,stier
+🐃|waterbuffel|buffel,dier,dierentuin,water
+🐄|koe|boe,boerderij,dier,dieren,melk|koe
+🐷|varkensgezicht|boerderij,dier,gezicht,spek,varken
+🐖|varken|boerderij,dier,spek,zeug|varken
+🐗|zwijn|dier,varken
+🐽|varkensneus|gezicht,neus,varken
+🐏|ram|Aries,dier,dierentuin,horens,mannelijk,schaap,sterrenbeeld
+🐑|ooi|blaten,boerderij,dier,lam,schaap,vrouwelijk,wol,wollig|schaap
+🐐|geit|Capricorn,boerderij,dier,melk,sterrenbeeld
+🐪|dromedaris|bult,dier,kameel,woestijn,één
+🐫|kameel|bult,dier,dromedaris,twee,twee bulten,woestijn
+🦙|lama|alpaca,dier,guanaco,vicuña,wol
+🦒|giraffe|dier,vlekken
+🐘|olifant|dier
+🦣|mammoet|dier,groot,slagtand,uitsterven,wollig
+🦏|neushoorn|dier
+🦛|nijlpaard|dier,hippopotamus
+🐭|muizengezicht|dier,gezicht,muis
+🐁|muis|dier,dieren|muis
+🐀|rat|dier
+🐹|hamster|dier,gezicht,huisdier
+🐰|konijnengezicht|dier,gezicht,huisdier,konijn
+🐇|konijn|dier,huisdier,konijntje|konijn
+🐿️|eekhoorn|dier
+🦫|bever|dam,dier,tanden
+🦔|egel|dier,stekelig
+🦇|vleermuis|dier,vampier
+🐻|beer|dier,gezicht,grizzly,grommen,honing
+🐨|koala|australië,beer,buideldier,dier,down,gezicht,under
+🐼|panda|bamboe,dier,gezicht
+🦥|luiaard|lui,traag
+🦦|otter|dier,speels,vissen
+🦨|stinkdier|dier,stank
+🦘|kangoeroe|buideldier,dier,joey,springen
+🦡|das|dier,honing,kwellen
+🐾|pootafdrukken|afdruk,poot,poten
+🦃|kalkoen|dier,gevogelte
+🐔|kip|dier,gevogelte|kip
+🐓|haan|dier,ornithologie,vogel
+🐣|kuiken uit ei|baby,dier,ei,kuiken,uitkomen,vogel
+🐤|kuikentje|baby,dier,gevogelte,kuiken,vogel
+🐥|naar voren kijkend kuikentje|baby,dier,gevogelte,kuiken,vogel
+🐦|vogel|dier,duif|vogel
+🐧|pinguïn|antarctica,dier,vogel
+🕊️|duif|ornithologie,vliegen,vogel,vrede
+🦅|adelaar|dier,ornithologie,vogel
+🦆|eend|dier,vogel,woerd
+🦢|zwaan|dier,jonge zwaan,lelijk eendje,vogel,zwanenjong
+🦉|uil|dier,vogel,wijs,wijsheid
+🦤|dodo|dier,groot,ornithologie,uitsterven,vogel
+🪶|veer|licht,verenkleed,vlucht,vogel
+🦩|flamingo|dier,flamboyant,ornithologie,tropisch,vogel
+🦚|pauw|dier,kleurrijk,mooie vogel,opzichtig,pauwhen,pronkerig,trots,trots als een pauw,vogel
+🦜|papegaai|dier,lorre,napraten,piraat,praten,vogel
+🐸|kikker|dier,gezicht
+🐊|krokodil|dier,dierentuin
+🐢|schildpad|dier,waterschildpad
+🦎|hagedis|dier,reptiel
+🐍|slang|Ophiuchus,dier,dierenriem,drager,serpent
+🐲|drakengezicht|dier,draak,gezicht,sprookje
+🐉|draak|dier,ridders,sprookje|draak
+🦕|sauropode|brachiosaurus,brontosaurus,dinosaurus,diplodocus
+🦖|T-Rex|Rex,T,Tyrannosaurus,dinosaurus|dino,dinosaurus
+🐳|spuitende walvis|dier,gezicht,oceaan,spuitend,strand,walvis
+🐋|walvis|dier,oceaan,strand|walvis
+🐬|dolfijn|dier,flipper,oceaan,strand
+🦭|zeehond|dier,leeuw,oceaan,zee
+🐟|vis|Pisces,dier,eten,sterrenbeeld,vissen|vis
+🐠|tropische vis|dier,tropisch,vis,vissen
+🐡|kogelvis|dier,vis
+🦈|haai|dier,vis
+🐙|octopus|dier,oceaan,wezen
+🐚|schelp|dier,spiraal,strand,zee
+🪸|koraal|klimaat,oceaan,rif,verandering,zee
+🦀|krab|dierenriem,kreeft
+🦞|kreeft|bisque,dier,scharen,zeevruchten
+🦐|garnaal|klein,schaaldier,voedsel
+🦑|inktvis|dier,voedsel,weekdier
+🦪|oester|duiken,parel
+🐌|slak|dier,escargot,naaktslak,natuur,tuin
+🦋|vlinder|insect,mooi
+🐛|insect|beestje,dier,tuin
+🐜|mier|dier,insect,tuin
+🐝|honingbij|bij,dier,hommel,honing,insect,lente,natuur|bij
+🪲|kever|beestje,dier,insect
+🐞|lieveheersbeestje|dier,insect,kever,lieveheersbeest,natuur,tuin
+🦗|krekel|Orthoptera,dier,insect,sprinkhaan
+🪳|kakkerlak|bakkerstor,dier,insect,plaag
+🕷️|spin|dier,insect
+🕸️|spinnenweb|spin,web
+🦂|schorpioen|Scorpio,Scorpius,sterrenbeeld
+🦟|mug|beet,insect,koorts,malaria,ongedierte,virus,ziekte
+🪰|vlieg|dier,insect,made,ongedierte,rottend,ziekte
+🪱|worm|dier,parasiet,regenworm,ringworm
+🦠|microbe|amoebe,bacteriën,virus,wetenschap
+💐|boeket|afspraakje,bedankt,beterschap,bloem,date,jubileum,romantiek,verjaardag
+🌸|kersenbloesem|bloem,bloesem,kers,lente,plant,voorjaar
+💮|witte bloem|bloem,wit
+🪷|lotus|Boeddhisme,Hindoeïsme,bloem,puurheid,rust,schoonheid,sereen,vrede
+🏵️|rozet|plant
+🌹|roos|bloem,elegant,liefde,plant,rood,schoonheid,valentijn
+🥀|verwelkte bloem|bloem,sterven,verwelkt
+🌺|hibiscus|bloem,plant
+🌻|zonnebloem|bloem,buiten,plant,zon
+🌼|bloesem|bloem,boterbloem,paardenbloem,plant
+🌷|tulp|bloem,bloesem,groei,plant|bloem
+🌱|zaailing|jong,plant,spruit,stekje
+🪴|potplant|decor,groeien,huis,plant,pot,verzorgen
+🌲|naaldboom|boom,bos,dennenboom,kerst
+🌳|loofboom|boom,bos,groen,habitat,verliezen|boom
+🌴|palmboom|boom,palm,plant,strand,tropisch
+🌵|cactus|droogte,natuur,plant,woestijn
+🌾|rijstplant|aar,graan,granen,plant,rijst,rijstaar
+🌿|kruid|blad,plant
+☘️|klavertjedrie|Iers,plant
+🍀|klavertjevier|4,Iers,blad,geluk,klaver,plant,vier
+🍁|esdoornblad|blad,esdoorn,vallend
+🍂|vallende bladeren|blad,gevallen,herfst,vallend
+🍃|blad in de wind|blad,blazen,fladderen,wind
+🪹|leeg nest|leeg,nest,nestelen,tak,thuis
+🪺|nest met eieren|ei,eieren,nest,nestelen,tak,vogel
+🍄|paddenstoel|schimmel,zwam|paddenstoel
+🍇|druiven|Dionysus,druif,fruit
+🍈|meloen|fruit,kanteloep
+🍉|watermeloen|fruit
+🍊|mandarijn|c,citrus,fruit,nectarine,sinaasappel,vitamine
+🍋|citroen|citrus,fruit,zuur
+🍌|banaan|fruit,kalium
+🍍|ananas|eten,fruit,tropisch,voedsel
+🥭|mango|eten,fruit,tropisch
+🍎|rode appel|appel,dieet,fruit,gezondheid,rijp,rood,voedsel|appel
+🍏|groene appel|appel,fruit,groen
+🍐|peer|fruit
+🍑|perzik|fruit
+🍒|kersen|bessen,fruit,kers,rood|kers
+🍓|aardbei|bes,fruit
+🫐|bosbessen|bes,bessen,blauw,blauwbessen,bosbes,fruit,voedsel
+🥝|kiwi|fruit,voedsel
+🍅|tomaat|fruit,groente,voedsel
+🫒|olijf|voedsel
+🥥|kokosnoot|eten,palm,palmboom,pina colada,voedsel
+🥑|avocado|fruit,voedsel
+🍆|aubergine|groente
+🥔|aardappel|groente,voedsel
+🥕|wortel|groente,voedsel
+🌽|maïskolf|boerderij,doolhof,gewassen,kolf,maïs|mais
+🌶️|hete peper|heet,peper
+🫑|paprika|capsicum,groente,peper,voedsel
+🥒|komkommer|augurk,eten,groente
+🥬|bladgroente|bladgroen,boerenkool,bok choy,burgers,kool,paksoi,salade,sla
+🥦|broccoli|kool,wild
+🧄|knoflook|smaakmaker
+🧅|ui|smaakmaker
+🥜|pinda’s|eten,groente,noot,pinda
+🫘|bonen|kidneyboon,klein,peulvrucht,voedsel
+🌰|kastanje|amandel,plant
+🍞|brood|eten,koolhydraten,tarwe,voedsel
+🥐|croissant|brood,eten,frans,ontbijt,voedsel
+🥖|stokbrood|Frans,brood,eten
+🫓|platbrood|arepa,brood,eten,gordita,lavash,naan,pita
+🥨|pretzel|gedraaid,krakeling
+🥯|bagel|bakkerij,brood,ontbijt,spread
+🥞|pannenkoeken|crêpe,eten,flensje,ontbijt,pannenkoek
+🧇|wafel|besluiteloos,ijzer,ontbijt
+🧀|stuk kaas|kaas,plak|kaas
+🍖|vlees met bot|bot,vlees
+🍗|kippenpoot|bot,gevogelte,honger,kalkoen,kip,poot
+🥩|vlees|biefstuk,bout,karbonade,kotelet,lamskotelet,rood
+🥓|bacon|eten,ontbijt,spek,vlees
+🍔|hamburger|burger,eten,fastfood,honger
+🍟|patat|eten,fastfood,frans,frietjes
+🍕|pizzapunt|eten,honger,kaas,pepperoni,pizza,punt|pizza
+🌭|hotdog|braadworst,frankfurter,knakworst,worst
+🥪|boterham|brood,sandwich
+🌮|taco|mexicaans
+🌯|burrito|mexicaans,wrap
+🫔|tamale|Mexicaans,eten,pamonha,verpakt
+🥙|gevuld pitabroodje|eten,falafel,gevuld,gyros,kebab,pitabrood
+🧆|falafel|gehaktbal,kikkererwt
+🥚|ei|ontbijt,voedsel
+🍳|koken|bakken,ei,gemakkelijk,ontbijt,pan,restaurant,spiegelei
+🥘|paellapan|braadpan,eten,ondiep,paella,pan
+🍲|stoofschotel|pan,soep,voedsel
+🫕|fondue|chocolade,eten,gesmolten,kaas,pot,ski
+🥣|kom met lepel|cornflakes,eten,muesli,ontbijt,ontbijtgranen,pap,soep,voedsel
+🥗|groene salade|eten,groen,salade
+🍿|popcorn|film,maïs,pop
+🧈|boter|zuivel
+🧂|zout|gezouten,overstuur,smaak,specerij,zoutvaatje
+🥫|blikvoedsel|blik,ingeblikt,voedsel
+🍘|rijstwafel|cracker,eten,rijst
+🍙|rijstballetje|Japans,balletje,eten,rijst
+🍚|gekookte rijst|gekookt,rijst,voedsel
+🍛|curry en rijst|curry,rijst,voedsel
+🍜|dampende kom|chopsticks,dampend,eten,kom,noedels,pho,ramen,soep
+🍝|spaghetti|eten,gehaktballen,pasta,restaurant
+🍠|gepofte zoete aardappel|aardappel,eten,gepoft,zoet
+🍢|oden|eten,kebab,restaurant,spies,stokje,zeevruchten
+🍣|sushi|eten
+🍤|gefrituurde garnaal|garnaal,garnalen,gefrituurd,tempura
+🍥|viskoekje met krul|koekje,krul,vis,viskoekje
+🥮|maancake|cake,festival,herfst,maan,yuèbǐng
+🍡|dango|Japans,dessert,spies,stokje,zoet
+🥟|knoedel|dumpling,empanada,gyōza,jiaozi,pierogi,potsticker
+🥠|gelukskoekje|geluk,koekje,profetie
+🥡|afhaalmaaltijd|bezorgen,doggybag,eten,oesteremmer,stokjes,voedsel
+🍦|softijs|dessert,eten,ijs,restaurant,room,zoet|ijsje,ijs
+🍧|geschaafd ijs|dessert,geschaafd,ijs,restaurant,zoet
+🍨|ijs|dessert,eten,restaurant,room,zoet
+🍩|donut|dessert,eten,voedsel,zoet
+🍪|koekje|chip,chocolade,dessert,zoet
+🎂|verjaardagstaart|dessert,gebak,gelukkig,taart,verjaardag,viering,zoet|taart
+🍰|cake|dessert,gebak,plak,zandgebak,zoet
+🧁|cupcake|bakkerij,dessert,hagelslag,suiker,traktatie,zoet
+🥧|taart|fruit,gebak,gebakje,hartige taart,pastei,vlees,vulling
+🍫|chocoladereep|chocolade,dessert,halloween,reep,snoep,zoetekauw
+🍬|snoep|dessert,eten,gaatjes,voedsel,wikkel,zoet
+🍭|lolly|dessert,eten,snoep,voedsel,zoet
+🍮|vla|dessert,pudding,zoet
+🍯|honingpot|beer,eten,honing,pot,vat,zoet
+🍼|babyflesje|baby,babyfles,drinken,fles,flesje,flesvoeding,geboorte,melk
+🥛|glas melk|drinken,glas,melk
+☕|warme drank|cafeïne,café,chai,drank,drinken,koffie,ochtend,stomen,thee,warm|mok,koffie,kopje
+🫖|theepot|drinken,eten,pot,thee,zettten|thee
+🍵|theekopje zonder oor|drankje,drinken,kop,thee,theekopje
+🍶|sake|bar,café,drankje,drinken,fles,kopje
+🍾|fles met knallende kurk|bar,drinken,fles,knallen,kurk|fles
+🍷|wijnglas|alcohol,bar,café,drankje,drinken,glas,restaurant,wijn|wijn,glas
+🍸|cocktailglas|alcohol,bar,café,cocktail,drinken,glas,mad men,martini
+🍹|tropisch drankje|alcohol,bar,club,drankjes,drinken,dronken,mai tai,mix,tropisch|cocktail
+🍺|bierglas|alcohol,bar,bier,café,drinken,duitsland,glas,oktoberfest,pils,pint|bier
+🍻|klinkende bierglazen|alcohol,bar,bier,café,drinken,glas,proosten,proostende bierglazen
+🥂|klinkende glazen|drinken,glas,glazen,klinken,toosten,vieren
+🥃|tumblerglas|glas,likeur,shot,tumbler,whiskey,whisky
+🫗|vloeistof uitgieten|drinken,gieten,glas,leeg,morsen,oeps,ongelukje
+🥤|beker met rietje|drinken,frisdrank,sap,water
+🧋|bubbelthee|boba,bubbel,melk,parel,thee,voedsel
+🧃|pakje drinken|drankje,pakje,rietje,sap,zoet
+🧉|maté|drank
+🧊|ijsklontje|ijs,ijsberg,klontje,koud
+🥢|chopsticks|eetstokjes,eten,stokjes
+🍽️|mes en vork met bord|bord,diner,eten,koken,mes,vork
+🍴|mes en vork|bestek,eten,honger,koken,lekker,lunch,mes,ontbijt,restaurant,uit eten,vork,vork en mes
+🥄|lepel|bestek,tafelgerei
+🔪|keukenmes|koken,koksmes,mes,wapen
+🫙|pot|container,leeg,niets,saus,specerij,winkel
+🏺|amfora|amfoor,drinken,horoscoop,koken,kruik,sterrenbeeld,waterman
+🌍|wereldbol met Europa-Afrika|Afrika,Europa,aarde,afrika,europa,wereld,wereldbol
+🌎|wereldbol met Noord- en Zuid-Amerika|Noord- en Zuid-Amerika,aarde,amerika,wereld,wereldbol
+🌏|wereldbol met Azië-Australië|Australië,Azië,aarde,australië,azië,wereld,wereldbol
+🌐|wereldbol met meridianen|aarde,internet,meridianen,wereld,wereldbol,www
+🗺️|wereldkaart|kaart,wereld
+🧭|kompas|magnetisch,navigatie,oriëntatielopen,oriënteringslopen,richting
+🏔️|berg met besneeuwde toppen|berg,koud,sneeuw
+⛰️|berg||berg
+🌋|vulkaan|berg,lava,magma,natuur,vulkaanuitbarsting
+🗻|berg Fuji|Fuji,berg,fuji,natuur,vulkaan
+🏕️|kamperen|camping,tent
+🏖️|strand met parasol|parasol,strand
+🏝️|onbewoond eiland|eiland,onbewoond|eiland
+🏟️|stadion|amfitheater
+🏛️|klassiek gebouw|gebouw,historisch gebouw,klassiek,klassieke oudheid,renaissance,rome,zuilen
+🏗️|woningbouw|bouw,bouwen,haven,hijskraan
+🪨|rots|betrouwbaar,graniet,rotsblok,steen,sterk,zwaar
+🪵|hout|balk,bijl,boomstam,hakken,open haard,stam,timmerhout,vuur,zagen
+🛖|hut|huis,joert,onderdak,ronde hut,strand,woning
+🏘️|huizen|buurt,huis
+🏚️|vervallen huis|bouwval,gebouw,huis,vervallen
+🏠|huis|gebouw,settelen,thuis,villa,voorstad,vrijstaande woning|huisje
+🏡|huis met tuin|gebouw,huis,huisje boompje beestje,settelen,thuis,tuin,voorstad,vrijstaande woning
+🏢|kantoorgebouw|gebouw,kantoorbaan,werk
+🏣|Japans postkantoor|Japans,gebouw,japans,japans postkantoor,post
+🏤|postkantoor|Europees,europees,gebouw,post
+🏥|ziekenhuis|dokter,gebouw,medicijnen
+🏦|bank|gebouw
+🏨|hotel|gebouw
+🏩|love-hotel|gebouw,hotel,liefde,liefdeshotel,lovehotel
+🏪|supermarkt|boodschappen,gebouw,winkel
+🏫|school|gebouw
+🏬|warenhuis|gebouw,winkel,winkelen
+🏭|fabriek|gebouw
+🏯|Japans kasteel|Japans,gebouw,kasteel
+🏰|kasteel|europees,gebouw,middeleeuwen
+💒|bruiloft|huwelijk,kapel,romantiek,trouwkapel
+🗼|Tokio-toren|Tokio,tokio,tokiotoren,toren
+🗽|vrijheidsbeeld|beeld,new york,nyc,vrijheid
+⛪|kerk|christelijk,geloof,kapel,kruis,religie
+🕌|moskee|geloof,islam,moslim,religie
+🛕|hindoetempel|India,gebouw,geloof,goden,hindoe,religie,tempel
+🕍|synagoge|geloof,jodendom,jood,joods,religie,tempel
+⛩️|shinto-tempel|geloof,japans,poort,religie,shinto,tempel,torii
+🕋|kaäba|bedevaart,geloof,islam,mekka,moslim,religie
+⛲|fontein
+⛺|tent|kamperen
+♨️|warmwaterbronnen|bronnen,stomend,warm
+🎠|draaimolenpaard|carrousel,draaimolen,kermis,paard,pretpark
+🛝|glijbaan|glijden,kind,kinderen,speeltuin,spelen
+🎡|reuzenrad|kermis,pretpark,rad
+🎢|achtbaan|baan,pretpark
+💈|kapperspaal|kapper,kapsel,paal
+🎪|circustent|circus,tent
+🚂|locomotief|reizen,spoor,spoorweg,stoom,stoomtrein,trein,vervoermiddel,voertuig|trein
+🚃|treinwagon|elektrisch,spoor,tram,trein,trolleybus,vervoermiddel,voertuig,wagon
+🚄|hogesnelheidstrein|hsl,shinkansen,snelheid,spoor,trein,ultrasnel,vervoermiddel,voertuig
+🚅|hogesnelheidstrein met kogelneus|hoge snelheid,kogeltrein,neus,reizen,shinkansen,snelheid,spoorweg,trein
+🚆|trein|aankomst,spoor,vertrek,vervoermiddel,voertuig
+🚇|metro|ondergrondse,vervoermiddel,voertuig
+🚈|lightrail|monorail,spoor,vervoermiddel,voertuig
+🚉|treinstation|spoor,station,trein,vervoermiddel,voertuig
+🚊|tram|trolleybus,vervoermiddel,voertuig
+🚝|monorail|vervoermiddel,voertuig
+🚞|bergspoor|berg,spoor,vervoermiddel,voertuig,wagon
+🚋|tramwagon|tram,trolleybus,vervoermiddel,voertuig,wagon|tram
+🚌|bus|schoolbus,vervoermiddel,voertuig|bus
+🚍|naderende bus|bus,naderend,tegemoetkomende bus,vervoermiddel,voertuig
+🚎|trolleybus|bus,tram,trolley,vervoermiddel,voertuig
+🚐|minibus|bus,vervoermiddel,voertuig
+🚑|ambulance|hulpdienst,spoed,vervoermiddel,voertuig
+🚒|brandweerauto|auto,brand,hulpdienst,spoed,vervoermiddel,voertuig
+🚓|politieauto|auto,hulpdienst,politie,politiewagen,vervoermiddel,voertuig
+🚔|naderende politieauto|auto,hulpdienst,naderend,politie,tegemoetkomende politiewagen,vervoermiddel,voertuig
+🚕|taxi|taxichauffeur,uber,vervoermiddel,voertuig
+🚖|naderende taxi|auto’s,geel,naderend,rijden,roepen,taxi
+🚗|auto|automobiel,rijden,vervoermiddel,voertuig
+🚘|naderende auto|auto,automobiel,naderend,tegemoetkomende auto,vervoermiddel,voertuig
+🚙|SUV|auto,kampeerauto,recreatie,rijden,suv,vervoermiddel,voertuig
+🛻|pick-up|auto,bestelbak,laadbak,laadbakwagen,transport,truck,vervoer,vracht,wagen
+🚚|bestelbus|bestelwagen,bezorging,bus,levering,pakketdienst,truck,vervoermiddel,voertuig
+🚛|vrachtwagen|truck,vervoermiddel,voertuig,vrachtauto,vrachtwagen met oplegger
+🚜|tractor|trekker,vervoermiddel,voertuig
+🏎️|raceauto|auto,formule 1,racen,racewagen,vervoermiddel,voertuig,vroem
+🏍️|motor|racen,vervoermiddel,voertuig|motor
+🛵|scooter|brommer,motor,vervoermiddel,voertuig
+🦽|rolstoel|duwen,toegankelijkheid,zitten
+🦼|elektrische rolstoel|rijden,toegankelijkheid,wiel
+🛺|riksja|Azië,Thailand,auto,tuktuk,vervoer,wagen
+🚲|fiets|fietsen,rijwiel,spinning,vervoermiddel,voertuig
+🛴|step|autoped,steppen,vervoermiddel,voertuig
+🛹|skateboard|board,deck,skate,skaten,skater,wielen
+🛼|rolschaats|hobby,rollerskate,rollerskates,rolschaatsen,schaats,skaten,sport,sporten
+🚏|bushalte|bus,halte
+🛣️|snelweg|autosnelweg,weg
+🛤️|treinspoor|spoor,trein
+🛢️|olievat|olie,vat
+⛽|benzinestation|benzine,benzinepomp,brandstof,pomp,station
+🛞|wiel|auto,band,cirkel,draaien,velg,velgen,vervoer,voertuig
+🚨|zwaailicht van politieauto|alarm,auto,baken,draaiend,licht,noodgeval,politie,sirene,waarschuwing
+🛑|stopteken|achthoekig,bord,stop,verkeersteken
+🚧|bouwwerkzaamheden|barricade,werkzaamheden
+⚓|anker|hulpmiddel,schip
+🛟|reddingsboei|boei,drijven,redden,reddingsgordel,reddingsvest,veiligheid,verdrinken,zwemmen
+⛵|zeilboot|boot,jacht,jachthaven,vaartuig,vervoermiddel,zee|boot
+🛶|kano|boot,kajak,vaartuig,vervoermiddel
+🚤|speedboot|boot,jacht,luxe,miljonair,reizen,vaartuig,zomer
+🛳️|passagiersschip|passagier,schip,veerboot,vervoermiddel,voertuig
+⛴️|veerboot|boot,passagier,veerpont
+🛥️|motorboot|boot,vaartuig,vervoermiddel
+🚢|schip|boot,passagier,passagiersschip,titanic,vaartuig|schip
+✈️|vliegtuig|luchtvaartuig,reizen,vervoermiddel,vliegen,vliegmachine|vliegtuig
+🛩️|vliegtuigje|jet,klein vliegtuig,luchtvaartuig,vervoermiddel,vliegmachine,vliegtuig
+🛫|vertrek van vliegtuig|inchecken,opstijgen,vertrek,vertrekken,vervoermiddel,vliegmachine,vliegtuig,voertuig
+🛬|aankomst van vliegtuig|aankomen,aankomst,landen,landing,vervoermiddel,vliegmachine,vliegtuig,voertuig
+🪂|parachute|activiteit,deltavliegen,hanggliden,parachutespringen,parasailen,skydiven
+💺|stoel|treinstoel,vliegtuigstoel
+🚁|helikopter|roflcopter,roflkopter,vervoermiddel,voertuig
+🚟|zweeftrein|hangend spoor,spoor,vervoermiddel,voertuig,zwevend
+🚠|bergkabelbaan|berg,gondel,kabel,skilift,vervoermiddel,voertuig
+🚡|kabelbaan|baan,gondel,kabel,transportbaan,vervoermiddel,voertuig
+🛰️|satelliet|ruimte,ruimtevaart
+🚀|raket|lancering,ruimte,ruimtereis,vervoermiddel,voertuig|raket
+🛸|vliegende schotel|UFO,aliens,buitenaards,buitenaardse wezens,science fiction,ufo,vervoermiddel,voertuig
+🛎️|piccolobel|balie,baliebel,bel,hotel
+🧳|bagage|inpakken,koffer,reis,reizen,rolkoffer,trolley|koffer
+⌛|zandloper|tijd,timer,zand
+⏳|zandloper met stromend zand|tijd,timer,zand,zandloper
+⌚|horloge|klok,polshorloge,tijd
+⏰|wekker|alarm,klok,tijd|klok
+⏱️|stopwatch|klok,timer
+⏲️|keukenwekker|klok,kookwekker,timer
+🕰️|klok|pendule,staande klok,tijd
+🕛|twaalf uur|00,12,12:00,klok,tijd,twaalf,uur
+🕧|half één|00:30,12,12:30,30,dertig,klok,tijd,twaalf,uur
+🕐|één uur|00,01:00,1,13:00,1:00,klok,tijd,uur,één
+🕜|half twee|1,13:30,1:30,30,dertig,een,klok,tijd,één
+🕑|twee uur|00,02:00,14:00,2,2:00,klok,tijd,twee,uur
+🕝|half drie|14:30,2,2:30,30,dertig,klok,tijd,twee
+🕒|drie uur|00,03:00,15:00,3,3:00,drie,klok,tijd,uur
+🕞|half vier|15:30,3,30,3:30,dertig,drie,klok,tijd
+🕓|vier uur|00,04:00,16:00,4,4:00,klok,tijd,uur,vier
+🕟|half vijf|16:30,30,4,4:30,dertig,klok,tijd,vier
+🕔|vijf uur|00,05:00,17:00,5,5:00,klok,uur,vijf
+🕠|half zes|05:30,17:30,30,5,5:30,dertig,klok,tijd,vijf
+🕕|zes uur|00,06:00,18:00,6,6:00,klok,tijd,uur,zes
+🕡|half zeven|06:30,18:30,30,6,6:30,dertig,klok,tijd,zes
+🕖|zeven uur|00,07:00,19:00,7,7:00,klok,tijd,uur,zeven
+🕢|half acht|07:30,19:30,30,7,7:30,dertig,klok,tijd,zeven
+🕗|acht uur|00,08:00,20:00,8,8:00,acht,klok,tijd,uur
+🕣|half negen|08:30,20:30,30,8,8:30,acht,dertig,klok,tijd
+🕘|negen uur|00,09:00,21:00,9,9:00,klok,negen,tijd,uur
+🕤|half tien|09:30,21:30,30,9,9:30,dertig,klok,negen,tijd
+🕙|tien uur|00,10,10:00,22:00,klok,tien,tijd,uur
+🕥|half elf|10,10:30,22:30,30,dertig,klok,tien,tijd
+🕚|elf uur|00,11,11:00,23:00,elf,klok,tijd,uur
+🕦|half twaalf|11,11:30,23:30,30,dertig,elf,klok,tijd
+🌑|nieuwe maan|avond,donker,maan,maansverduistering,ruimte
+🌒|jonge maansikkel|avond,maan,ruimte,sikkel,wassend,wassende halvemaan
+🌓|maan in eerste kwartier|avond,kwartier,maan,ruimte
+🌔|wassende maan|avond,bolvormig,maan,ruimte,tussen halve maan en volle maan,wassend
+🌕|volle maan|avond,maan,ruimte,vol
+🌖|afnemende maan|afnemend,avond,bolvormig,maan,ruimte,tussen halve maan en volle maan,wassend
+🌗|maan in laatste kwartier|avond,kwartier,maan,ruimte
+🌘|asgrauwe maan|afnemend,afnemende halvemaan,avond,maan,maansikkel,nacht,ruimte,sikkel
+🌙|maansikkel|avond,halvemaan,maan,ramadan,ruimte,sikkel,slapen|maan
+🌚|nieuwe maan met gezicht|avond,gezicht,maan,nieuwe maan-gezicht,ruimte
+🌛|maan met gezicht in eerste kwartier|avond,eerste kwartier,gezicht,kwartier,maan,maan in eerste kwartier met gezicht,ruimte,slapen
+🌜|maan met gezicht in laatste kwartier|avond,gezicht,kwartier,laatste kwartier,maan,maan in laatste kwartier met gezicht,ruimte,slapen
+🌡️|thermometer|koorts,weer
+☀️|zon|felle zon,helder,stralen,weer,zonnig|zon
+🌝|volle maan met gezicht|avond,gezicht,helder,heldere maan,maan,ruimte,vol,volle maan
+🌞|zon met gezicht|gezicht,helder,warm,weer,zon,zonneschijn
+🪐|planeet met ringen|Saturnus,heelal,planeet,ringen,ruimte,zonnestelsel,zwaarmoedig
+⭐|witte middelgrote ster|ster|ster
+🌟|stralende ster|fonkelen,fonkelend,schitteren,schitterend,schittering,ster,stralen
+☁️|wolk|weer
+⛅|zon achter wolk|weer,wolk,zon,zon achter wolken
+⛈️|wolk met bliksem en regen|onweer,regen,weer,wolk
+🌤️|zon achter kleine wolk|weer,wolk,zon
+🌥️|zon achter grote wolk|weer,wolk,zon
+🌦️|zon achter regenwolk|regen,weer,wolk,zon,zon achter wolk met regen
+🌧️|wolk met regen|regen,weer,wolk
+🌨️|wolk met sneeuw|koud,sneeuw,weer,winter,wolk
+🌩️|wolk met bliksem|bliksem,weer,wolk
+🌪️|tornado|storm,weer,wervelwind,wolk
+🌬️|gezicht dat wind blaast|blazen,gezicht,weer,wind,wind met gezicht,wolk
+🌀|cycloon|duizelig,spiraal,twister,tyfoon,weer
+🌈|regenboog|genderqueer,glbt,homoseksueel,lesbisch,lgbt,lgbtq,lgtbqia,lhbt,natuur,pride,queer,regen,transgender,weer
+🌂|ingevouwen paraplu|dichte paraplu,kleding,paraplu,regen,weer
+☂️|paraplu|geopende paraplu,kleding,open paraplu,regen,weer
+☔|paraplu met regendruppels|druppels,kleding,paraplu,regen,weer
+⛱️|strandparasol|parasol,parasol op de grond,regen,zon
+⚡|hoog voltage|bliksem,donderslag,elektriciteit,elektrisch,gevaar,schok,spanning,voltage|bliksem
+❄️|sneeuwvlok|koud,sneeuw,weer
+☃️|sneeuwpop|koud,sneeuw,weer
+⛄|sneeuwpop zonder sneeuwvlokken|koud,sneeuw,sneeuwpop
+☄️|komeet|ruimte,vuurbal
+🔥|vuur|brand,heet,hulpmiddel,vlam|vuur
+💧|druppel|bedroefd,koud,strip,water,weer,zweet|druppel,water
+🌊|golf|Japan,Kanagawa,golfsurfen,golven,oceaan,surfen,water,weer,zee
+🎃|halloweenlantaarn|feest,halloween,lampion,lantaarn,pompoen,pompoenlantaarn,sint maarten
+🎄|kerstboom|Kerstmis,boom,feest,kerstmis,viering|kerstboom
+🧨|rotje|boem,dynamiet,explosief,licht,ontploffing,vonk,vuur,vuurwerk
+✨|sterretjes|*,glinsteren,glinsterende sterren,ster
+🎈|ballon|feest,jarig,verjaardag,vieren,viering|ballon
+🎉|feestknaller|confetti,feest,hoera,jarig,knaller,partypopper,verjaardag,viering
+🎊|confettibal|bal,confetti,feest,hoera,jarig,verjaardag,viering
+🎋|tanabataboom|boom,boom met papierlinten,feest,japans,papierlinten,tanabata
+🎍|dennenboomversiering|bamboe,den,dennentakdecoratie,feest,japans,plant
+🎎|Japanse poppen|feest,festival,japans,japanse poppen,pop,poppen,viering
+🎏|karperslinger|feest,karper,karpers,karperwimpel,slinger,wimpel
+🎐|windorgel|bel,feest,wind,windklokkenspel
+🎀|strik|feest,roze lint,viering
+🎁|ingepakt cadeau|cadeau,cadeautje,cadeauverpakking met strik,feest,ingepakt,verpakking|cadeau
+🎗️|bewustzijnslintje|herinnering,herinneringslintje,lintje,viering
+🎖️|militaire medaille|medaille,militair,onderscheiding,viering
+🏆|trofee|beker,gewonnen,kampioen,overwinning,prijs,winnaar|beker
+🏅|sportmedaille|eerste,eerste plaats,gewonnen,medaille,medaille 1e plaats,medaille met ster,winnaar
+🥇|medaille 1e plaats|eerste,gewonnen,goud,gouden,medaille,winnaar|medaille
+🥈|medaille 2e plaats|medaille,tweede,tweede plaats,zilver
+🥉|medaille 3e plaats|brons,bronzen,derde,derde plaats,medaille
+⚽|voetbal|bal,futsal,messi,ronaldo,sport|bal,voetbal
+⚾|honkbal|bal,sport
+🥎|softbal|bal,handschoen,onderarm,onderhands,sport,werpen
+🏀|basketbal|bal,basket,sport
+🏐|volleybal|bal,wedstrijd
+🏈|american football|amerikaans,bal,football,sport,super bowl
+🏉|rugby|bal,football,sport,voetbal
+🎾|tennis|bal,sport,tennisbal,tennisracket
+🥏|frisbee|schijf,ultiem,ultimate,vliegende schotel,werpschotel
+🎳|bowlen|bal,spel,sport,strike
+🏏|cricket|bal,bat,cricketbat,cricketbat en bal,slaghout,sport,wedstrijd
+🏑|hockey|bal,hockeystick,hockeystick en bal,sport,stick,veld,wedstrijd
+🏒|ijshockeystick en puck|ijs,ijshockey,puck,sport,stick,wedstrijd
+🥍|lacrosse|bal,doel,sport,stick
+🏓|pingpong|bal,bat,batje,sport,tafeltennis,wedstrijd
+🏸|badminton|badmintonracket en shuttle,pluimbal,racket,shuttle,sport,wedstrijd
+🥊|bokshandschoen|boksen,handschoen,sport
+🥋|pak voor vechtsporten|judo,karate,kunst,taekwondo,uniform,vecht
+🥅|doelnet|doel,goal,net,sport
+⛳|vlag in hole|golf,hole,sport
+⛸️|schaats|ijs,kunstschaatsen,schaatsen,sport,witte schaats
+🎣|vishengel|hengel,sport,vis
+🤿|duikbril|duiken,duikmasker,onder water,scuba,scubaduiken,snorkelen,vis,zee
+🎽|hardloopshirt|atletiek,hardlopen,shirt,sjerp,sport
+🎿|ski’s|laars en skis,ski,skis,skischoen,skiën,sneeuw,sport,wintersport
+🛷|slee|rodelen,roetsjen,slede,sleetje,sleeën,sneeuw
+🥌|curlingsteen|curling,kei,spel,sport,steen
+🎯|directe treffer|bullseye,bull’s eye,darts,doelwit,in de roos,spel,sport,treffer,voltreffer
+🪀|jojo|fluctueren,kinderen,op en neer,speelgoed,spelen
+🪁|vlieger|buiten,opstijgen,spelen,vliegen,zweven
+🔫|waterpistool|gereedschap,pistool,revolver,vuurwapen,wapen,water
+🎱|biljart|8,8 ball,8-ball,acht,bal,pool,spel
+🔮|kristallen bol|bol,glazen bol,kristal,magie,sprookje,toekomst voorspellen,waarzeggen,waarzeggerij
+🪄|toverstok|goochelaar,goochelen,heks,magie,magiër,tovenaar,toveren,tovertruc
+🎮|videogame|controller,game,gamecontroller,playstation,spel,videospel,xbox
+🕹️|joystick|game,videogame,videospel
+🎰|fruitautomaat|casino,eenarmige bandiet,gokkast,gokken,spel
+🎲|dobbelsteen|dobbelen,dobbelstenen,spel,yahtzee
+🧩|puzzelstukje|aanwijzing,gekoppeld,legpuzzel,passen,passend,puzzel,schakel,stukje
+🧸|teddybeer|beer,beertje,knuffel,knuffelbeer,knuffelbeest,pluche,speelgoed,speeltje,teddy beer
+🪅|piñata|Mexicaans,Mexico,cinco de mayo,feest,snoep,snoepgoed,vieren,viering
+🪩|spiegelbal|dans,dansen,disco,discobal,feest,glitter
+🪆|matroesjka|Rusland,Russisch,baboesjka,baboesjka’s,genest,pop,poppetjes,rusland
+♠️|schoppen|kaart,kaarten,spel
+♥️|harten|hart,kaart,kaarten,spel
+♦️|ruiten|kaart,kaarten,ruit,spel,vorm
+♣️|klaveren|kaart,kaarten,klaver,spel
+♟️|pion|schaken,slachtoffer,waardeloos
+🎭|toneelkunsten|kunst,masker,maskers,optreden,theater,toneel,toneelkunst,treurspel
+🎨|schilderspalet|creatief,kleurrijk,kunst,kunstzinnig,museum,palet,schilderen,schilderij
+🧵|garen|draad,klos,naaien,naald
+🪡|naald|borduren,draad,hechten,hechtingen,hobby,kleding,kleermaken,naaien,speld
+🧶|wol|bal,bol,breien,draad,haken
+🪢|knoop|boot,geknoopt,hobby,knopen,kronkel,padvinder,streng,touw,zeilen
+👓|bril|bijziend,brillen,kleding,oog,verziend,zien,zonnebril
+🕶️|zonnebril|bril,brillen,donker,oog
+🥽|oogscherm|bescherming,bril,duik,duiken,lassen,oog,zwemmen
+🥼|labjas|dokter,dr.,experiment,jas,kleding,lab,wetenschapper,wit
+🦺|veiligheidsvest|gevaarlijk,noodgeval,veilig,veiligheid,vest
+👔|stropdas|formeel,kleding,overhemd,pak
+👕|T-shirt|blauw shirt,kleding,kraag,poloshirt,shirt,vrijetijdskleding|shirt
+👖|spijkerbroek|broek,jeans,kleding|broek
+🧣|sjaal|koud,nek
+🧤|handschoenen|hand
+🧥|jas|blazer,brr,jack,koud,warm aankleden
+🧦|sokken|kousen
+👗|jurk|blauwe jurk,dansen,kleding,kledingstuk,sjiek,winkelen|jurk
+👘|kimono|japans,japon,kleding
+🥻|sari|jurk,kledij,kleding
+🩱|badpak|badpak uit één stuk,strand,zomer,zwembad,zwemgerief,zwemmen,zwempak
+🩲|slip|onderbroek,ondergoed,sporten,strand,zwembroek,zwemgerief,zwemkleding,zwemmen
+🩳|korte broek|badpak,broek,ondergoed,pak,zwem
+👙|bikini|kleding,zwembad,zwemkleding,zwemmen
+👚|dameskleding|blouse,dames,kleding,shirt
+👛|portemonnee|accessoire,beurs,geld uitgeven,kleding,knip,munt,portefeuille,roze portemonnee,winkelen
+👜|handtas|accessoire,kleding,modieuze tas,tas,winkelen|tas
+👝|tasje|accessoire,clutch,enveloptas,handtas,kleding,tas
+🛍️|boodschappentassen|hotel,tas,winkelen
+🎒|schooltas|boekentas,rugzak,school,tas|rugzak
+🩴|teenslipper|sandaal,sandalen,schoen,slipper,strand,strandslipper,zōri
+👞|herenschoen|formeel,kleding,leren schoen,man,nette schoen,schoen
+👟|sportschoen|atletiek,hardlopen,kleding,rennen,schoen,sneaker,sporten|schoen
+🥾|wandelschoen|backpacken,bruin,buiten,kamperen,laars,schoen,wandelen
+🥿|platte schoen|ballerina,ballerina’s,comfortabel,flatjes,instapper,slip-on
+👠|schoen met hoge hak|hak,hoge hak,kleding,naaldhak,pump,schoen,stiletto,vrouw
+👡|damessandaal|hak,hoge hak,kleding,muiltje,sandaal,schoen,schoen met open teen,vrouw
+🩰|balletschoenen|ballerina,ballet,dans,dansen,pirouette,schoenen,spitzen
+👢|dameslaars|kleding,laars,schoen,vrouw
+👑|kroon|adel,game of thrones,kleding,koning,koningin,koninklijk,middeleeuwen,vorst,vorstin
+👒|dameshoed|hoed,hoed met strik,kleding,vrouw
+🎩|hoge hoed|fancy,formeel,goochelen,goochelhoed,hoed,hoog,kleding|hoed
+🎓|academische baret|afstuderen,baret,feest,hoed,kleding,opleiding,student
+🧢|pet|baseballcap,hoofddeksel
+🪖|legerhelm|helm,krijger,leger,militair,oorlog,soldaat,vechter,voorwerp
+⛑️|helm van reddingswerker|gezicht,helm,hoed,hulp,kruis,redding,werknemer
+📿|gebedssnoer|gebed,gebedsketting,gebedskralen,geloof,ketting,kleding,kralen
+💄|lippenstift|afspraakje,cosmetica,date,make-up,opmaken
+💍|ring|bruiloft,diamant,glinsteren,romantiek,schitteren,trouwen,verloving
+💎|edelsteen|bruiloft,diamant,juweel,romantiek,trouwen,verloving|diamant
+🔇|speaker uit|dempen,geen geluid,geluid uit,luidspreker,mute,speaker,stil,volume
+🔈|speaker|laag volume,luidspreker,volume,zacht
+🔉|speaker aan|gemiddeld volume,luidspreker,speaker,volume
+🔊|speaker luid|hard,hoog volume,luid,luidspreker,speaker,volume
+📢|luidspreker|luid,megafoon,toespraak,toespreken
+📣|megafoon|communicatie,geluid,gouden megafoon,juichen,versterken
+📯|posthoorn|blaasinstrument,hoorn,jachthoorn,post
+🔔|bel|kerkklok,klok,luiden,pauze,rinkelen|bel
+🔕|doorgestreepte bel|bel,dempen,geen,geen geluid,geluid uit,niet toegestaan,stil,stilte
+🎼|notenschift|g-sleutel,muziek,partituur
+🎵|muzieknoot|achtste noten,muziek,noot|muzieknoot
+🎶|muzieknoten|achtste noten,geluid,muziek,noot,noten
+🎙️|studiomicrofoon|microfoon,muziek,studio
+🎤|microfoon|geluid,karaoke,muziek,zingen|microfoon
+🎧|hoofdtelefoon|geluid,koptelefoon,oordopje|koptelefoon
+📻|radio|entertainment,muziek
+🎷|saxofoon|instrument,muziek,muziekinstrument,sax
+🎺|trompet|instrument,muziek,muziekinstrument
+🪗|accordeon|bandoneon,concertina,instrument,muziek,trek,trekzak
+🎸|gitaar|instrument,muziek,muziekinstrument,strat,stratocaster
+🎻|viool|instrument,muziek,muziekinstrument,stradivarius
+🪕|banjo|besnaard,instrument,muziek,snaarinstrument,spelen
+🥁|trommel|drummen,drums,drumsticks,muziek,muziekinstrument,trommelen,trommelstokken|drum,trommel
+🪘|hoge trom|beat,conga,hoog,instrument,ritme,trom
+📱|mobiele telefoon|bellen,communicatie,mobiel,smartphone,telefoon|telefoon
+📲|mobiel met pijl|bellen,mobiel,mobiele telefoon,ontvangen,pijl,smartphone,telefoon
+☎️|telefoon|rode telefoon met hoorn,vaste telefoon
+📞|telefoonhoorn|bellen,hoorn,telefoon
+📠|fax|communicatie,faxapparaat
+🔌|stekker|elektriciteit,elektrisch
+💻|laptop|computer,notebook,pc,personal computer|computer
+🖥️|desktop|beeldscherm,computer,monitor
+🖨️|printer|afdrukken,computer
+🖱️|computermuis|computer,muis
+🖲️|trackball|computer
+💿|optische schijf|blu-ray,cd,cd-rom,computer,dvd,optisch,schijf
+📀|dvd|blu-ray,cd,computer,optisch,schijf
+🧮|abacus|berekenen,optellen,rekenen,rekenmachine,tellen,telraam
+🎥|filmcamera|bioscoop,bollywood,camera,film,hollywood,opnemen
+📽️|filmprojector|bioscoop,film,projector,video
+🎬|klapbord|actie,entertainment,film,filmklapper,filmset,klapper,opnames
+📺|tv|beeld,beeldbuis,televisie|televisie
+📷|camera|fotocamera,fotograferen,selfie,snap,video|camera
+📸|camera met flitser|camera,flitser,fotograferen,video
+📹|videocamera|camcorder,camera,video
+🔍|vergrootglas naar links gericht|gereedschap,glas,vergrootglas,vergroten,zoeken
+🔎|vergrootglas naar rechts gericht|gereedschap,glas,vergrootglas,vergroten,zoeken
+🕯️|kaars|kaarslicht,licht|kaars
+💡|gloeilamp|elektrisch,idee,lamp,licht,peertje,strip|lamp
+🔦|zaklamp|elektrisch,lamp,licht,zaklantaarn
+🏮|rode papieren lantaarn|bar,lantaarn,licht,rood
+🪔|diya-lamp|diya,lamp,licht,olie,vlam
+📖|geopend boek|boek,geopend,open|boek
+📚|boeken|boek,educatie,kennis,lezen,onderwijs,opleiding,school
+📜|rol|papier,papierrol,perkament,perkamentpapier
+🗞️|opgerolde krant|dagblad,krant,nieuws,nieuwsblad,opgerold,weekblad
+🔖|bladwijzer|markering
+🏷️|label
+🪙|munt|dollar,euro,geld,goud,metaal,rijk,schat,zilver
+💰|zak met geld|dollar,geld,geldzak,rijk,zak|geld
+💸|vliegend geld|bankbiljet,biljet,briefgeld,dollar,geld,geld met vleugels,vleugels,vliegen,vliegend bankbiljet
+🧾|kassabon|administratie,bewijs,boekhouden,boekhouding,bonnetje,factuur,kwitantie,rekening
+📨|inkomende post|binnengekomen,brief,e-mail,elektronische post,envelop,inkomend,mail,ontvangen,post
+📩|envelop met pijl|brief,communicatie,e-mail,envelop,omlaag,pijl,post,uitgaand,verzenden,verzonden
+📤|postvak uit|brief,mail,post,postvak,uitgaand,verzonden
+📥|postvak in|brief,inkomend,mail,ontvangen,post,postvak
+📦|pakket|bezorging,dichtgeplakte doos,doos,pakketje
+📫|gesloten brievenbus met vlaggetje omhoog|brievenbus,gesloten,post,postbus
+📪|gesloten brievenbus met vlaggetje omlaag|brievenbus,gesloten,omlaag,post,postbus
+📬|open brievenbus met vlaggetje omhoog|brievenbus,open,post,postbus
+📭|open brievenbus met vlaggetje omlaag|brievenbus,omlaag,open,post,postbus
+📮|brievenbus|brief posten,brievenbus met brief,post,postbus
+🗳️|stembus met stembiljet|doos,stem uitbrengen,stembus
+✏️|potlood
+✒️|kroontjespen met zwarte punt|pen,punt,vulpen
+🖋️|vulpen|pen
+🖊️|pen|ballpoint,balpen|pen
+🖌️|kwast|penseel,schilderen,schilderkwast,verven
+🖍️|krijtje|krijt,rood krijtje
+📝|memo|aantekeningen,opmerkingen,papier,potlood
+💼|aktentas|aktetas,boekentas,handtas,kantoor
+📁|bestandsmap|bestand,map
+📂|geopende map|bestand,geopende bestandsmap,map,open
+📇|kaartindex|index,kaart,rolodex,systeemkaarten
+📋|klembord|notities,to-dolijst
+📌|punaise|speld
+📍|ronde speld|kaart,kopspeld,locatie,speld
+📎|paperclip|clip
+🖇️|twee paperclips aan elkaar|aan elkaar,paperclip,paperclips,vastgemaakt
+📏|liniaal|meetinstrument,meten,rechte lijn,wiskunde
+📐|geodriehoek|driehoek,geo,liniaal,meetinstrument,meten,wiskunde
+✂️|schaar|gereedschap,knippen
+🗃️|kaartenbak|archief,bak,kaart
+🗑️|prullenmand|prullenbak,recyclen
+🔒|slot|gesloten slot,privé|slot
+🔓|geopend hangslot|gekraakt slot,geopend,hangslot,open,open slot,openen
+🔏|slot met pen|inkt,pen,privacy,slot,slot met vulpen,vulpen
+🔐|gesloten slot met sleutel|beveiligd,gesloten,sleutel,slok,slot met sleutel
+🔑|sleutel|beveiligd,op slot,openen,wachtwoord
+🗝️|oude sleutel|aanwijzing,oud,ouderwetse sleutel,sleutel,slot
+🔨|hamer|gereedschap,timmeren
+🪓|bijl|gereedschap,hakken,hout,houthakker,splijten
+⛏️|pikhouweel|gereedschap,mijnbouw
+⚒️|twee hamers|gereedschap,hamer,hamer en pikhouweel,hamers,pikhouweel
+🛠️|hamer en moersleutel|gereedschap,hamer,klussen,moersleutel
+🗡️|dolk|mes,wapen|zwaard
+⚔️|gekruiste zwaarden|degens gekruist,gekruist,wapen,zwaarden
+💣|bom|cartoonbom,explosie,gevaarlijk,ontploffing,strip
+🪃|boemerang|Australië,buiten,reactie,spel,terugslag
+🏹|pijl en boog|boog,boogschieten,boogschutter,horoscoop,pijl,sport,sterrenbeeld,wapen
+🛡️|schild|bescherming,middeleeuwen,wapen
+🪚|houtzaag|afzagen,gereedschap,hout,timmeren,timmerman,voorwerp,zaag,zagen|zaag
+🔧|moersleutel|engelse sleutel,gereedschap,schroefsleutel
+🪛|schroevendraaier|gereedschap,klussen,repareren,schroef
+🔩|bout en moer|bout,gereedschap,moer|moer
+⚙️|tandwiel|gereedschap,instellingen,radertje,tandrad
+🗜️|lijmklem|bankschroef,gereedschap,samendrukken
+⚖️|weegschaal|Libra,balans,dierenriem,gerechtigheid,gewichten,horoscoop,recht,sterrenbeeld,weegschaal in balans
+🦯|taststok|blind,blindenstok,lopen,toegankelijkheid
+🔗|schakels|twee ringen
+⛓️|kettingen|ketting
+🪝|haak|aanbeveling,bocht,hengel,kronkel,vangen,verstrikken,vissen
+🧰|gereedschapskist|doos,gereedschap,kist,monteur,rode kist
+🧲|magneet|aantrekking,aantrekkingskracht,hoefijzer,magnetisch,positief negatief,uvormig
+🪜|ladder|klimmen,omhoog,omlaag,sport,trede,voorwerp
+⚗️|distilleerkolf|gereedschap,scheikunde
+🧪|reageerbuis|chemicus,experiment,lab,laboratorium,scheikunde,scheikundige,wetenschap
+🧫|petrischaal|bacterie,bacteriën,biologe,biologie,bioloog,cultuur,kweek,lab,laboratorium
+🧬|DNA|biologe,bioloog,dna,evolutie,gen,genetica,genetisch,leven
+🔬|microscoop|experiment,gereedschap,instrument,laboratorium,onderzoek,wetenschap
+🔭|telescoop|buitenaards leven,gereedschap,heelal,instrument,sterrenkijker,wetenschap
+📡|satellietschotel|antenne,communicatie,satelliet,schotel
+💉|injectiespuit|dokter,gereedschap,griep,injectie,medicijn,naald,spuit,vaccinatie,ziek
+🩸|bloeddruppel|bloed,bloeden,donatie,druppel,medicijnen,menstruatie,verwonding
+💊|pil|dokter,geneeskunde,medicatie,medicijn,vitamine,ziek
+🩹|pleister|bloed,pijn,snee,verband,wond,ziekenhuis
+🩼|kruk|gewond,handicap,lopen,mobiliteitshulp,stok,wandelstok
+🩺|stethoscoop|arts,dokter,geneeskunde,hart,medicijnen,ziekenhuis
+🪞|spiegel|make-up,opmaken,reflectie,reflector,speculum,spiegelbeeld,spiegels,voorwerp,weerspiegeling
+🛏️|bed|hotel,slapen
+🛋️|bank en lamp|bank,hotel,lamp,sofa
+🪑|hoge stoel|meubels,meubelstuk,stoel,zetel,zitten|stoel
+🚽|toilet|wc
+🪠|ontstopper|kracht,loodgieter,poep,wc,zuiger,zuigkracht
+🚿|douche|douchekop,water
+🛁|badkuip|bad,badkuip met douche
+🪤|muizenval|aas,kaas,lokken,strik,valstrik,vangen
+🪒|scheermes|baard,badkamer,mesjes,scheren,scherp,voorwerp
+🧴|lotionfles|crème,huidcrème,hydraterende lotion,lotion,lotion flacon,moisturizer,shampoo,zonnebrandcrème,zonnebrandolie
+🧷|veiligheidsspeld|luier,luierspeld,punk,speld
+🧹|bezem|bezemsteel,heks,schoonmaken,vegen
+🧺|mand|boeren,landbouw,oogsten,picknick,wasgoed,wasmand
+🧻|rol papier|closetrol,keukenrol,papieren handdoek,toiletpapier,toiletrol,wc-papier,wc-rol
+🪣|emmer|aker,dweil,dweilen,poetsen,putemmer,schoonmaken,vat,voorwerp,water
+🧼|zeep|baden,inzepen,schoon,schoonmaken,schuim,stuk zeep,wassen,zeepbakje,zeephouder
+🫧|zeepbellen|bad,bubbel,bubbels,onderwater,schoon,wassen,zeep
+🪥|tandenborstel|badkamer,borstel,hygiëne,poetsen,tanden,tandheelkunde,toiletartikelen
+🧽|spons|absorberen,absorberend,baden,poreus,schoonmaken,schrobben
+🧯|brandblusapparaat|blusapparaat,blussen,blusser,brandblusser,doven,vuur
+🛒|winkelwagen|boodschappen,shoppen,wagen,wagentje,winkelen
+🚬|sigaret|roken
+⚰️|doodskist|dood,kist,vampier
+🪦|grafsteen|begraafplaats,begrafenis,dood,graf,grafzerk,kerkhof,overleden,voorwerp
+⚱️|urn|as,begrafenis,dood
+🧿|Nazar-amulet|Nazar,amulet,bedel,blauw,boze oog,kraal,nazar,nazar-amulet,talisman
+🪬|hamsa|Fatima,Maria,Mirjam,amulet,bescherming,geluk,hand,handpalm,oog
+🗿|moai-beeld|beelden,gezicht,moai,paaseiland,reizen,standbeeld
+🪧|plakkaat|bord,demonstratie,mars,poster,protest,protesteren,slogan,voorwerp
+🏁|geblokte vlag|Formule 1,finish,geblokt,racen,sport,vlag
+🚩|driehoekige vlag|golf,locatie,puntvlag,vlag|vlag
+🎌|gekruiste vlaggen|feest,gekruist,japans,kruis
+🏴|zwarte vlag|vlag,wapperend,zwart
+🏳️|witte vlag|vlag,wapperend,wit`.split('\n').map(r => { const [e, naam, t = '', s = ''] = r.split('|'); return {e, naam, t:t ? t.split(',') : [], s:s ? s.split(',') : []}; });
+const VOORBEELDEN = ['🏠', '🚗', '🐕', '🐘', '🎂', '🚀', '🎸', '☕'];
+const kaal = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 -]/g, ' ').trim();
+for (const d of DINGEN) { d.k = kaal(d.naam); d.w = d.k.split(/[ -]+/); d.t = d.t.map(kaal); d.s = d.s.map(kaal); }
+// Meervoud en verkleinwoord terugbrengen naar het grondwoord: katten → kat, bomen → boom, hondje → hond.
+function vormenVan(w) {
+  const uit = new Set([w]);
+  const stam = x => {
+    if (x.length < 2) return;
+    uit.add(x);
+    if (/([^aeiou])\1$/.test(x)) uit.add(x.slice(0, -1));
+    if (/[^aeiou][aeou][^aeiouwx]$/.test(x)) uit.add(x.slice(0, -1) + x.slice(-2));
+    if (/v$/.test(x)) uit.add(x.slice(0, -1) + 'f');
+    if (/z$/.test(x)) uit.add(x.slice(0, -1) + 's');
+    const m = x.match(/^(.*[^aeiou])([aeou])([vz])$/); if (m) uit.add(m[1] + m[2] + m[2] + (m[3] === 'v' ? 'f' : 's'));
+  };
+  if (w.endsWith('en')) stam(w.slice(0, -2));
+  if (w.endsWith('s')) stam(w.slice(0, -1));
+  for (const u of ['etje', 'pje', 'kje', 'tje', 'je']) for (const v of [u, u + 's']) if (w.endsWith(v)) { stam(w.slice(0, -v.length)); if (u === 'kje') stam(w.slice(0, -v.length) + 'g'); }
+  return [...uit];
+}
+function zoekDingen(vraag) {
+  const los = vraag.match(/\p{Extended_Pictographic}(\ufe0f|\u200d\p{Extended_Pictographic}|\p{Emoji_Modifier})*/u);
+  if (los) return [DINGEN.find(d => d.e.replace(/\ufe0f/g, '') === los[0].replace(/\ufe0f/g, '')) || {e:los[0], naam:'emoji'}];
+  const q = kaal(vraag).replace(/^((een|de|het|mijn|n|t)\s+)+/, '').trim(); if (q.length < 2) return [];
+  const woorden = [q, ...q.split(/\s+/).filter(w => w.length > 2)], punten = new Map();
+  const geef = (d, p) => { if (p > (punten.get(d) || 0)) punten.set(d, p); };
+  woorden.forEach((woord, i) => vormenVan(woord).forEach(v => { const min = i * 3 + (v === woord ? 0 : 1);
+    for (const d of DINGEN) {
+      if (d.s.includes(v)) geef(d, 110 - min);
+      else if (d.k === v) geef(d, 100 - min);
+      else if (d.w.includes(v)) geef(d, 80 - min);
+      else if (d.t.includes(v)) geef(d, 60 - min);
+      else if (v.length > 2 && d.w.some(w => w.startsWith(v))) geef(d, 40 - min);
+      // Samenstelling: racefiets eindigt op fiets
+      else if (v.length > 4) for (const n of [d.k, ...d.s]) if (n.length > 2 && v.endsWith(n)) geef(d, 20 + n.length - min);
+    }
+  }));
+  const max = Math.max(0, ...punten.values());
+  return [...punten].filter(p => max < 41 || p[1] > 41).sort((a, b) => b[1] - a[1]).slice(0, 8).map(p => p[0]);
+}
+const beeld = new Map(), PX = 240, VERH = 2.08; // een teken is ruim twee keer zo hoog als breed
+function lees(e) { // tekent de emoji één keer groot en bewaart dekking en helderheid per pixel
+  if (beeld.has(e)) return beeld.get(e);
+  const c = document.createElement('canvas'); c.width = c.height = PX;
+  const g = c.getContext('2d', {willReadFrequently:true}); g.font = PX * .72 + 'px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, PX / 2, PX / 2);
+  const d = g.getImageData(0, 0, PX, PX).data; let x0 = PX, x1 = -1, y0 = PX, y1 = -1;
+  for (let y = 0; y < PX; y++) for (let x = 0; x < PX; x++) if (d[(y * PX + x) * 4 + 3] > 100) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  const r = x1 < 0 ? null : {d, x0, y0, w:x1 - x0 + 1, h:y1 - y0 + 1}; beeld.set(e, r); return r;
+}
+function emojiMasker(e, pct) {
+  const b = lees(e); if (!b) return [];
+  let basis = Math.min(19, st.breedte - 2, Math.round(b.w / b.h * 12 * VERH)); if (basis % 2 === 0) basis--;
+  const W = doelBreedte(Math.max(3, basis), pct), H = Math.max(1, Math.round(b.h / b.w * W / VERH)), dek = [], licht = [];
+  for (let r = 0; r < H; r++) for (let k = 0; k < W; k++) {
+    let n = 0, a = 0, l = 0;
+    for (let y = Math.floor(b.y0 + b.h * r / H); y < b.y0 + b.h * (r + 1) / H; y++) for (let x = Math.floor(b.x0 + b.w * k / W); x < b.x0 + b.w * (k + 1) / W; x++) {
+      const i = (y * PX + x) * 4; n++; if (b.d[i + 3] > 100) { a++; l += .3 * b.d[i] + .59 * b.d[i + 1] + .11 * b.d[i + 2]; }
+    }
+    dek.push(a / n); licht.push(a ? l / a : 0);
+  }
+  const spiegel = i => Math.floor(i / W) * W + W - 1 - i % W, som = dek.reduce((x, y) => x + y, 0);
+  if (dek.reduce((s, v, i) => s + Math.abs(v - dek[spiegel(i)]), 0) / som < .12) { // bijna symmetrisch: maak het precies symmetrisch
+    for (const l of [dek, licht]) l.map((v, i) => (v + l[spiegel(i)]) / 2).forEach((v, i) => { l[i] = v; });
+  }
+  const vol = licht.filter((v, i) => dek[i] > .8).sort((x, y) => x - y), midden = vol[vol.length >> 1];
+  return Array.from({length:H}, (_, r) => Array.from({length:W}, (_, k) => {
+    const i = r * W + k; return dek[i] >= .5 && !(st.details && dek[i] > .9 && Math.abs(licht[i] - midden) > 70) ? 1 : 0;
+  }));
+}
+
+/* ---------- Weergave ---------- */
+const uit = $('#uit'), mv = (n, e, m) => n + ' ' + (n === 1 ? e : m);
+let resultaat = '';
+function toon() {
+  const vorm = masker(), r = maak(st.tekst, vorm, st.breedte, st.boven, st.onder, st.scherp);
+  resultaat = r.uit;
+  uit.textContent = r.uit;
+  const tekort = r.nodig - r.aantal, t = $('#tekort'), l = $('#letop');
+  t.hidden = tekort <= 0;
+  t.lastElementChild.textContent = tekort > 0 ? 'Nog ' + mv(tekort, 'teken', 'tekens') + ' nodig om de vorm helemaal te omlijsten.' : '';
+  const op = [];
+  if (zelf() && !vorm.length) op.push('Je tekening is nog leeg. Teken een vorm in het raster.');
+  if (/\p{Extended_Pictographic}/u.test(st.tekst.replace(/[©®™]/g, ''))) op.push('Emoji zijn breder dan een letter, daardoor kan de vorm verschuiven.');
+  if (st.wa && st.breedte > WA_MAX) op.push('Breder dan ' + WA_MAX + ' tekens: WhatsApp kan de regels op een telefoon afbreken, dan valt de vorm uit elkaar.');
+  if (st.wa && st.tekst.includes('```')) op.push('Je tekst bevat zelf ```. Dat verstoort de WhatsApp-opmaak.');
+  l.hidden = !op.length; l.lastElementChild.textContent = op.join(' ');
+  $('#status').textContent = r.aantal + ' tekens, ' + r.nodig + ' nodig voor de vorm.' +
+    (r.extra ? ' De rest loopt door op ' + mv(r.extra, 'extra regel', 'extra regels') + '.' : '');
+  $('#tip').innerHTML = ICOON.info + (st.wa
+    ? '<span><b>WhatsApp:</b> plak en verstuur. De ``` rond de tekst zorgen voor Monospace.</span>'
+    : '<span><b>Signal:</b> plak, selecteer alle tekst → drie puntjes / Opmaak → <b>Monospace</b>.</span>');
+  $('#o-pct').textContent = st.pct + '%' + (vorm.length ? ', ' + vorm[0].length + ' tekens breed' : '');
+  $('#pctinfo').hidden = !teGroot;
+  $('#pctinfo').textContent = teGroot ? 'Groter past niet bij ' + st.breedte + ' tekens per regel.' : '';
+  $('#kopieer').disabled = !r.uit;
+  pasLettergrootte();
+  klaarMetKopie();
+  bewaar();
+}
+// Lettergrootte zo kiezen dat een volle regel altijd binnen de bubbel past.
+const meter = document.createElement('canvas').getContext('2d');
+function pasLettergrootte() {
+  const chat = $('.chat'), cs = getComputedStyle(chat), bs = getComputedStyle($('.bubbel'));
+  const ruimte = chat.clientWidth - parseFloat(cs.paddingLeft) * 2 - parseFloat(bs.paddingLeft) * 2 - 1;
+  // Meten via canvas: een brede meet-tekst in de pagina zelf laat mobiele browsers verspringen.
+  meter.font = '100px ' + getComputedStyle(uit).fontFamily;
+  const em = meter.measureText('0'.repeat(100)).width / 10000;
+  uit.style.fontSize = Math.min(16, Math.floor(ruimte / (st.breedte * em) * 10) / 10) + 'px';
+}
+new ResizeObserver(pasLettergrootte).observe($('.chat'));
+
+const miniatuur = m => {
+  let d = ''; const b = m[0].length, h = m.length;
+  m.forEach((r, y) => { for (let x = 0; x < b; x++) if (r[x]) { let e = x; while (r[e]) e++; d += 'M' + x + ' ' + y * 2 + 'h' + (e - x) + 'v2h-' + (e - x) + 'z'; x = e; } });
+  return '<svg viewBox="0 0 ' + b + ' ' + h * 2 + '" aria-hidden="true"><path d="' + d + '"/></svg>';
+};
+const tabs = $('.tabs');
+tabs.innerHTML = [...CATEGORIEEN.map(c => c.naam.replace('&', '&amp;')), ICOON.pen + 'Zelf tekenen', ICOON.zoek + 'Noem een voorwerp'].map((n, i) => '<button class="tab" role="tab" id="tab' + i + '" aria-controls="paneel">' + n + '</button>').join('');
+function toonTab() {
+  $$('.tab').forEach((t, i) => { t.setAttribute('aria-selected', i === st.tab); t.tabIndex = i === st.tab ? 0 : -1; });
+  $('#paneel').setAttribute('aria-labelledby', 'tab' + st.tab);
+  $('#teken').hidden = !zelf(); $('#noem').hidden = !noem(); $('#vast').hidden = st.tab > 2;
+  if (noem()) toonDingen();
+  if (st.tab < 3) {
+    $('#vast').innerHTML = CATEGORIEEN[st.tab].vormen.map(v => '<button class="vorm" data-v="' + v.naam + '" aria-pressed="' + (v.naam === st.vorm) + '">' + miniatuur(v.m) + '<span>' + v.naam + '</span></button>').join('');
+  }
+}
+tabs.addEventListener('click', e => { const t = e.target.closest('.tab'); if (t) kiesTab(+t.id.slice(3)); });
+tabs.addEventListener('keydown', e => {
+  const d = {ArrowRight:1, ArrowLeft:-1}[e.key]; if (!d) return;
+  e.preventDefault(); kiesTab((st.tab + d + 5) % 5); $('#tab' + st.tab).focus();
+});
+function kiesTab(i) {
+  st.tab = i;
+  // Een categorie openen toont meteen een vorm uit die categorie.
+  if (i < 3 && !CATEGORIEEN[i].vormen.some(v => v.naam === st.vorm)) st.vorm = CATEGORIEEN[i].vormen[0].naam;
+  toonTab(); toon();
+}
+$('#vast').addEventListener('click', e => {
+  const k = e.target.closest('.vorm'); if (!k) return;
+  st.vorm = k.dataset.v;
+  $$('#vast .vorm').forEach(v => v.setAttribute('aria-pressed', v === k));
+  toon();
+});
+
+function toonDingen() {
+  const vraag = st.zoek.trim();
+  const lijst = (vraag ? zoekDingen(vraag) : VOORBEELDEN.map(e => DINGEN.find(d => d.e === e))).filter(d => lees(d.e));
+  if (!lijst.some(d => d.e === st.ding)) st.ding = lijst.length ? lijst[0].e : null;
+  $('#zoekinfo').textContent = !vraag ? 'Voorbeelden:' : lijst.length ? 'Gevonden, tik om te kiezen:' :
+    'Geen plaatje gevonden voor "' + vraag + '". Probeer een algemener woord, plak een emoji of kies Zelf tekenen.';
+  const vak = $('#dingen'); vak.textContent = '';
+  const gezien = new Set(); // vormen die er precies hetzelfde uitzien maar één keer tonen
+  for (const d of lijst) {
+    const mini = miniatuur(emojiMasker(d.e, 100));
+    if (gezien.has(mini) && d.e !== st.ding) continue; gezien.add(mini);
+    const k = document.createElement('button'), n = document.createElement('span');
+    k.className = 'vorm'; k.dataset.e = d.e; k.setAttribute('aria-pressed', d.e === st.ding);
+    k.innerHTML = mini; n.textContent = d.naam; k.append(n); vak.append(k);
+  }
+}
+let zoekKlok;
+$('#zoek').value = st.zoek;
+$('#zoek').addEventListener('input', e => { clearTimeout(zoekKlok); zoekKlok = setTimeout(() => { st.zoek = e.target.value; st.ding = null; toonDingen(); toon(); }, 150); });
+$('#zoek').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+$('#dingen').addEventListener('click', e => {
+  const k = e.target.closest('.vorm'); if (!k) return;
+  st.ding = k.dataset.e; $$('#dingen .vorm').forEach(v => v.setAttribute('aria-pressed', v === k)); toon();
+});
+$('#details').checked = st.details;
+$('#details').addEventListener('change', e => { st.details = e.target.checked; toonDingen(); toon(); });
+$('#pct').value = st.pct;
+$('#pct').addEventListener('input', e => { st.pct = +e.target.value; toon(); });
+
+/* ---------- Tekst en instellingen ---------- */
+$('#tekst').value = st.tekst;
+$('#tekst').addEventListener('input', e => { st.tekst = e.target.value; toon(); });
+$('#herstel').addEventListener('click', () => {
+  const oud = st.tekst; if (oud === LOREM) return;
+  const zet = t => { st.tekst = $('#tekst').value = t; toon(); };
+  zet(LOREM); toast('Voorbeeldtekst teruggezet', () => zet(oud));
+});
+function toonInstellingen() {
+  for (const n of ['breedte', 'boven', 'onder']) { $('#' + n).value = st[n]; $('#o-' + n).textContent = st[n]; }
+  $('#o-breedte').textContent = st.breedte + ' tekens';
+  $$('.voorkeur').forEach(k => k.setAttribute('aria-pressed', +k.dataset.w === st.breedte));
+  $('#wa').checked = st.wa; $('#scherp').checked = st.scherp;
+}
+for (const n of ['breedte', 'boven', 'onder']) $('#' + n).addEventListener('input', e => { st[n] = +e.target.value; toonInstellingen(); toon(); });
+$$('.voorkeur').forEach(k => k.addEventListener('click', () => {
+  st.breedte = +k.dataset.w;
+  if (st.breedte === 27) st.wa = false;
+  if (st.breedte === WA_MAX) st.wa = true;
+  toonInstellingen(); toon();
+}));
+$('#wa').addEventListener('change', e => { st.wa = e.target.checked; toon(); });
+
+$('#scherp').addEventListener('change', e => { st.scherp = e.target.checked; toon(); });
+
+/* ---------- Zelf tekenen ---------- */
+const raster = $('#raster'); let gum = false, vorige = null, cur = [Math.floor(RIJ / 2), (KOL - 1) / 2];
+raster.style.gridTemplateColumns = 'repeat(' + KOL + ',1fr)';
+raster.innerHTML = Array.from({length:RIJ * KOL}, (_, i) => '<i class="' + (i % KOL === (KOL - 1) / 2 ? 'mid' : '') + '"></i>').join('');
+const cellen = [...raster.children];
+const verf = () => cellen.forEach((c, i) => {
+  const y = Math.floor(i / KOL), x = i % KOL;
+  c.classList.toggle('aan', !!st.teken[y][x]); c.classList.toggle('cursor', y === cur[0] && x === cur[1]);
+});
+function zet(y, x, w) { st.teken[y][x] = w; if (st.spiegel) st.teken[y][KOL - 1 - x] = w; }
+const plek = p => {
+  const r = raster.getBoundingClientRect();
+  return [Math.floor((p.clientY - r.top) / r.height * RIJ), Math.floor((p.clientX - r.left) / r.width * KOL)];
+};
+function trek(p) {
+  const nu = plek(p), van = vorige || nu, n = Math.max(Math.abs(nu[0] - van[0]), Math.abs(nu[1] - van[1]), 1);
+  for (let i = 0; i <= n; i++) { // tussenliggende cellen meenemen bij snel slepen
+    const y = Math.round(van[0] + (nu[0] - van[0]) * i / n), x = Math.round(van[1] + (nu[1] - van[1]) * i / n);
+    if (y >= 0 && y < RIJ && x >= 0 && x < KOL) zet(y, x, gum ? 0 : 1);
+  }
+  vorige = nu; verf(); toon();
+}
+raster.addEventListener('touchstart', e => { e.preventDefault(); vorige = null; trek(e.touches[0]); }, {passive:false});
+raster.addEventListener('touchmove', e => { e.preventDefault(); trek(e.touches[0]); }, {passive:false});
+for (const n of ['touchend', 'touchcancel']) raster.addEventListener(n, () => { vorige = null; });
+let sleep = false;
+raster.addEventListener('mousedown', e => { if (e.button) return; e.preventDefault(); sleep = true; vorige = null; trek(e); });
+addEventListener('mousemove', e => { if (sleep) trek(e); });
+addEventListener('mouseup', () => { sleep = false; vorige = null; });
+raster.addEventListener('keydown', e => {
+  const d = {ArrowUp:[-1, 0], ArrowDown:[1, 0], ArrowLeft:[0, -1], ArrowRight:[0, 1]}[e.key];
+  if (d) cur = [Math.min(RIJ - 1, Math.max(0, cur[0] + d[0])), Math.min(KOL - 1, Math.max(0, cur[1] + d[1]))];
+  else if (e.key === ' ' || e.key === 'Enter') { zet(cur[0], cur[1], st.teken[cur[0]][cur[1]] ? 0 : 1); toon(); }
+  else return;
+  e.preventDefault(); verf();
+});
+const kiesGum = g => { gum = g; $('#pen').setAttribute('aria-pressed', !g); $('#gum').setAttribute('aria-pressed', g); };
+$('#pen').addEventListener('click', () => kiesGum(false));
+$('#gum').addEventListener('click', () => kiesGum(true));
+const toonSpiegel = () => { $('#spiegel').setAttribute('aria-pressed', st.spiegel); $('#spiegel span').textContent = st.spiegel ? 'aan' : 'uit'; };
+$('#spiegel').addEventListener('click', () => { st.spiegel = !st.spiegel; toonSpiegel(); bewaar(); });
+$('#wis').addEventListener('click', () => {
+  const oud = st.teken; if (!oud.some(r => r.some(Boolean))) return;
+  st.teken = leegRaster(); kiesGum(false); verf(); toon();
+  toast('Raster gewist', () => { st.teken = oud; verf(); toon(); });
+});
+
+/* ---------- Toast ---------- */
+let toastKlok;
+function toast(tekst, terug) {
+  const t = $('#toast'); clearTimeout(toastKlok);
+  t.firstElementChild.textContent = tekst; t.lastElementChild.hidden = !terug; t.hidden = false;
+  t.lastElementChild.onclick = () => { t.hidden = true; terug(); };
+  toastKlok = setTimeout(() => { t.hidden = true; }, 6000);
+}
+
+/* ---------- Kopiëren ---------- */
+let kopieKlok;
+function klaarMetKopie() {
+  clearTimeout(kopieKlok);
+  $('#kopieer').classList.remove('ok'); $('#kopieer .ic').innerHTML = ICOON.kopieer; $('#kopieer .tx').textContent = 'Kopieer';
+}
+async function naarKlembord(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) { /* bijv. geen https: val terug op de oude manier */ }
+  const v = document.createElement('textarea');
+  v.value = t; v.readOnly = true; v.style.cssText = 'position:fixed;top:0;opacity:0';
+  document.body.append(v); v.select(); v.setSelectionRange(0, t.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  v.remove(); return ok;
+}
+$('#kopieer').addEventListener('click', async () => {
+  const ok = await naarKlembord(st.wa ? '```' + resultaat + '```' : resultaat);
+  klaarMetKopie();
+  if (!ok) {
+    getSelection().selectAllChildren(uit);
+    return toast('Kopiëren lukte niet. De tekst is geselecteerd: kopieer hem handmatig.');
+  }
+  $('#kopieer').classList.add('ok'); $('#kopieer .ic').innerHTML = ICOON.ok; $('#kopieer .tx').textContent = 'Gekopieerd!';
+  kopieKlok = setTimeout(klaarMetKopie, 2200);
+});
+
+/* ---------- Download, manifest en installatie ---------- */
+$('#download').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([BRON], {type:'text/html;charset=utf-8'}));
+  a.download = 'tekst-plaatje-maker.html'; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  toast('Bestand gedownload');
+});
+const online = /^https?:$/.test(location.protocol);
+const HART = CATEGORIEEN[0].vormen[0].m;
+const pictogram = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" fill="#2C6BED"/><g fill="#fff">' +
+  HART.map((r, y) => r.map((v, x) => v ? '<rect x="' + (104 + x * 16) + '" y="' + (102 + y * 32) + '" width="16.5" height="32.5"/>' : '').join('')).join('') + '</g></svg>';
+const svgUrl = 'data:image/svg+xml,' + encodeURIComponent(pictogram);
+const fav = document.createElement('link'); fav.rel = 'icon'; fav.type = 'image/svg+xml'; fav.href = svgUrl; document.head.append(fav);
+function pngUrl(maat) {
+  const c = document.createElement('canvas'); c.width = c.height = maat;
+  const g = c.getContext('2d'), s = maat / 512;
+  g.fillStyle = '#2C6BED'; g.fillRect(0, 0, maat, maat); g.fillStyle = '#fff';
+  HART.forEach((r, y) => r.forEach((v, x) => { if (v) g.fillRect((104 + x * 16) * s, (102 + y * 32) * s, 16.5 * s, 32.5 * s); }));
+  return c.toDataURL('image/png');
+}
+if (online) {
+  const basis = location.origin + location.pathname;
+  const manifest = {
+    id:basis, name:'Tekst-Plaatje Maker', short_name:'Tekst-Plaatje', lang:'nl', description:'Zet een tekst om in een tekst-plaatje.',
+    start_url:basis, scope:new URL('.', basis).href, display:'standalone', background_color:'#EEF1F7', theme_color:'#1F2A44',
+    icons:[
+      {src:svgUrl, sizes:'any', type:'image/svg+xml', purpose:'any'},
+      {src:pngUrl(192), sizes:'192x192', type:'image/png', purpose:'any'},
+      {src:pngUrl(512), sizes:'512x512', type:'image/png', purpose:'any'},
+      {src:pngUrl(512), sizes:'512x512', type:'image/png', purpose:'maskable'}
+    ]
+  };
+  const l = document.createElement('link'); l.rel = 'manifest';
+  l.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], {type:'application/manifest+json'}));
+  document.head.append(l);
+}
+let prompt = null; const modal = $('#modal');
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; });
+addEventListener('appinstalled', () => { prompt = null; $('#installeer').hidden = true; toast('App geïnstalleerd'); });
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('#installeer').hidden = true;
+$('#installeer').addEventListener('click', async () => {
+  if (prompt) { const p = prompt; prompt = null; p.prompt(); return; }
+  $('#lokaal').hidden = online; modal.showModal(); modal.scrollTop = 0;
+});
+$('#sluit').addEventListener('click', () => modal.close());
+modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+toonTab(); toonInstellingen(); toonSpiegel(); verf(); toon();
+})();
+</script>
+</body>
+</html>

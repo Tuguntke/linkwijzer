@@ -1,0 +1,15 @@
+# Cloudflare Pages-project voor Linkwijzer met accounts. Geen geheimen in dit bestand.
+name = "linkwijzer"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Het enige adres waarop inloggen werkt. Passkeys horen bij dit adres: later wijzigen maakt alle passkeys onbruikbaar.
+ORIGIN = "https://linkwijzer.pages.dev"
+MAX_ACCOUNTS = "50"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "linkwijzer"
+# Geen geheim: zonder toegang tot het Cloudflare-account kun je er niets mee
+database_id = "5c18ce0c-c537-43ef-b6a2-521ce7fbf5e3"

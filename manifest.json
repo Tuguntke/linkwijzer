@@ -1,0 +1,43 @@
+{
+  "name": "Linkwijzer",
+  "short_name": "Linkwijzer",
+  "description": "Linkwijzer: persoonlijke startpagina met tegels in groepen, zonder reclame.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6E3E1",
+  "theme_color": "#FBE9E6",
+  "lang": "nl",
+  "icons": [
+    {
+      "src": "signpost-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "signpost-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "signpost-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "signpost.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+ "v": 1,
+ "tabs": [
+  {
+   "id": "home",
+   "name": "Home"
+  },
+  {
+   "id": "werk",
+   "name": "Werk"
+  },
+  {
+   "id": "ai",
+   "name": "AI"
+  }
+ ],
+ "themes": [
+  {
+   "id": "dagelijks",
+   "name": "Dagelijks",
+   "tab": "home",
+   "tiles": [
+    {
+     "id": "d1",
+     "name": "Buienradar",
+     "url": "https://www.buienradar.nl/",
+     "color": "#1f6fb2",
+     "icon": "icons/f-buienradar.nl.webp",
+     "desc": "Regen en weer per uur"
+    },
+    {
+     "id": "d2",
+     "name": "NS",
+     "url": "https://www.ns.nl/",
+     "color": "#a16207",
+     "icon": "icons/s-nederlandsespoorwegen.svg",
+     "desc": "Treinreis plannen"
+    },
+    {
+     "id": "d3",
+     "name": "Thuisarts",
+     "url": "https://www.thuisarts.nl/",
+     "color": "#0f8a7e",
+     "icon": "icons/f-www.thuisarts.nl.webp",
+     "desc": "Betrouwbare informatie over gezondheid"
+    },
+    {
+     "id": "d4",
+     "name": "WhatsApp",
+     "url": "https://web.whatsapp.com/",
+     "color": "#2f8a3a",
+     "icon": "icons/s-whatsapp.svg",
+     "desc": "Berichten in de browser"
+    }
+   ]
+  },
+  {
+   "id": "vrije-tijd",
+   "name": "Vrije tijd",
+   "tab": "home",
+   "tiles": [
+    {
+     "id": "d5",
+     "name": "YouTube",
+     "url": "https://www.youtube.com/",
+     "color": "#b91c1c",
+     "icon": "icons/s-youtube.svg",
+     "desc": "Video’s kijken"
+    },
+    {
+     "id": "d6",
+     "name": "Netflix",
+     "url": "https://www.netflix.com/",
+     "color": "#b91c1c",
+     "icon": "icons/s-netflix.svg",
+     "desc": "Films en series"
+    },
+    {
+     "id": "d7",
+     "name": "Museumkaart",
+     "url": "https://www.museumkaart.nl/",
+     "color": "#c2410c",
+     "icon": "icons/f-www.museumkaart.nl.webp",
+     "desc": "Musea en tentoonstellingen"
+    }
+   ]
+  },
+  {
+   "id": "reizen",
+   "name": "Reizen",
+   "tab": "home",
+   "tiles": [
+    {
+     "id": "d8",
+     "name": "Airbnb",
+     "url": "https://www.airbnb.nl/",
+     "color": "#b91c1c",
+     "icon": "icons/s-airbnb.svg",
+     "desc": "Overnachten bij mensen thuis"
+    },
+    {
+     "id": "d9",
+     "name": "Booking",
+     "url": "https://www.booking.com/",
+     "color": "#1f6fb2",
+     "icon": "icons/s-bookingdotcom.svg",
+     "desc": "Hotels zoeken en boeken"
+    }
+   ]
+  },
+  {
+   "id": "samenwerken",
+   "name": "Samenwerken",
+   "tab": "werk",
+   "tiles": [
+    {
+     "id": "d10",
+     "name": "Notion",
+     "url": "https://www.notion.so/",
+     "color": "#374151",
+     "icon": "icons/s-notion.svg",
+     "desc": "Notities en projecten"
+    },
+    {
+     "id": "d11",
+     "name": "Dropbox",
+     "url": "https://www.dropbox.com/",
+     "color": "#1f6fb2",
+     "icon": "icons/s-dropbox.svg",
+     "desc": "Bestanden bewaren en delen"
+    },
+    {
+     "id": "d12",
+     "name": "Padlet",
+     "url": "https://padlet.com/",
+     "color": "#a21caf",
+     "icon": "icons/s-padlet.svg",
+     "desc": "Samen op een digitaal prikbord"
+    }
+   ]
+  },
+  {
+   "id": "maken",
+   "name": "Maken",
+   "tab": "werk",
+   "tiles": [
+    {
+     "id": "d13",
+     "name": "Figma",
+     "url": "https://www.figma.com/",
+     "color": "#6d28d9",
+     "icon": "icons/s-figma-color.svg",
+     "desc": "Ontwerpen en prototypes"
+    },
+    {
+     "id": "d14",
+     "name": "GitHub",
+     "url": "https://github.com/",
+     "color": "#374151",
+     "icon": "icons/t22.svg",
+     "desc": "Code bewaren en delen"
+    },
+    {
+     "id": "d15",
+     "name": "WordPress",
+     "url": "https://wordpress.org/",
+     "color": "#1f6fb2",
+     "icon": "icons/s-wordpress.svg",
+     "desc": "Websites maken"
+    },
+    {
+     "id": "d16",
+     "name": "Tekst-Plaatje",
+     "url": "https://tuguntke.github.io/linkwijzer/tekst-plaatje/",
+     "color": "#0e7490",
+     "icon": "icons/tekst-plaatje.svg",
+     "desc": "Zet een tekst om in een plaatje voor Signal of WhatsApp"
+    }
+   ]
+  },
+  {
+   "id": "assistenten",
+   "name": "Assistenten",
+   "tab": "ai",
+   "tiles": [
+    {
+     "id": "d17",
+     "name": "Claude",
+     "url": "https://claude.ai/",
+     "color": "#c2410c",
+     "icon": "icons/t1.svg",
+     "desc": "AI-assistent van Anthropic"
+    },
+    {
+     "id": "d18",
+     "name": "ChatGPT",
+     "url": "https://chatgpt.com/",
+     "color": "#374151",
+     "icon": "icons/t3.svg",
+     "desc": "AI-assistent van OpenAI"
+    },
+    {
+     "id": "d19",
+     "name": "Gemini",
+     "url": "https://gemini.google.com/",
+     "color": "#1f6fb2",
+     "icon": "icons/t2.svg",
+     "desc": "AI-assistent van Google"
+    }
+   ]
+  },
+  {
+   "id": "onderzoek",
+   "name": "Onderzoek",
+   "tab": "ai",
+   "tiles": [
+    {
+     "id": "d20",
+     "name": "Perplexity",
+     "url": "https://www.perplexity.ai/",
+     "color": "#0e7490",
+     "icon": "icons/t4.svg",
+     "desc": "Zoeken met bronvermelding"
+    },
+    {
+     "id": "d21",
+     "name": "NotebookLM",
+     "url": "https://notebooklm.google.com/",
+     "color": "#374151",
+     "icon": "icons/t8.svg",
+     "desc": "Vragen stellen over je eigen bronnen"
+    }
+   ]
+  }
+ ]
+}

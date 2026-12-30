@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="nl" class="mv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linkwijzer</title>
+<meta name="description" content="Linkwijzer: persoonlijke startpagina met tegels in groepen, zonder reclame.">
+<meta name="theme-color" content="#FBE9E6">
+<meta name="referrer" content="no-referrer">
+<link rel="preload" href="fonts/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="signpost.svg" type="image/svg+xml">
+<link rel="icon" href="signpost-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="signpost-180.png">
+<style>
+@font-face {font-family:'Nunito';font-style:normal;font-display:swap;font-weight:200 1000;src:url(fonts/nunito-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family:'Nunito';font-style:normal;font-display:swap;font-weight:200 1000;src:url(fonts/nunito-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family:'Open Sans';font-style:normal;font-display:swap;font-weight:300 800;src:url(fonts/open-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family:'Open Sans';font-style:normal;font-display:swap;font-weight:300 800;src:url(fonts/open-sans-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family:'Fraunces';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/fraunces-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family:'Fraunces';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/fraunces-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family:'Playfair Display';font-style:normal;font-display:swap;font-weight:400 900;src:url(fonts/playfair-display-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family:'Playfair Display';font-style:normal;font-display:swap;font-weight:400 900;src:url(fonts/playfair-display-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family:'Lora';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/lora-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family:'Lora';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/lora-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family:'Work Sans';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/work-sans-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family:'Work Sans';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/work-sans-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family:'Jost';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/jost-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family:'Jost';font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/jost-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+/* Huisstijl uit MemoMax (sinds 1.10.0 gekoppeld): MemoMax schrijft de gekozen huisstijl in thema.json; die waarden
+   komen als --m-* op <html> (applyThema). Zonder thema.json gelden deze standaardwaarden: het thema MemoMax. */
+:root{color-scheme:light;
+--m-bg:#f6e3e1;--m-bg-image:linear-gradient(165deg,#fbe9e6 0%,#f3d3d3 38%,#e9d6cc 70%,#d9e6e3 100%);
+--m-card:rgba(255,255,255,.72);--m-card-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 24px -14px rgba(31,78,87,.45);--m-card-radius:18px;--m-card-border:0;
+--m-text:#1f3f46;--m-muted:#435a5f;--m-line:rgba(31,78,87,.16);--m-header-text:#1f4e57;
+--m-input-bg:#fffaf8;--m-input-text:#1f3f46;--m-input-border:rgba(31,78,87,.22);--m-btn-border:#1f4e57;--m-btn-text:#1f4e57;--m-btn-radius:999px;--m-input-radius:12px;
+--m-primary-bg:#b4573a;--m-primary-text:#fff;--m-focus:#b4573a;--m-ok:#1f6e6a;--m-st-error-fg:#b3261e;
+--m-font:"Nunito","Open Sans",Arial,sans-serif;--m-heading-font:var(--m-font);--m-glass:none;--m-motif:none;--m-motif-opacity:.25;
+--m-kop-bg:rgba(251,233,230,.92);--m-kop-glas:blur(10px);
+--sky:var(--m-header-text);--bg:var(--m-input-bg);--ink:var(--m-text);--soft:var(--m-muted);--line:var(--m-line);--card:var(--m-card);--acc:var(--m-focus);--onsky:var(--m-header-text)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--m-bg) var(--m-bg-image) fixed;color:var(--ink);font:16px/1.5 var(--m-font);overflow-x:clip;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--sky);color:var(--onsky);padding:12px 16px 0}
+.wrap{max-width:1800px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font:600 clamp(22px,3.5vw,30px)/1.05 "Segoe UI Variable Display","SF Pro Display",system-ui,sans-serif;margin:0}
+.tools{display:flex;gap:8px;align-items:center;flex:1 1 260px;justify-content:flex-end}
+#q{flex:0 1 420px;width:auto;height:44px;border-radius:22px;border:0;padding:0 18px;background:light-dark(#ffffffd9,#0b1726cc);font-size:16px}
+.btn{height:44px;padding:0 16px;border-radius:22px;border:2px solid currentColor;background:transparent;font-weight:600}
+.btn.on{background:var(--acc);border-color:var(--acc);color:#10223a}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.warn{border-color:#c0392b;color:#c0392b}
+/* iconen: eigen deelbestand van Google Material Symbols Outlined (alleen de gebruikte tekens, via hun codepunt) */
+@font-face{font-family:'Material Symbols Outlined';src:url(fonts/material-symbols-outlined-sub.woff2) format('woff2');font-display:block}
+.ms{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased}
+.btn.icon{flex:none;width:44px;padding:0;display:grid;place-items:center}
+header{padding-bottom:12px}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#tabs button{height:36px;padding:0 14px;border-radius:18px;border:0;background:light-dark(#ffffff59,#ffffff14);color:var(--onsky);font-weight:600;font-size:14px}
+#tabs button[aria-selected=true]{background:light-dark(#fff,#e8f1fa);color:#10223a;box-shadow:0 1px 3px #10223a33}
+main{padding:14px 16px 24px}
+#grid{display:flex;flex-wrap:wrap;column-gap:calc(var(--ts)*.4 + 8px);row-gap:calc(var(--ts)*.15 + 6px)}
+section{flex:0 1 auto;max-width:100%;scroll-margin-top:12px}
+section h2{display:flex;white-space:nowrap;flex-wrap:wrap;align-items:center;gap:8px;font:600 14px/1.2 system-ui,sans-serif;color:var(--soft);margin:0 0 8px;letter-spacing:.04em;text-transform:uppercase}
+section h2 .btn{height:32px;font-size:13px;padding:0 10px;border-width:1px}
+section.drop .grid{outline:3px dashed var(--acc);outline-offset:4px;border-radius:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px;color:var(--soft);font-size:14px}
+.bar .btn{height:40px;font-size:14px}.bar a{color:inherit;font-weight:600}
+:root{--ts:104px}
+.grid{display:flex;flex-wrap:wrap;gap:calc(var(--ts)*.12 + 2px)}
+/* Tegels in Symbaloo-stijl: wit vlak, groot logo, korte naam eronder. Beschrijving alleen in de tooltip. */
+.tile{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--ts)*.07);width:var(--ts);height:var(--ts);border-radius:calc(var(--ts)*.14);color:#10223a;background:#fff;box-shadow:0 1px 3px #10223a26,0 0 0 1px #10223a12;text-decoration:none;padding:calc(var(--ts)*.09) calc(var(--ts)*.06) calc(var(--ts)*.07);text-align:center;border:0;transition:transform .12s,box-shadow .12s;overflow:hidden}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 16px #10223a33,0 0 0 1px #10223a1a}
+.tile b{display:grid;place-items:center;flex:none;width:calc(var(--ts)*.58);height:calc(var(--ts)*.58);border-radius:calc(var(--ts)*.1);color:#fff;background:var(--c);font:600 calc(var(--ts)*.26)/1 "Segoe UI Variable Display","SF Pro Display",system-ui,sans-serif}
+.tile b.lg{background:transparent}
+.tile b img{width:100%;height:100%;object-fit:contain;display:block}
+.tile b:not(.lg) img,.tile b.lg i{display:none}
+.tile b i{font-style:normal}
+.tile span{font-size:max(10px,calc(var(--ts)*.125));font-weight:500;line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile em{display:none}
+.tile small{font-size:max(9px,calc(var(--ts)*.1));color:#5a6b80;margin-top:-4px}
+.edit .tile{outline:2px dashed var(--soft);outline-offset:-5px;cursor:grab}
+.tile.dragging{opacity:.35}
+.tile.over{box-shadow:-6px 0 0 var(--acc)}
+.tile.add{background:var(--card);color:var(--soft);box-shadow:none;border:2px dashed var(--line)}
+.add b{font-size:calc(var(--ts)*.4);background:none;color:var(--soft)}
+.empty{color:var(--soft);padding:24px 0}
+#status{font-size:13px;color:var(--soft);margin-top:16px}
+#status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--soft);margin-right:6px}
+#status.ok i{background:#2f9e44}#status.warn i{background:var(--acc)}
+#sBtns{display:inline-flex;flex-wrap:wrap;gap:8px;margin-left:10px;vertical-align:middle}#sBtns .btn{height:36px;font-size:13px;padding:0 12px}
+#ver{font-size:12px;color:var(--soft);margin:6px 0 0}
+dialog ol{padding-left:20px;margin:0}dialog li{margin:0 0 12px}dialog a{color:inherit;font-weight:600}
+dialog{border:0;border-radius:18px;padding:22px;width:min(440px,calc(100vw - 24px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0b172699}
+dialog h2{font:600 24px/1.1 "Segoe UI Variable Display","SF Pro Display",system-ui,sans-serif;margin:0 0 14px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+dialog input,dialog select,dialog textarea{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);font-size:16px}
+dialog textarea{height:160px;padding:10px;font:13px/1.4 ui-monospace,monospace}
+.sw{display:flex;flex-wrap:wrap;gap:8px}
+.sw button{width:36px;height:36px;border-radius:50%;border:3px solid transparent}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;justify-content:flex-end}
+.row .grow{margin-right:auto}
+.err{color:#c0392b;font-size:14px;min-height:1.2em;margin:6px 0 0}
+.qrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.qrow input{flex:1 1 220px}.qrow .btn{flex:1 0 auto;height:44px}
+#tPrev{display:flex;align-items:center;gap:12px;margin:12px 0 0;font-size:14px;color:var(--soft)}
+#tPrev i{flex:none;width:48px;height:48px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:600 18px/1 system-ui,sans-serif;font-style:normal;color:var(--ink);overflow:hidden}
+#tPrev img{width:36px;height:36px;object-fit:contain}
+#tFast{margin-top:12px;font-size:14px}#tFast summary{cursor:pointer;padding:12px 0}
+#tBm{display:inline-block;padding:8px 14px;border:2px dashed var(--line);border-radius:22px;text-decoration:none}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:24px;display:none;align-items:center;gap:12px;font-size:14px;box-shadow:0 8px 30px #0005}
+#toast.show{display:flex;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}
+#toast button{flex:none;white-space:nowrap;background:var(--acc);color:#10223a;border:0;border-radius:18px;height:36px;padding:0 14px;font-weight:600}
+/* ---------- Huisstijl uit MemoMax: specifieke onderdelen ---------- */
+/* Achtergrondmotief van een eigen huisstijl zacht achter alles; tegels en vensters als matglas erover (zoals in MemoMax) */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--m-motif) center/cover no-repeat;opacity:var(--m-motif-opacity)}
+header{position:sticky;top:0;z-index:2;background:var(--m-kop-bg);color:var(--m-header-text);-webkit-backdrop-filter:var(--m-kop-glas);backdrop-filter:var(--m-kop-glas);box-shadow:0 8px 24px -16px rgba(0,0,0,.35)}
+h1{display:flex;align-items:center;gap:10px;font:800 clamp(22px,3.2vw,28px)/1 var(--m-heading-font);letter-spacing:.01em;color:var(--m-header-text)}
+h1 .logo{width:1.35em;height:1.35em;flex:none}
+#q{border-radius:var(--m-input-radius);background:var(--m-input-bg);color:var(--m-input-text);border:1px solid var(--m-input-border)}
+#q::placeholder{color:var(--m-input-text);opacity:.7}
+.btn{border-radius:var(--m-btn-radius);border-width:1.5px;border-color:var(--m-btn-border);color:var(--m-btn-text);font-family:var(--m-font);font-weight:700}
+header .btn:not(.on){border-color:currentColor;color:var(--m-header-text)}
+.btn.solid,.btn.on{background:var(--m-primary-bg);border-color:var(--m-primary-bg);color:var(--m-primary-text)}
+.btn.warn{border-color:var(--m-st-error-fg);color:var(--m-st-error-fg)}
+#tabs{gap:4px;margin-top:12px}
+#tabs button{height:36px;border-radius:var(--m-btn-radius);background:transparent;color:var(--m-header-text);font:700 14px/1 var(--m-font);padding:0 14px}
+#tabs button:hover{background:var(--m-card)}
+#tabs button[aria-selected=true]{background:var(--m-card);color:var(--m-text);box-shadow:inset 0 -3px 0 var(--m-focus)}
+/* Tabbladen: één regel die je opzij schuift, in de vorm van tabbladen die vastzitten aan de inhoud eronder */
+header:has(#tabs:not([hidden])){padding-bottom:0}
+#tabs{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;gap:2px;margin:12px -16px 0;padding:0 16px;align-items:flex-end;scroll-padding-inline:16px}
+#tabs::-webkit-scrollbar{display:none}
+#tabs.more-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 36px),transparent)}
+#tabs.more-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 36px),transparent)}
+#tabs.more-l.more-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to right,transparent,#000 36px,#000 calc(100% - 36px),transparent)}
+#tabs button{flex:none;height:40px;padding:0 16px;border-radius:12px 12px 0 0;white-space:nowrap;background:color-mix(in srgb,var(--m-header-text) 10%,transparent);color:var(--m-header-text);box-shadow:none;opacity:.85}
+#tabs button:hover{background:color-mix(in srgb,var(--m-header-text) 18%,transparent);opacity:1}
+#tabs button[aria-selected=true]{height:46px;background:var(--m-bg);color:var(--m-text);opacity:1;box-shadow:inset 0 3px 0 var(--m-focus)}
+#tabs button:focus-visible{outline-offset:-3px}
+/* wisselen met vegen: de inhoud schuift kort mee */
+@keyframes inR{from{transform:translateX(32px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes inL{from{transform:translateX(-32px);opacity:.3}to{transform:none;opacity:1}}
+#grid.inR{animation:inR .18s ease-out}#grid.inL{animation:inL .18s ease-out}
+@media(prefers-reduced-motion:reduce){#grid.inR,#grid.inL{animation:none}}
+section h2{font:800 15px/1.2 var(--m-heading-font);letter-spacing:.01em;text-transform:none;color:var(--m-text)}
+/* Klein isometrisch blokje voor elke groepsnaam, alleen bij het thema MemoMax (zoals de kaarttitels daar) */
+:root.mv section h2::before{content:"";display:inline-block;flex:none;width:11px;height:11px;margin:0 4px 0 2px;background:linear-gradient(135deg,#b4573a 0 50%,#1f6e6a 50% 100%);transform:rotate(45deg) skew(-10deg,-10deg);border-radius:2px}
+/* Tekst direct op de achtergrond: tekstkleur, niet gedempt (contrast, ook over een motief) */
+#status,#ver,.bar,.empty{color:var(--m-text)}
+.tile{border-radius:min(var(--m-card-radius),calc(var(--ts)*.18));background:var(--m-card);-webkit-backdrop-filter:var(--m-glass);backdrop-filter:var(--m-glass);box-shadow:var(--m-card-shadow);border:var(--m-card-border);color:var(--m-text)}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--m-card-shadow);outline:2px solid var(--m-focus);outline-offset:-2px}
+.tile b{border-radius:min(12px,calc(var(--ts)*.12));color:color-mix(in srgb,var(--c) 75%,#000);background:color-mix(in srgb,var(--c) 16%,#fff);font-family:var(--m-heading-font);font-weight:800}
+.tile b.lg{background:transparent}
+/* Donkere huisstijl (bijv. HvA): logo's op een licht vlak, anders vallen donkere logo's weg */
+:root.dark .tile b.lg{background:#fff;padding:calc(var(--ts)*.03)}
+.tile span{font-weight:600;font-size:max(10px,calc(var(--ts)*.115));line-height:1.35;flex:none}
+.tile small{color:var(--m-muted)}
+.tile.add{border-radius:min(var(--m-card-radius),calc(var(--ts)*.18));background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:1.5px dashed var(--m-muted)}
+.edit .tile{outline:1.5px dashed var(--m-muted);outline-offset:-5px}
+.tile.over{box-shadow:-4px 0 0 var(--m-focus)}
+section.drop .grid{outline:2px dashed var(--m-focus);border-radius:var(--m-card-radius)}
+:focus-visible{outline-color:var(--m-focus)}
+dialog{border-radius:var(--m-card-radius);border:var(--m-card-border);background:var(--m-bg) var(--m-bg-image);box-shadow:0 24px 60px -20px rgba(0,0,0,.5);color:var(--m-text)}
+dialog::backdrop{background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog h2{font:800 22px/1.1 var(--m-heading-font);color:var(--m-text)}
+label{font:700 14px/1.2 var(--m-font);color:var(--m-text)}
+dialog input,dialog select,dialog textarea{border-radius:var(--m-input-radius);background:var(--m-input-bg);border-color:var(--m-input-border);color:var(--m-input-text)}
+.sw button{border-radius:50%}
+.sw button[aria-pressed=true]{border-color:var(--m-text)}
+.err{color:var(--m-st-error-fg)}
+.hint{color:var(--m-muted)}
+#toast{border-radius:var(--m-btn-radius);background:var(--m-text);color:var(--m-bg);box-shadow:0 10px 30px -12px rgba(0,0,0,.5)}
+#toast button{border-radius:var(--m-btn-radius);background:var(--m-primary-bg);color:var(--m-primary-text)}
+#status.ok i{background:var(--m-ok)}#status.warn i{background:var(--m-focus)}
+/* Vaste plekken: raster per groep; lege plekken als zachte vakjes, klik = link toevoegen */
+.grid.mx{display:grid;grid-template-columns:repeat(auto-fill,var(--ts));grid-auto-rows:var(--ts)}
+/* één doorlopend raster: elke groep over de hele breedte, alle vakjes in dezelfde kolommen */
+#grid:has(.grid.mx) section{flex:1 1 100%}
+.tile.slot{background:color-mix(in srgb,var(--m-card) 45%,transparent);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--m-muted) 35%,transparent);color:var(--m-muted);padding:0}
+.tile.slot b{background:none;color:inherit;font-size:calc(var(--ts)*.36);font-weight:400;opacity:0;transition:opacity .12s}
+.tile.slot:hover,.tile.slot:focus-visible,.tile.slot.over{border-color:var(--m-focus);background:var(--m-card)}
+.tile.slot:hover b,.tile.slot:focus-visible b,.edit .tile.slot b{opacity:.8}
+.edit .tile.slot{outline:0}
+.tile.slot.over{box-shadow:none;outline:2px solid var(--m-focus);outline-offset:-2px}
+@media(hover:none){.tile.slot b{opacity:.5}}
+details#tMore{margin-top:12px}details#tMore summary{cursor:pointer;font-weight:700;font-size:14px;padding:12px 0;min-height:44px}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+/* Op een smal scherm is de kop hoog (zoekveld en knop eronder): dan niet vast bovenaan */
+@media(max-width:700px){header{position:static}}
+@media(prefers-reduced-transparency:reduce){header,.tile{-webkit-backdrop-filter:none;backdrop-filter:none}header{background:var(--m-bg)}.tile{background:var(--m-input-bg)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top">
+    <h1><svg class="logo" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="104" fill="#F4EFE4"/><path d="M0 340h512v68q0 104-104 104H104Q0 512 0 408z" fill="#0F6E9E"/><path d="M24 396c24-12 48-12 72 0s64 16 96 0 64-16 96 0 64 16 96 0 48-12 72 0" fill="none" stroke="#E3F1F4" stroke-width="14" stroke-linecap="round"/><rect x="236" y="92" width="40" height="252" fill="#13456B"/><path d="M140 120h232l48 40-48 40H140z" fill="#fff" stroke="#13456B" stroke-width="12" stroke-linejoin="round"/><path d="M372 220H140l-48 40 48 40h232z" fill="#E8613C"/></svg>Linkwijzer</h1>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Zoek in alle tegels  ( / )" aria-label="Zoek in alle tegels" autocomplete="off">
+      <button id="editBtn" class="btn icon" aria-pressed="false" aria-label="Bewerken" title="Bewerken"><span class="ms" aria-hidden="true">&#xe3c9;</span></button>
+    </div>
+  </div>
+  <nav id="tabs" role="tablist" aria-label="Tabbladen" hidden></nav>
+</div></header>
+<main><div class="wrap">
+  <div id="bar" class="bar" hidden></div>
+  <div id="oud" class="bar" hidden></div>
+  <div id="grid"></div>
+  <p id="status"><i></i><span>Laden…</span><span id="sBtns"></span></p>
+  <p id="ver"></p>
+</div></main>
+
+<dialog id="dTile">
+  <form id="fTile">
+    <h2 id="dTileT">Tegel</h2>
+    <label for="tUrl" id="tUrlL">Adres (URL)</label>
+    <div class="qrow"><input id="tUrl" required inputmode="url" placeholder="bijv. nos.nl" autocomplete="off" enterkeyhint="go">
+      <button type="button" id="tSearch" class="btn" title="Zoek de pagina op internet">Zoeken</button>
+      <button type="button" id="tPaste" class="btn" title="Adres uit het klembord plakken">Plakken</button></div>
+    <p id="tSearchHint" class="hint" hidden></p>
+    <div id="tPrev" hidden><i aria-hidden="true"></i><span></span></div>
+    <label for="tName">Naam</label><input id="tName" required maxlength="40">
+    <label for="tDesc">Korte beschrijving</label><input id="tDesc" maxlength="120">
+    <details id="tFast"><summary>Sneller toevoegen vanaf een website</summary>
+      <p class="hint"><b>Android</b> (Linkwijzer als app geïnstalleerd): open de pagina in Chrome, kies <b>Delen</b> en dan <b>Linkwijzer</b>.</p>
+      <p class="hint"><b>Computer</b>: sleep deze knop naar je bladwijzerbalk: <a id="tBm" href="#">+ Linkwijzer</a> Klik er daarna op als je op een pagina bent die je wilt toevoegen. Naam en beschrijving komen dan van de pagina zelf.</p>
+    </details>
+    <details id="tMore"><summary>Meer opties</summary>
+    <label for="tIco">Logo-adres (leeg = automatisch zoeken)</label><input id="tIco" inputmode="url" placeholder="https://…/logo.png">
+    <label for="tLbl">Letters op de tegel als er geen logo is (leeg = automatisch)</label><input id="tLbl" maxlength="3">
+    <label>Kleur</label><div id="tCol" class="sw"></div>
+    <label for="tTheme">Groep</label><select id="tTheme"></select>
+    </details>
+    <p id="tErr" class="err"></p>
+    <div class="row">
+      <button type="button" id="tDel" class="btn warn grow">Verwijderen</button>
+      <button type="button" id="tUp" class="btn" title="Eén plek naar links" aria-label="Eén plek naar links">◀</button>
+      <button type="button" id="tDown" class="btn" title="Eén plek naar rechts" aria-label="Eén plek naar rechts">▶</button>
+    </div>
+    <div class="row">
+      <button type="button" class="btn" data-close>Annuleren</button>
+      <button type="submit" class="btn solid">Opslaan</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dTheme">
+  <form id="fTheme">
+    <h2 id="dThemeT">Groep</h2>
+    <label for="thName">Naam</label><input id="thName" required maxlength="30">
+    <div id="thTabW"><label for="thTab">Tabblad</label><select id="thTab"></select></div>
+    <p><button type="button" id="thSort" class="btn">Op alfabet zetten</button></p>
+    <p id="thErr" class="err"></p>
+    <div class="row">
+      <button type="button" id="thDel" class="btn warn grow">Verwijderen</button>
+      <button type="button" class="btn" data-close>Annuleren</button>
+      <button type="submit" class="btn solid">Opslaan</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dBack">
+  <h2>Back-up</h2>
+  <p class="hint">Kopieer de tekst hieronder en bewaar die ergens. Wil je een back-up terugzetten, plak hem dan hier en kies Terugzetten.</p>
+  <label for="bTxt">Gegevens (JSON)</label><textarea id="bTxt" spellcheck="false"></textarea>
+  <p id="bErr" class="err"></p>
+  <div class="row">
+    <button type="button" id="bCopy" class="btn grow">Kopiëren</button>
+    <button type="button" class="btn" data-close>Sluiten</button>
+    <button type="button" id="bLoad" class="btn solid">Terugzetten</button>
+  </div>
+</dialog>
+
+<dialog id="dTab">
+  <form id="fTab">
+    <h2 id="dTabT">Tabblad</h2>
+    <label for="tbName">Naam</label><input id="tbName" required maxlength="30">
+    <p id="tbErr" class="err"></p>
+    <div class="row">
+      <button type="button" id="tbDel" class="btn warn grow">Verwijderen</button>
+      <button type="button" id="tbLeft" class="btn" title="Naar links">◀</button>
+      <button type="button" id="tbRight" class="btn" title="Naar rechts">▶</button>
+    </div>
+    <div class="row">
+      <button type="button" class="btn" data-close>Annuleren</button>
+      <button type="submit" class="btn solid">Opslaan</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status"><span></span><button id="undo">Ongedaan maken</button></div>
+
+<script>
+{
+const COLORS=['#1f6fb2','#0e7490','#0f8a7e','#2f8a3a','#a16207','#c2410c','#b91c1c','#a21caf','#6d28d9','#374151'];
+const SAMPLE={v:1,themes:[
+ {id:'dagelijks',name:'Dagelijks',tiles:[
+  {id:'a1',name:'NOS',url:'https://nos.nl',color:'#b91c1c'},
+  {id:'a2',name:'Buienradar',url:'https://www.buienradar.nl',color:'#1f6fb2'},
+  {id:'a3',name:'Gmail',url:'https://mail.google.com',color:'#c2410c'},
+  {id:'a4',name:'Google Agenda',url:'https://calendar.google.com',color:'#0e7490'},
+  {id:'a5',name:'Google Drive',url:'https://drive.google.com',color:'#2f8a3a'},
+  {id:'a6',name:'YouTube',url:'https://www.youtube.com',color:'#b91c1c'}]},
+ {id:'werk',name:'Werk',tiles:[
+  {id:'b1',name:'Claude',url:'https://claude.ai',color:'#c2410c'},
+  {id:'b2',name:'GitHub',url:'https://github.com',color:'#374151'},
+  {id:'b3',name:'Google Docs',url:'https://docs.google.com',color:'#1f6fb2'},
+  {id:'b4',name:'LinkedIn',url:'https://www.linkedin.com',color:'#0e7490'}]},
+ {id:'vrije-tijd',name:'Vrije tijd',tiles:[
+  {id:'c1',name:'Strava',url:'https://www.strava.com',color:'#c2410c'},
+  {id:'c2',name:'Spotify',url:'https://open.spotify.com',color:'#2f8a3a'},
+  {id:'c3',name:'NS',url:'https://www.ns.nl',color:'#a16207'},
+  {id:'c4',name:'Funda',url:'https://www.funda.nl',color:'#6d28d9'}]}]};
+/* Zonder account.js is dit de openbare demo: voorbeeldlinks uit links.json, en wijzigingen blijven in de browser van de bezoeker.
+   De demo heeft eigen opslagnamen, zodat tegels uit de oude Linkwijzer (startpagina-*) er niet in terechtkomen. */
+const OUD='startpagina-',PRE=window.LW_ACCOUNT?OUD:'linkwijzer-demo-',LS=PRE+'state',LSI=PRE+'icons';
+const RESERVED=['settings','sidebar','customize','upgrade','downloads'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Teksten: T('… {0}',waarde). In de versie met accounts zet taal.js window.LW_T klaar (Engels als keuze); hier blijft het Nederlands. */
+const T=window.LW_T||((s,...v)=>s.replace(/\{(\d)\}/g,(m,i)=>v[i]));
+const clone=o=>JSON.parse(JSON.stringify(o));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+/* ---------- huisstijl uit MemoMax (thema.json) ----------
+   MemoMax schrijft de gekozen huisstijl in thema.json in deze repo. Alleen bekende variabelen met veilige waarden komen
+   over (geen url(), geen accolades of puntkomma's); het motief alleen als het door hetzelfde strenge filter komt als in
+   MemoMax, en alleen als achtergrondafbeelding (data-URL), waarin een browser geen scripts uitvoert of iets laadt. */
+const LSTH='signpost-thema';
+const T_VARS=['--bg','--bg-image','--card','--card-shadow','--card-radius','--card-border','--text','--muted','--line','--header-text','--input-bg','--input-text','--input-border','--btn-border','--btn-text','--btn-radius','--input-radius','--primary-bg','--primary-text','--focus','--ok','--st-error-fg','--font','--heading-font','--glass','--motif-opacity'];
+const T_TAGS=new Set(['svg','g','path','rect','circle','ellipse','line','polyline','polygon','defs','lineargradient','radialgradient','stop']);
+const okVal=v=>typeof v==='string'&&v.length<=600&&!/url\s*\(|expression|javascript:|image-set|@|[;{}<>\\]/i.test(v);
+function safeMotif(svg){
+ const s=String(svg||'').trim();
+ if(!s||s.length>30000||!/^<svg[\s>]/i.test(s)||!/<\/svg>$/i.test(s))return'';
+ if(/<!|<\?|javascript:|&#|\\/i.test(s))return'';
+ for(const m of s.matchAll(/<\/?([a-zA-Z][\w:-]*)([^>]*)>/g)){if(!T_TAGS.has(m[1].toLowerCase()))return'';
+  for(const a of m[2].matchAll(/([a-zA-Z_:][\w:.-]*)\s*=/g)){const n=a[1].toLowerCase();if(n.startsWith('on')||n==='style'||n==='href'||n==='src'||n.startsWith('xlink:'))return''}}
+ for(const u of s.matchAll(/url\(([^)]*)\)/gi))if(!/^\s*['"]?#[\w-]+['"]?\s*$/.test(u[1]))return'';
+ if(s.replace(/<[^>]*>/g,'').trim())return'';
+ return/xmlns=/.test(s.slice(0,s.indexOf('>')))?s:s.replace(/^<svg/i,'<svg xmlns="http://www.w3.org/2000/svg"');
+}
+/* thema.json naar CSS-variabelen (--m-*); null als het bestand niet klopt */
+function themaVars(t){
+ if(!t||typeof t!=='object'||t.v!==1||typeof t.vars!=='object'||!t.vars)return null;
+ const out={};
+ for(const k of T_VARS){const v=t.vars[k];if(okVal(v)&&v.trim())out['--m'+k.slice(1)]=v.trim()}
+ const kb=t.kopbalk||{};
+ if(okVal(kb.achtergrond)&&kb.achtergrond.trim())out['--m-kop-bg']=kb.achtergrond.trim();
+ out['--m-kop-glas']=okVal(kb.glas)&&kb.glas.trim()?kb.glas.trim():'none';
+ const m=safeMotif(t.motief);
+ out['--m-motif']=m?'url("data:image/svg+xml,'+encodeURIComponent(m)+'")':'none';
+ return out;
+}
+function applyThema(t){
+ const root=document.documentElement,vars=t&&themaVars(t);
+ [...root.style].filter(k=>k.startsWith('--m-')).forEach(k=>root.style.removeProperty(k));
+ root.style.colorScheme='';root.classList.remove('dark');
+ const mv=!vars||t.naam==='MemoMax';root.classList.toggle('mv',mv);
+ let kop='#FBE9E6';
+ if(vars){Object.entries(vars).forEach(([k,v])=>root.style.setProperty(k,v));if(t.kleurenschema==='dark'){root.style.colorScheme='dark';root.classList.add('dark')}if(/^#[0-9a-f]{3,8}$/i.test(t.kop||''))kop=t.kop}
+ document.querySelector('meta[name="theme-color"]').content=kop;
+}
+let themaJson=lsGet(LSTH);
+try{applyThema(themaJson?JSON.parse(themaJson):null)}catch(e){applyThema(null)}
+
+function valid(s){return s&&Array.isArray(s.themes)&&s.themes.length&&s.themes.every(t=>t&&typeof t.id==='string'&&typeof t.name==='string'&&Array.isArray(t.tiles))}
+/* Tabbladen zijn optioneel: {tabs:[{id,name}]} en per groep "tab". Zonder tabs werkt alles zoals voorheen. */
+function cleanTabs(s){const out=[];if(Array.isArray(s.tabs))for(const t of s.tabs)if(t&&typeof t.id==='string'&&t.id&&typeof t.name==='string'&&!out.some(x=>x.id===t.id))out.push({id:t.id,name:t.name.slice(0,30)});return out}
+function clean(s){const tabs=cleanTabs(s);return cleanLogos(s,{v:1,...(tabs.length?{tabs}:{}),themes:s.themes.map(t=>({id:String(t.id),name:String(t.name).slice(0,30),...(tabs.length?{tab:tabs.some(x=>x.id===t.tab)?t.tab:tabs[0].id}:{}),tiles:t.tiles.filter(x=>x&&/^https?:\/\//.test(x.url)).map(x=>({id:String(x.id||uid()),name:String(x.name||'').slice(0,40),url:String(x.url),color:COLORS.includes(x.color)?x.color:COLORS[0],...(x.label?{label:String(x.label).slice(0,3)}:{}),...(okIcon(x.icon)?{icon:String(x.icon)}:{}),...(x.desc?{desc:String(x.desc).slice(0,120)}:{}),...(inRange(x.pos,0,POS_MAX-1)?{pos:x.pos}:{})}))}))})}
+/* Alleen in de versie met accounts: daar bestaat de map icons/ niet. Logo's die bij het overzetten meekwamen staan (versleuteld)
+   bij de tegels zelf: logos:{'icons/x.svg':'data:image/…'}. Een logo dat geen tegel meer gebruikt, vervalt. */
+function cleanLogos(s,out){if(!window.LW_ACCOUNT||!s.logos||typeof s.logos!=='object')return out;const l={};
+ for(const t of out.themes)for(const x of t.tiles){const d=x.icon&&Object.hasOwn(s.logos,x.icon)?s.logos[x.icon]:'';if(typeof d==='string'&&d.length<4e4&&/^data:image\/(png|webp|jpeg|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(d))l[x.icon]=d}
+ if(Object.keys(l).length)out.logos=l;return out}
+const POS_MAX=480;
+function inRange(v,lo,hi){return Number.isInteger(v)&&v>=lo&&v<=hi}
+function okIcon(v){return typeof v==='string'&&(/^https:\/\//.test(v)||/^icons\/[\w.-]+$/.test(v))}
+
+let hashDone=false,state,isSample=false,edit=false,cur,undoState=null,toastT;
+const cached=lsGet(LS);
+try{const p=JSON.parse(cached);if(valid(p))state=clean(p)}catch(e){}
+if(!state){state=clone(SAMPLE);isSample=true}
+const LST=PRE+'tab';
+let curTab=lsGet(LST)||'';
+function view(){const tabs=clone(state.tabs||[]),themes=state.themes.map(t=>({...t,tiles:t.tiles.slice()}));
+ if(tabs.length)for(const t of themes)if(!tabs.some(x=>x.id===t.tab))t.tab=tabs[0].id;
+ return{tabs,themes}}
+function activeTab(v){if(!v.tabs.length)return'';if(!v.tabs.some(t=>t.id===curTab))curTab=v.tabs[0].id;return curTab}
+function setTab(id){curTab=id;lsSet(LST,id)}
+
+function slug(name){let b=name.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'thema';
+ if(RESERVED.includes(b)||b.startsWith('comment-'))b+='-1';let id=b,i=2;while(state.themes.some(t=>t.id===id))id=b+'-'+i++;return id}
+function initials(t){if(t.label)return t.label;const w=t.name.match(/[\p{L}\p{N}][^\s]*/gu)||[];const f=x=>x.match(/[\p{L}\p{N}]/u)[0];if(!w.length)return'?';return(w.length>1?f(w[0])+f(w[1]):f(w[0])).toUpperCase()}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,'')}catch(e){return''}}
+function theme(){return state.themes.find(t=>t.id===cur)||state.themes[0]}
+/* ---------- vaste plekken (matrix, zoals Symbaloo) ----------
+   Alle groepen delen één raster: het aantal kolommen volgt uit de schermbreedte, voor elke groep gelijk.
+   Een tegel staat op plek pos (0 = eerste vakje, dan van links naar rechts en per rij). Tegels zonder pos (oude
+   bestanden) vullen op alfabet de eerste vrije plekken. Elke groep eindigt met precies één leeg
+   vakje om een link toe te voegen. Gaten worden gedicht: pos bepaalt de volgorde, de plek volgt daaruit.
+   (cols/rows uit versie 1.11–1.13 worden genegeerd.) */
+function byName(a,b){return a.name.localeCompare(b.name,'nl',{sensitivity:'base',numeric:true})}
+function cells(t){const out=[],rest=[];
+ for(const x of t.tiles){if(inRange(x.pos,0,POS_MAX-1)&&!out[x.pos])out[x.pos]=x;else rest.push(x)}
+ rest.sort(byName);
+ let i=0;for(const x of rest){while(out[i])i++;out[i]=x}
+ const dense=out.filter(Boolean);dense.push(null);return dense}
+/* legt de huidige plekken van een groep vast, zodat ze niet verschuiven als er iets verandert */
+function freeze(t){delete t.cols;delete t.rows;cells(t).forEach((x,k)=>{if(x)x.pos=k})}
+function freePos(t,from){const c=cells(t);let k=from||0;while(k<c.length&&c[k])k++;return k}
+
+/* ---------- logo's: rechtstreeks van de site zelf, geen externe dienst ---------- */
+/* Volgorde: eigen logo-adres, /apple-touch-icon.png, /favicon.ico, anders letters.
+   Per site wordt onthouden wat werkte (of dat niets werkte, 7 dagen), zodat er geen onnodige verzoeken zijn. */
+const ICO_TRY=['/apple-touch-icon.png','/favicon.ico'],ICO_RETRY=864e5;
+let icoMem={};try{icoMem=JSON.parse(lsGet(LSI))||{}}catch(e){}
+if(icoMem.v!==2)icoMem={v:2}; /* oudere, mogelijk foute onthouden resultaten vergeten */
+function origin(u){try{return new URL(u).origin}catch(e){return''}}
+function icoSrcs(x){const o=origin(x.url);let dir='';try{const u=new URL(x.url);const seg=u.pathname.split('/')[1];if(seg&&/\.github\.io$/.test(u.hostname))dir='/'+seg}catch(e){}
+ return[...(x.icon?[state.logos&&state.logos[x.icon]||x.icon]:[]),...(o?[...(dir?ICO_TRY.map(p=>o+dir+p):[]),...ICO_TRY.map(p=>o+p)]:[])]}
+function icoKey(x){const s=icoSrcs(x);return s[x.icon?1:0]?s[x.icon?1:0].replace(/\/[^/]*$/,''):''}
+function icoStart(x){const srcs=icoSrcs(x),m=icoMem[icoKey(x)];
+ if(x.icon)return 0;
+ if(m&&typeof m.i==='number'&&srcs[m.i])return m.i;
+ if(m&&m.none&&Date.now()-m.none<ICO_RETRY)return -1;
+ return srcs.length?0:-1}
+function icoHtml(x){const i=icoStart(x);if(i<0)return'';return`<img src="${esc(icoSrcs(x)[i])}" data-i="${i}" alt="" referrerpolicy="no-referrer" decoding="async" draggable="false">`}
+function icoSave(){lsSet(LSI,JSON.stringify(icoMem))}
+function tileById(id){for(const t of view().themes){const x=t.tiles.find(y=>y.id===id);if(x)return x}}
+document.addEventListener('load',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.closest('.tile'))return;
+ if(im.naturalWidth<16){im.dispatchEvent(new Event('error'));return}
+ im.parentNode.classList.add('lg');const x=tileById(im.closest('.tile').dataset.id);
+ if(x&&!x.icon){icoMem[icoKey(x)]={i:+im.dataset.i};icoSave()}},true);
+document.addEventListener('error',e=>{const im=e.target;if(im.tagName!=='IMG'||!im.closest('.tile'))return;
+ const x=tileById(im.closest('.tile').dataset.id);if(!x)return;const srcs=icoSrcs(x),i=+im.dataset.i+1;
+ if(i<srcs.length){im.dataset.i=i;im.src=srcs[i];return}
+ im.remove();if(navigator.onLine){icoMem[icoKey(x)]={none:Date.now()};icoSave()}},true);
+
+/* ---------- tegels zo groot mogelijk, zolang alles op het scherm past ---------- */
+const TS_MAX=104;
+/* tegels zo groot mogelijk zolang alles past, maar niet kleiner dan leesbaar: dan liever scrollen */
+function fit(){const r=document.documentElement;let top=TS_MAX,bottom=innerWidth<600?64:84;
+ const fits=n=>{r.style.setProperty('--ts',n+'px');r.classList.toggle('nodesc',n<80);return r.scrollHeight<=innerHeight+1};
+ let ts=top;if(!fits(top)){let lo=bottom,hi=top;
+  while(hi-lo>2){const m=(lo+hi)>>1;if(fits(m))lo=m;else hi=m}ts=lo}
+ ts=snap(ts,bottom);r.style.setProperty('--ts',ts+'px');r.classList.toggle('nodesc',ts<80)}
+/* Kolommen precies laten passen: de grootste tegelmaat (niet groter dan ts) waarbij een heel aantal kolommen de breedte vult.
+   Tussenruimte = 0,12 × tegel + 2px (zie .grid). Zou de tegel daardoor kleiner worden dan min, dan één kolom minder. */
+function snap(ts,min){const W=$('#grid').clientWidth;if(!W)return ts;
+ const per=n=>Math.floor((W-2*(n-1))/(n+.12*(n-1))),g=.12*ts+2;
+ let n=Math.max(1,Math.ceil((W+g)/(ts+g)-1e-9));if(per(n)>ts)return ts;
+ if(per(n)<min&&n>1)n--;return Math.min(per(n),Math.max(ts,TS_MAX))}
+let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,100)});
+
+/* ---------- render ---------- */
+function tileHtml(x,inEdit){const inner=`<b>${icoHtml(x)}<i>${esc(initials(x))}</i></b><span>${esc(x.name)}</span>${x.desc?`<em>${esc(x.desc)}</em>`:''}`;
+ return inEdit?`<button class="tile" draggable="true" data-tile="${esc(x.id)}" data-id="${esc(x.id)}" style="--c:${x.color}">${inner}</button>`
+  :`<a class="tile" data-id="${esc(x.id)}"${x._t?' draggable="false"':` draggable="true" data-tile="${esc(x.id)}"`} href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" title="${esc(x.name)}${x.desc?' – '+esc(x.desc):''}
+${esc(x.url)}" style="--c:${x.color}">${inner}${x._t?`<small>${esc(x._t)}</small>`:''}</a>`}
+function render(){
+ const q=$('#q').value.trim().toLowerCase();
+ document.body.classList.toggle('edit',edit);
+ const bar=$('#bar'),v=view(),tab=activeTab(v),tabName=id=>(v.tabs.find(t=>t.id===id)||{}).name;
+ const nav=$('#tabs');nav.hidden=!v.tabs.length||(v.tabs.length<2&&!edit);
+ nav.innerHTML=v.tabs.map(t=>`<button role="tab" data-tab="${esc(t.id)}" aria-selected="${t.id===tab&&!q}" tabindex="${t.id===tab?0:-1}">${esc(t.name)}</button>`).join('');
+ requestAnimationFrame(()=>{const a=nav.querySelector('[aria-selected=true]');if(a){const l=a.offsetLeft-40,r=a.offsetLeft+a.offsetWidth+40;if(l<nav.scrollLeft)nav.scrollLeft=l;else if(r>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=r-nav.clientWidth}tabEdges()});
+ if(q){
+  const tiles=v.themes.flatMap(t=>t.tiles.filter(x=>(x.name+' '+x.url+' '+(x.desc||'')).toLowerCase().includes(q)).map(x=>({...x,_t:(v.tabs.length>1?tabName(t.tab)+' · ':'')+t.name})));
+  bar.hidden=false;bar.innerHTML=T(tiles.length===1?'{0} resultaat voor “{1}” · Enter opent de eerste':'{0} resultaten voor “{1}” · Enter opent de eerste',tiles.length,esc(q));
+  $('#grid').innerHTML=`<div class="grid">${tiles.map(x=>tileHtml(x,false)).join('')}</div>`+(tiles.length?'':`<p class="empty">${T('Niets gevonden.')}</p>`);
+ }else{
+  bar.hidden=!edit&&!!ACC&&!isSample;
+  const pubTab=!tab||(state.tabs||[]).some(t=>t.id===tab);
+  bar.innerHTML=edit?`<button class="btn" data-newtheme${pubTab?'':' disabled'}>${T('+ Groep')}</button><button class="btn" data-newtab>${T('+ Tabblad')}</button>${tab&&pubTab?`<button class="btn" data-edittab>${T('Tabblad wijzigen')}</button>`:''}<button class="btn" data-backup>${T('Back-up')}</button>${ACC?`<button class="btn" data-gh>${T('Account')}</button>`:''}<span>${T('Sleep een tegel naar een andere plek, ook een lege of in een andere groep (op een bezette plek ruilen ze). Klik op een lege plek om een link toe te voegen.')}</span>`
+   :ACC?T('Dit zijn voorbeeldtegels. Kies Bewerken om je eigen links toe te voegen.'):DEMO;
+  /* groepen (rubrieken) altijd op alfabet */
+  const vis=v.themes.filter(t=>(!tab||t.tab===tab)&&(edit||t.tiles.length)).sort(byName);
+  $('#grid').innerHTML=vis.map(t=>{return`<section data-theme="${esc(t.id)}"><h2>${esc(t.name)}${edit?`<button class="btn" data-rename>${T('Wijzigen')}</button>`:''}</h2>`
+   +`<div class="grid mx">${cells(t).map((x,k)=>x?tileHtml(x,edit):`<button class="tile slot" data-slot="${k}" aria-label="${T('Lege plek: link toevoegen')}" title="${T('Link toevoegen')}"><b aria-hidden="true">+</b></button>`).join('')}</div></section>`}).join('')+(vis.length?'':`<p class="empty">${T('Nog geen groepen in dit tabblad.')}</p>`);
+ }
+ fit();
+}
+
+/* ---------- opslaan en synchroniseren via links.json ---------- */
+const APP_VERSION='1.24.0';
+const LSB=PRE+'base',LSBJ=PRE+'base-json',LSD=PRE+'dirty';
+function setBase(j){lsSet(LSB,fnv(j));lsSet(LSBJ,j)}
+/* Kwamen er op de server alleen logo's of beschrijvingen bij, dan neemt de pagina die stil over in plaats van te vragen
+   welke versie je wilt houden. */
+function iconMerge(rj){const bj=lsGet(LSBJ);if(!bj||typeof rj!=='string')return false;let B,R;try{B=clean(JSON.parse(bj));R=JSON.parse(rj)}catch(e){return false}
+ const F=['icon','desc'],had={};B.themes.forEach(t=>t.tiles.forEach(x=>{had[x.id]={icon:!!x.icon,desc:!!x.desc}}));const add={};
+ R.themes.forEach(t=>t.tiles.forEach(x=>{const h=had[x.id];if(!h)return;F.forEach(f=>{if(x[f]&&!h[f]){(add[x.id]=add[x.id]||{})[f]=x[f];delete x[f]}})}));
+ if(!Object.keys(add).length||JSON.stringify(clean(R))!==JSON.stringify(B))return false;
+ state.themes.forEach(t=>t.tiles.forEach(x=>{const a=add[x.id];if(a)F.forEach(f=>{if(!x[f]&&a[f])x[f]=a[f]})}));
+ state=clean(state);setBase(rj);const now=JSON.stringify(state);lsSet(LS,now);dirty=now!==rj;lsSet(LSD,dirty?'1':'');render();return true}
+/* Versie met accounts (map accounts/): daar zet account.js window.LW_ACCOUNT klaar, met lees() en schrijf(). De tegels gaan dan
+   versleuteld naar het eigen account. Zonder account.js is ACC null: dan is dit de demo, die nergens iets naartoe stuurt. */
+const ACC=window.LW_ACCOUNT||null;
+const DEMO='<span><b>Demo met voorbeeldlinks.</b> Probeer alles gerust uit: wijzigingen blijven in deze browser. <span lang="en">Demo with sample links; your changes stay in this browser.</span> <a href="https://github.com/Tuguntke/linkwijzer" target="_blank" rel="noopener">Broncode op GitHub</a></span>';
+let dirty=lsGet(LSD)==='1',remoteJson; /* undefined = laden, false = niet bereikbaar, tekst = inhoud */
+let ghSha=null,ghState='',ghTimer=null,ghBusy=false,ghAgain=false; /* ghState: ''|'saving'|'conflict'|'auth'|'error' */
+function fnv(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)}
+function status(cls,txt,btns){const s=$('#status');s.className=cls;s.querySelector('span').textContent=txt;$('#sBtns').innerHTML=btns||''}
+const B_ADOPT=`<button class="btn" data-adopt>${ACC?T('Gebruik versie uit je account'):'Voorbeeld terugzetten'}</button>`,B_FORCE=`<button class="btn" data-force>${T('Versie van dit apparaat bewaren')}</button>`,
+ B_SET=`<button class="btn" data-gh>${T('Inloggen')}</button>`,B_RETRY=`<button class="btn" data-force>${T('Opnieuw proberen')}</button>`;
+function showStatus(){
+ if(remoteJson===undefined)return status('',T('Laden…'));
+ if(!ACC)return dirty?status('','Je wijzigingen staan alleen in deze browser.',remoteJson?B_ADOPT:''):status('','Voorbeeldlinks');
+ if(ghState==='auth')return status('warn',T('Je bent uitgelogd.')+(dirty?' '+T('Je wijzigingen staan alleen op dit apparaat.'):''),B_SET);
+ if(remoteJson===false)return status('warn',T('Geen verbinding.')+' '+T(dirty?'Je wijzigingen worden opgeslagen zodra er weer verbinding is.':'Je ziet de laatst bewaarde versie.'),dirty?B_RETRY:'');
+ if(ghState==='saving')return status('',T('Opslaan in je account…'));
+ if(!dirty)return status('ok',T('Automatisch opgeslagen in je account'));
+ if(ghState==='conflict'||lsGet(LSB)!==fnv(remoteJson))return status('warn',T('Op een ander apparaat zijn intussen ook tegels gewijzigd.')+' '+T('Welke versie wil je houden?'),B_FORCE+B_ADOPT);
+ if(ghState==='error')return status('warn',T('Opslaan in je account is niet gelukt.'),B_RETRY);
+ status('',T('Wijziging wordt in je account opgeslagen…'));
+}
+function commit(prev){
+ if(prev){undoState=prev}
+ isSample=false;state=clean(state);const s=JSON.stringify(state);lsSet(LS,s); /* vaste sleutelvolgorde, gelijk aan links.json */
+ dirty=typeof remoteJson==='string'?s!==remoteJson:true;lsSet(LSD,dirty?'1':'');
+ render();showStatus();ghSchedule();
+}
+function adopt(){state=JSON.parse(remoteJson);isSample=false;dirty=false;lsSet(LS,remoteJson);setBase(remoteJson);lsSet(LSD,'');if(ghState!=='auth')ghState='';if(!document.querySelector('dialog[open]'))render();if(!hashDone)toHash();showStatus()}
+/* haalt de tegels op: uit het account (geeft ook de versie die nodig is om op te slaan), of de voorbeelden van de demo */
+async function fetchRemote(){
+ if(ACC){try{const r=await ACC.lees();ghSha=r.versie;if(ghState==='auth')ghState='';return r.data}catch(e){if(e&&e.auth)ghState='auth';throw e}}
+ const r=await fetch('links.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.json();
+}
+async function loadRemote(){
+ try{
+  const p=await fetchRemote();
+  if(!valid(p))throw 0;
+  remoteJson=JSON.stringify(clean(p));
+  if(JSON.stringify(state)===remoteJson){dirty=false;lsSet(LSD,'');setBase(remoteJson);if(ghState!=='auth')ghState=''}
+  else if(!dirty||isSample){adopt();return}
+  else{if(lsGet(LSB)!==fnv(remoteJson))iconMerge(remoteJson);ghSchedule(0)}
+ }catch(e){if(remoteJson===undefined)remoteJson=false;if(!ACC&&isSample)render()}
+ showStatus();
+}
+/* thema.json ophalen; geen bestand = standaard */
+async function loadThema(){
+ if(ACC)return; /* de versie met accounts heeft (nog) geen eigen huisstijl */
+ let text=null;
+ try{
+  const r=await fetch('thema.json?t='+Date.now(),{cache:'no-store'});
+  if(r.ok)text=await r.text();else if(r.status===404)text='';else throw 0;
+ }catch(e){return} /* geen verbinding: laatst bekende huisstijl houden */
+ if(text===themaJson)return;
+ if(!text){themaJson=null;try{localStorage.removeItem(LSTH)}catch(e){}applyThema(null);return}
+ let t;try{t=JSON.parse(text)}catch(e){return}
+ if(!themaVars(t))return;
+ themaJson=text;lsSet(LSTH,text);applyThema(t);
+}
+/* automatisch opslaan: kort na de laatste wijziging, alleen als die op de huidige versie in het account gebaseerd is */
+function ghSchedule(ms){if(!ACC||!dirty||isSample||ghState==='auth')return;clearTimeout(ghTimer);ghTimer=setTimeout(()=>ghPush(false),ms===undefined?1500:ms)}
+async function ghPush(force){
+ if(!ACC||!dirty)return;if(ghBusy){ghAgain=true;return}
+ ghBusy=true;try{
+  if(!ghSha||typeof remoteJson!=='string'){try{const p=await fetchRemote();if(valid(p))remoteJson=JSON.stringify(clean(p))}catch(e){remoteJson=remoteJson||false;showStatus();return}}
+  if(!force&&lsGet(LSB)!==fnv(remoteJson)&&!iconMerge(remoteJson)){ghState='conflict';showStatus();return}
+  if(!dirty){ghState='';showStatus();return}
+  ghState='saving';showStatus();
+  const sent=JSON.stringify(state);
+  const r=await ACC.schrijf(state,ghSha);
+  if(r.status===401||r.status===403){ghState='auth';showStatus();return}
+  if(r.status===409||r.status===422){/* iemand anders was eerder: nieuwe versie ophalen en laten kiezen */
+   ghSha=null;try{const p=await fetchRemote();if(valid(p))remoteJson=JSON.stringify(clean(p))}catch(e){}
+   if(typeof remoteJson==='string'&&remoteJson===JSON.stringify(state)){dirty=false;lsSet(LSD,'');setBase(remoteJson);ghState=''}
+   else if(iconMerge(remoteJson)){ghState='';ghAgain=dirty}else ghState='conflict';
+   showStatus();return}
+  if(!r.ok){ghState='error';showStatus();return}
+  const j=await r.json();ghSha=j.content&&j.content.sha;remoteJson=sent;setBase(sent);
+  dirty=JSON.stringify(state)!==sent;lsSet(LSD,dirty?'1':'');ghState='';showStatus();
+ }catch(e){remoteJson=remoteJson||false;ghState='error';showStatus()}
+ finally{ghBusy=false;if(ghAgain){ghAgain=false;ghSchedule(0)}}
+}
+function openGh(){document.querySelectorAll('dialog[open]').forEach(d=>d.close());ACC.open()}
+function change(fn,msg){const prev=clone(state);fn();commit(prev);if(msg)toast(msg)}
+function toast(msg){$('#undo').onclick=undoMain;const t=$('#toast');t.querySelector('span').textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),6000)}
+function undoMain(){if(!undoState)return;state=undoState;undoState=null;$('#toast').classList.remove('show');commit()}
+$('#undo').onclick=undoMain;
+$('#sBtns').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.gh!==undefined)openGh();
+ else if(b.dataset.force!==undefined){ghState='';ghPush(true)}
+ else if(b.dataset.adopt!==undefined){undoState=clone(state);adopt();toast(ACC?T('Versie uit je account geladen'):'Voorbeeld teruggezet')}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(!ACC||ACC.ingelogd))loadRemote()});
+addEventListener('online',()=>{if(!ACC||ACC.ingelogd)loadRemote()});
+
+/* ---------- Android: links in de gewone Chrome-app ---------- */
+const isAndroid=/Android/i.test(navigator.userAgent);
+const isApp=()=>['standalone','minimal-ui','fullscreen'].some(m=>matchMedia('(display-mode: '+m+')').matches);
+function chromeIntent(u){let x;try{x=new URL(u)}catch(e){return null}
+ if(x.hash||!/^https?:$/.test(x.protocol))return null; /* een #-deel past niet in een intent-adres: dan het gewone gedrag */
+ return'intent://'+x.host+x.pathname+x.search+'#Intent;scheme='+x.protocol.slice(0,-1)+';package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(x.href)+';end'}
+
+/* ---------- tegel-dialoog ---------- */
+let editId=null,editColor=COLORS[0],editSlot=null;
+function openTile(id,slot,pre){
+ editId=id;editSlot=Number.isInteger(slot)?slot:null;const t=theme();const x=id?t.tiles.find(y=>y.id===id):null;
+ $('#tMore').open=!!x;$('#tFast').hidden=!!x;$('#tFast').open=false;
+ $('#tSearch').hidden=$('#tPaste').hidden=!!x;$('#tSearchHint').hidden=true;
+ $('#tUrlL').textContent=T(x?'Adres (URL)':'Adres of zoekwoord');$('#tUrl').placeholder=T(x?'bijv. nos.nl':'bijv. buienradar of buienradar.nl');
+ $('#dTileT').textContent=x?T('Tegel wijzigen'):T('Nieuwe tegel in {0}',t.name);
+ $('#tName').value=x?x.name:'';nameAuto=!x;descAuto=!x;$('#tUrl').value=x?x.url:'';$('#tLbl').value=x&&x.label?x.label:'';$('#tIco').value=x&&x.icon?x.icon:'';$('#tDesc').value=x&&x.desc?x.desc:'';
+ $('#tBm').href=bookmarklet();
+ if(pre)fillFrom(pre);else urlChanged();
+ editColor=x?x.color:COLORS[t.tiles.length%COLORS.length];drawSw();
+ const opt=th=>`<option value="${esc(th.id)}"${th.id===t.id?' selected':''}>${esc(th.name)}</option>`;
+ $('#tTheme').innerHTML=state.tabs?state.tabs.map(tb=>`<optgroup label="${esc(tb.name)}">${state.themes.filter(th=>th.tab===tb.id).sort(byName).map(opt).join('')}</optgroup>`).join(''):state.themes.slice().sort(byName).map(opt).join('');
+ $('#tDel').hidden=$('#tUp').hidden=$('#tDown').hidden=!x;
+ $('#tErr').textContent='';$('#dTile').showModal();(x||pre?$('#tName'):$('#tUrl')).focus();
+}
+function drawSw(){$('#tCol').innerHTML=COLORS.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===editColor}" aria-label="${T('Kleur {0}',c)}" style="background:${c}"></button>`).join('')}
+$('#tCol').onclick=e=>{const b=e.target.closest('[data-c]');if(b){editColor=b.dataset.c;drawSw()}};
+/* https is standaard; http alleen als je het zelf typt (bijv. een router of een oude site zonder https) */
+function normUrl(v){v=v.trim();if(!v)return null;if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;try{const u=new URL(v);return/^https?:$/.test(u.protocol)&&u.hostname.includes('.')?u.href:null}catch(e){return null}}
+let nameAuto=false,descAuto=false;
+$('#tName').addEventListener('input',()=>{nameAuto=false});
+$('#tDesc').addEventListener('input',()=>{descAuto=false});
+/* Lijkt de invoer op een adres (een punt, geen spaties)? Anders is het een zoekwoord. */
+const isAddr=v=>/^\S+\.\S+$/.test(v.trim())&&!!normUrl(v);
+function hostName(u){const h=host(u||'');const w=h.split('.');return h?(w.length>1?w[w.length-2]:w[0]).replace(/^./,c=>c.toUpperCase()):''}
+function urlChanged(){const v=$('#tUrl').value,u=isAddr(v)?normUrl(v):null;
+ if(nameAuto)$('#tName').value=u?hostName(u):'';
+ if(!editId)$('#tSearch').classList.toggle('solid',!!v.trim()&&!u);
+ prevLogo(u)}
+$('#tUrl').addEventListener('input',urlChanged);
+$('#tUrl').addEventListener('keydown',e=>{if(e.key!=='Enter'||editId)return;const v=$('#tUrl').value.trim();if(v&&!isAddr(v)&&!/^https?:\/\//i.test(v)){e.preventDefault();$('#tSearch').click()}});
+/* voorbeeld van het logo: dezelfde volgorde als op de tegel (apple-touch-icon, favicon), anders letters */
+function prevLogo(u){const box=$('#tPrev'),i=box.querySelector('i'),sp=box.querySelector('span');box.hidden=!u;if(!u)return;
+ const srcs=icoSrcs({url:u});let k=0;const letters=()=>{i.textContent=(hostName(u)[0]||'?')};
+ sp.textContent=host(u);i.textContent='';
+ const tryNext=()=>{if(k>=srcs.length){letters();sp.textContent=host(u)+' · '+T('geen logo gevonden, de tegel krijgt letters');return}
+  const im=new Image();im.referrerPolicy='no-referrer';im.alt='';const want=u;
+  im.onload=()=>{if($('#tPrev').dataset.u!==want)return;if(im.naturalWidth<16){k++;tryNext();return}i.textContent='';i.append(im)};
+  im.onerror=()=>{if($('#tPrev').dataset.u!==want)return;k++;tryNext()};im.src=srcs[k]};
+ box.dataset.u=u;tryNext()}
+/* naam en beschrijving uit de paginatitel halen: het deel dat op de sitenaam lijkt wordt de naam */
+function fromTitle(title,u){const parts=title.split(/\s+[|–—·•:-]\s+/).map(x=>x.trim()).filter(Boolean);if(!parts.length)return{};
+ const key=hostName(u).toLowerCase();let ni=parts.findIndex(x=>key&&x.toLowerCase().replace(/\s+/g,'').includes(key));
+ const name=(ni>=0?parts[ni]:parts.length>1?parts[parts.length-1].length<parts[0].length?parts[parts.length-1]:parts[0]:'');
+ const rest=parts.filter((x,j)=>parts[j]!==name).join(' – ');
+ return{name:name.slice(0,40),desc:(rest||(parts.length===1&&parts[0]!==name?parts[0]:'')).slice(0,120)}}
+function fillFrom(pre){$('#tUrl').value=pre.url||'';const u=normUrl(pre.url||'');
+ const t=pre.title?fromTitle(pre.title,u):{};
+ $('#tName').value=(t.name||hostName(u)).slice(0,40);nameAuto=!t.name;
+ const d=(pre.desc||t.desc||'').replace(/\s+/g,' ').trim();if(d){$('#tDesc').value=d.length>120?d.slice(0,117).replace(/\s+\S*$/,'')+'…':d;descAuto=true}
+ urlChanged()}
+/* Zoeken: Google in een nieuw tabblad (op Android in Chrome). De groep wordt een uur onthouden,
+   zodat een pagina die je daarna via Delen → Linkwijzer terugstuurt in die groep komt. */
+const LSA=PRE+'addto';
+$('#tSearch').onclick=()=>{const q=$('#tUrl').value.trim();if(!q){$('#tErr').textContent=T('Typ eerst waar je naar zoekt, bijvoorbeeld buienradar.');$('#tUrl').focus();return}
+ const url='https://www.google.com/search?q='+encodeURIComponent(q);lsSet(LSA,JSON.stringify({g:theme().id,t:Date.now()}));
+ const i=isAndroid&&isApp()?chromeIntent(url):null;if(i)location.href=i;else window.open(url,'_blank','noopener');
+ $('#tErr').textContent='';const h=$('#tSearchHint');h.hidden=false;
+ h.innerHTML=T(isAndroid?'De pagina gevonden? Kies in Chrome <b>Delen</b> → <b>Linkwijzer</b>. Of kopieer het adres en kies hier <b>Plakken</b>.':'De pagina gevonden? Klik in je bladwijzerbalk op <b>+ Linkwijzer</b> (zie <i>Sneller toevoegen</i> hieronder). Of kopieer het adres uit de adresbalk en kies hier <b>Plakken</b>.')};
+$('#tPaste').onclick=async()=>{try{const t=(await navigator.clipboard.readText()).trim();const m=t.match(/https?:\/\/\S+/);
+  if(!m&&!isAddr(t)){$('#tErr').textContent=T('In het klembord staat geen webadres. Kopieer eerst het adres van de pagina.');return}
+  $('#tErr').textContent='';$('#tSearchHint').hidden=true;fillFrom({url:m?m[0]:t,title:m?t.replace(m[0],'').trim():''})}
+ catch(e){$('#tErr').textContent=T('Plakken werd geweigerd. Plak het adres zelf in het veld (lang indrukken of Ctrl+V).');$('#tUrl').focus()}};
+function bookmarklet(){const base=location.origin+location.pathname;
+ return"javascript:(()=>{const m=document.querySelector('meta[name=\\'description\\'],meta[property=\\'og:description\\']');window.open('"+base+"?url='+encodeURIComponent(location.href)+'&title='+encodeURIComponent(document.title)+'&desc='+encodeURIComponent(m?m.content:''),'_blank')})()"}
+$('#tBm').onclick=e=>{e.preventDefault();toast(T('Sleep deze knop naar je bladwijzerbalk'))};
+/* Nieuwe tegel op zijn alfabetische plek. Staat de groep op alfabet, dan gewoon zonder vaste plek.
+   Heeft de groep vaste plekken, dan schuiven de tegels vanaf de goede plek één vakje op tot het eerste lege vakje. */
+function placeAlpha(t,x){if(!t.tiles.some(y=>inRange(y.pos,0,POS_MAX-1))){delete x.pos;t.tiles.push(x);return}
+ freeze(t);const c=cells(t);let k=c.findIndex(y=>y&&byName(x,y)<0);if(k<0){x.pos=Math.min(c.length,POS_MAX-1);t.tiles.push(x);return}
+ let carry=x;for(let p=k;carry&&p<POS_MAX;p++){const occ=c[p];carry.pos=p;carry=occ}t.tiles.push(x)}
+$('#fTile').onsubmit=e=>{
+ e.preventDefault();const raw=$('#tUrl').value.trim(),url=editId||isAddr(raw)||/^https?:\/\//i.test(raw)?normUrl(raw):null;const name=$('#tName').value.trim();
+ if(!url&&!editId&&raw&&!/\./.test(raw)){$('#tSearch').click();return} /* Enter op een zoekwoord = zoeken */
+ if(!url){$('#tErr').textContent=T('Dit adres klopt niet. Gebruik een webadres zoals nos.nl of https://nos.nl, of kies Zoeken.');return}
+ if(!name){$('#tErr').textContent=T('Geef de tegel een naam.');return}
+ const lbl=$('#tLbl').value.trim();const to=$('#tTheme').value;
+ const icoIn=$('#tIco').value.trim(),ico=icoIn?(okIcon(icoIn)&&!/^https/.test(icoIn)?icoIn:normUrl(icoIn)):'';const desc=$('#tDesc').value.trim().slice(0,120);
+ if(icoIn&&(!ico||/^http:/.test(ico))){$('#tErr').textContent=T('Het logo-adres klopt niet. Gebruik een https-adres van een afbeelding.');return}
+ change(()=>{
+  const src=theme();let x=editId?src.tiles.find(y=>y.id===editId):null;
+  const data={name,url,color:editColor};
+  const dst=state.themes.find(t=>t.id===to);
+  if(x){Object.assign(x,data);if(lbl)x.label=lbl;else delete x.label;if(ico)x.icon=ico;else delete x.icon;if(desc)x.desc=desc;else delete x.desc;
+   if(to!==src.id){freeze(src);freeze(dst);src.tiles=src.tiles.filter(y=>y!==x);x.pos=freePos(dst);dst.tiles.push(x)}}
+  else{x={id:uid(),...data};if(lbl)x.label=lbl;if(ico)x.icon=ico;if(desc)x.desc=desc;placeAlpha(dst,x)}
+ },editId?'':T('Tegel toegevoegd'));
+ lsSet(LSA,'');$('#dTile').close();
+};
+$('#tDel').onclick=()=>{const t=theme();const x=t.tiles.find(y=>y.id===editId);change(()=>{freeze(t);t.tiles=t.tiles.filter(y=>y.id!==editId)},T('“{0}” verwijderd',x.name));$('#dTile').close()};
+function moveTile(d){const t=theme();change(()=>{freeze(t);const x=t.tiles.find(y=>y.id===editId),p=x.pos+d;if(p<0||p>=POS_MAX)return;const o=t.tiles.find(y=>y.pos===p);if(o)o.pos=x.pos;x.pos=p})}
+$('#tUp').onclick=()=>moveTile(-1);$('#tDown').onclick=()=>moveTile(1);
+
+/* ---------- thema-dialoog ---------- */
+let themeNew=false,delArmed=false;
+function openTheme(isNew){themeNew=isNew;delArmed=false;$('#dThemeT').textContent=T(isNew?'Nieuwe groep':'Groep wijzigen');$('#thName').value=isNew?'':theme().name;
+ $('#thTabW').hidden=isNew||!state.tabs;if(state.tabs)$('#thTab').innerHTML=state.tabs.map(tb=>`<option value="${esc(tb.id)}"${!isNew&&tb.id===theme().tab?' selected':''}>${esc(tb.name)}</option>`).join('');
+ const g=isNew?null:theme();$('#thSort').hidden=isNew;
+ $('#thDel').hidden=isNew||state.themes.length<2;$('#thDel').textContent=T('Verwijderen');$('#thErr').textContent='';$('#dTheme').showModal();$('#thName').focus()}
+$('#fTheme').onsubmit=e=>{e.preventDefault();const n=$('#thName').value.trim();if(!n){$('#thErr').textContent=T('Geef de groep een naam.');return}
+ if(themeNew){const id=slug(n);change(()=>state.themes.push(state.tabs?{id,name:n,tab:curTab,tiles:[]}:{id,name:n,tiles:[]}));scrollTo(0,document.body.scrollHeight)}
+ else{const to=$('#thTab').value;change(()=>{const t=theme();t.name=n;if(state.tabs&&to&&to!==t.tab){t.tab=to;state.themes=state.themes.filter(x=>x!==t);state.themes.push(t)}},state.tabs&&to&&to!==theme().tab?T('Groep verplaatst naar {0}',state.tabs.find(x=>x.id===to).name):'')}
+ $('#dTheme').close()};
+$('#thSort').onclick=()=>{const t=theme();change(()=>{freeze(t);t.tiles.forEach(x=>delete x.pos)},T('“{0}” staat weer op alfabet',t.name));$('#dTheme').close()};
+$('#thDel').onclick=()=>{const t=theme();if(!delArmed&&t.tiles.length){delArmed=true;$('#thDel').textContent=T(t.tiles.length>1?'Ook {0} tegels weg? Klik nogmaals':'Ook {0} tegel weg? Klik nogmaals',t.tiles.length);return}
+ change(()=>{state.themes=state.themes.filter(x=>x.id!==t.id)},T('Groep “{0}” verwijderd',t.name));$('#dTheme').close()};
+
+/* ---------- tabblad-dialoog ---------- */
+let tabNew=false;
+function openTab(isNew){tabNew=isNew;$('#dTabT').textContent=T(isNew?'Nieuw tabblad':'Tabblad wijzigen');const t=!isNew&&(state.tabs||[]).find(x=>x.id===curTab);
+ $('#tbName').value=t?t.name:'';$('#tbDel').hidden=$('#tbLeft').hidden=$('#tbRight').hidden=isNew;$('#tbErr').textContent='';$('#dTab').showModal();$('#tbName').focus()}
+function tabSlug(n){let b=n.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'tab';const used=id=>(state.tabs||[]).some(t=>t.id===id)||state.themes.some(t=>t.id===id)||RESERVED.includes(id);let id=b,i=2;while(used(id))id=b+'-'+i++;return id}
+$('#fTab').onsubmit=e=>{e.preventDefault();const n=$('#tbName').value.trim();if(!n){$('#tbErr').textContent=T('Geef het tabblad een naam.');return}
+ if(tabNew){const id=tabSlug(n);change(()=>{if(!state.tabs){state.tabs=[{id:'start',name:'Start'}];state.themes=state.themes.map(t=>({id:t.id,name:t.name,tab:'start',tiles:t.tiles}))}state.tabs.push({id,name:n})});setTab(id);render()}
+ else change(()=>{state.tabs.find(x=>x.id===curTab).name=n});$('#dTab').close()};
+$('#tbDel').onclick=()=>{const n=state.themes.filter(t=>t.tab===curTab).length;if(n){$('#tbErr').textContent=T(n>1?'Dit tabblad heeft nog {0} groepen. Verplaats of verwijder die eerst.':'Dit tabblad heeft nog {0} groep. Verplaats of verwijder die eerst.',n);return}
+ if(state.tabs.length<2){$('#tbErr').textContent=T('Het laatste tabblad kan niet weg.');return}
+ const name=state.tabs.find(x=>x.id===curTab).name;change(()=>{state.tabs=state.tabs.filter(x=>x.id!==curTab)},T('Tabblad “{0}” verwijderd',name));$('#dTab').close()};
+function moveTab(d){const i=state.tabs.findIndex(x=>x.id===curTab),j=i+d;if(i<0||j<0||j>=state.tabs.length)return;change(()=>{const [t]=state.tabs.splice(i,1);state.tabs.splice(j,0,t)})}
+$('#tbLeft').onclick=()=>moveTab(-1);$('#tbRight').onclick=()=>moveTab(1);
+
+/* ---------- back-up ---------- */
+function openBackup(){$('#bTxt').value=JSON.stringify(state,null,1);$('#bErr').textContent='';$('#dBack').showModal()}
+$('#bCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#bTxt').value);$('#bErr').textContent=T('Gekopieerd.')}catch(e){$('#bTxt').select();$('#bErr').textContent=T('Kopiëren werd geweigerd; de tekst is geselecteerd, kopieer hem met Ctrl+C.')}};
+/* p.overzetten: tekst uit 'Kopiëren voor mijn account' van de Linkwijzer van vóór 1.24.0 */
+$('#bLoad').onclick=()=>{try{let p=JSON.parse($('#bTxt').value);if(p&&p.overzetten)p=p.data;if(!valid(p))throw 0;change(()=>{state=clean(p)},T('Back-up teruggezet'));$('#dBack').close()}catch(e){$('#bErr').textContent=T('Dit is geen geldige back-up.')}};
+
+/* ---------- tegels uit de oude Linkwijzer (tot 1.24.0 stond op dit adres geen demo) ----------
+   Ze blijven in de browser staan tot je ze wist. De GitHub-sleutel van toen gaat meteen weg: de demo mag nooit in de repo schrijven. */
+function oudeTegels(){try{localStorage.removeItem(OUD+'gh')}catch(e){return}
+ const lees=k=>{try{const p=JSON.parse(lsGet(OUD+k));return valid(p)?clean(p):null}catch(e){return null}},oud=lees('state'),lok=lees('local'),el=$('#oud');if(!oud&&!lok)return;
+ const alles=oud||lok;
+ if(oud&&lok){for(const t of lok.tabs||[])if(alles.tabs&&!alles.tabs.some(x=>x.id===t.id))alles.tabs.push(t);
+  for(const t of lok.themes){const m=alles.themes.find(x=>x.id===t.id);if(m)m.tiles.push(...t.tiles);else alles.themes.push(t)}}
+ el.hidden=false;el.innerHTML='<span><b>Alleen op dit apparaat</b> staan nog je tegels uit de oude Linkwijzer. Heb je ze al in je account? Wis ze dan hier.</span><button class="btn" data-k>Kopiëren als back-up</button><button class="btn warn" data-w>Wissen</button>';
+ el.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.k!==undefined){try{await navigator.clipboard.writeText(JSON.stringify(alles));el.querySelector('span').textContent='Gekopieerd. Plak de tekst in je account bij Bewerken → Back-up.'}catch(_){el.querySelector('span').textContent='Kopiëren werd geweigerd.'}return}
+  if(!b.dataset.zeker){b.dataset.zeker=1;b.textContent='Definitief wissen? Klik nogmaals';return}
+  try{Object.keys(localStorage).filter(k=>k.startsWith(OUD)).forEach(k=>localStorage.removeItem(k))}catch(_){}el.hidden=true}}
+
+/* ---------- navigatie en events ---------- */
+/* hashDone pas als het doel bestaat: bij een eerste bezoek komt links.json (met de tabbladen) later binnen */
+function toHash(){if(isSample)return;const h=decodeURIComponent(location.hash.slice(1));if(!h){hashDone=true;return}const v=view();
+ if(v.tabs.some(t=>t.id===h)){hashDone=true;setTab(h);render();return}
+ const th=v.themes.find(t=>t.id===h);if(th)hashDone=true;if(th&&th.tab&&th.tab!==activeTab(v)){setTab(th.tab);render()}
+ const el=document.querySelector(`section[data-theme="${CSS.escape(h)}"]`);if(el)el.scrollIntoView()}
+addEventListener('hashchange',toHash);
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('#editBtn').onclick=()=>{edit=!edit;$('#editBtn').classList.toggle('on',edit);$('#editBtn').setAttribute('aria-pressed',edit);$('#editBtn').innerHTML='<span class="ms" aria-hidden="true">'+(edit?'&#xe5ca;':'&#xe3c9;')+'</span>';$('#editBtn').setAttribute('aria-label',T(edit?'Klaar met bewerken':'Bewerken'));$('#editBtn').title=T(edit?'Klaar met bewerken':'Bewerken');render()};
+$('#bar').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.newtheme!==undefined)openTheme(true);
+ else if(b.dataset.backup!==undefined)openBackup();
+ else if(b.dataset.newtab!==undefined)openTab(true);
+ else if(b.dataset.edittab!==undefined)openTab(false);
+ else if(b.dataset.gh!==undefined)openGh()};
+function goTab(id,dir){setTab(id);if($('#q').value){$('#q').value=''}history.replaceState(null,'','#'+id);scrollTo(0,0);render();
+ const g=$('#grid');g.classList.remove('inR','inL');if(dir){void g.offsetWidth;g.classList.add(dir>0?'inR':'inL')}}
+$('#grid').addEventListener('animationend',()=>$('#grid').classList.remove('inR','inL'));
+/* vervaging aan de rand als er links of rechts nog tabbladen buiten beeld staan */
+function tabEdges(){const n=$('#tabs');n.classList.toggle('more-l',n.scrollLeft>2);n.classList.toggle('more-r',n.scrollLeft+n.clientWidth<n.scrollWidth-2)}
+$('#tabs').addEventListener('scroll',tabEdges,{passive:true});addEventListener('resize',tabEdges);
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const v=view(),i=v.tabs.findIndex(t=>t.id===activeTab(v)),j=v.tabs.findIndex(t=>t.id===b.dataset.tab);goTab(b.dataset.tab,j===i?0:j>i?1:-1)};
+function stepTab(d){const v=view();if(v.tabs.length<2)return false;const i=v.tabs.findIndex(t=>t.id===activeTab(v)),j=i+d;if(j<0||j>=v.tabs.length)return false;goTab(v.tabs[j].id,d);return true}
+$('#tabs').addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();if(stepTab(d))$('#tabs [aria-selected=true]').focus()});
+/* vegen over de tegels: naar links = volgend tabblad, naar rechts = vorig. Alleen een duidelijk horizontale, snelle beweging,
+   niet tijdens slepen, zoeken of met een venster open. */
+{let sw=null;const area=document.querySelector('main');
+ area.addEventListener('touchstart',e=>{sw=null;if(e.touches.length!==1||document.querySelector('dialog[open]')||$('#q').value.trim())return;const t=e.touches[0];sw={x:t.clientX,y:t.clientY,t:Date.now()}},{passive:true});
+ area.addEventListener('touchcancel',()=>{sw=null},{passive:true});
+ area.addEventListener('touchend',e=>{if(!sw||dragId){sw=null;return}const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y,dt=Date.now()-sw.t;sw=null;
+  if(Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy)||dt>800)return;stepTab(dx<0?1:-1)},{passive:true})}
+/* Op Android opent een geïnstalleerde app (PWA) een link naar een andere site in een ingebouwd browservenster dat bij de app hoort.
+   Via een intent-adres opent de link in de gewone Chrome-app. Zonder Chrome valt Android terug op het gewone adres. */
+$('#grid').addEventListener('click',e=>{const a=e.target.closest('a.tile');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||!isAndroid||!isApp())return;
+ const i=chromeIntent(a.href);if(!i)return;e.preventDefault();location.href=i});
+$('#grid').onclick=e=>{const sl=e.target.closest('[data-slot]');if(sl&&!$('#q').value.trim()){const sec=sl.closest('section');if(!sec)return;cur=sec.dataset.theme;openTile(null,+sl.dataset.slot);return}
+ if(!edit||$('#q').value.trim())return;const b=e.target.closest('button');if(!b)return;const sec=b.closest('section');if(!sec)return;cur=sec.dataset.theme;
+ if(b.dataset.newtile!==undefined)openTile(null);
+ else if(b.dataset.tile)openTile(b.dataset.tile);
+ else if(b.dataset.rename!==undefined)openTheme(false)};
+$('#grid').addEventListener('contextmenu',e=>{const t=e.target.closest('.tile[data-id]');if(!t)return;
+ const th=state.themes.find(x=>x.tiles.some(y=>y.id===t.dataset.id));if(!th)return;e.preventDefault();cur=th.id;openTile(t.dataset.id)});
+$('#q').addEventListener('input',render);
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const a=$('#grid a.tile');if(a)a.click()}else if(e.key==='Escape'){$('#q').value='';render()}});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!document.querySelector('dialog[open]')){e.preventDefault();$('#q').focus()}});
+
+/* slepen, ook naar een andere groep */
+let dragId=null;
+const clearDrag=()=>document.querySelectorAll('.over,.drop').forEach(x=>x.classList.remove('over','drop'));
+$('#grid').addEventListener('dragstart',e=>{const t=e.target.closest('[data-tile]');if(!t)return;dragId=t.dataset.tile;t.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch(_){}});
+$('#grid').addEventListener('dragend',()=>{dragId=null;document.querySelectorAll('.dragging').forEach(x=>x.classList.remove('dragging'));clearDrag()});
+$('#grid').addEventListener('dragover',e=>{if(!dragId)return;const sec=e.target.closest('section');if(!sec)return;e.preventDefault();clearDrag();
+ const t=e.target.closest('[data-tile],[data-slot]');if(t&&t.dataset.tile!==dragId)t.classList.add('over');else if(!t)sec.classList.add('drop')});
+$('#grid').addEventListener('drop',e=>{if(!dragId)return;const sec=e.target.closest('section');if(!sec)return;e.preventDefault();clearDrag();
+ const t=e.target.closest('[data-tile],[data-slot]');if(t&&t.dataset.tile===dragId)return;
+ const id=dragId,src=state.themes.find(th=>th.tiles.some(x=>x.id===id)),dst=state.themes.find(th=>th.id===sec.dataset.theme);if(!src||!dst)return;
+ change(()=>{freeze(src);if(dst!==src)freeze(dst);const x=src.tiles.find(y=>y.id===id),from=x.pos;
+  const p=!t?freePos(dst):t.dataset.slot!==undefined?+t.dataset.slot:dst.tiles.find(y=>y.id===t.dataset.tile).pos;
+  const o=dst.tiles.find(y=>y.pos===p&&y!==x);
+  if(dst!==src){src.tiles=src.tiles.filter(y=>y!==x);dst.tiles.push(x);if(o){dst.tiles=dst.tiles.filter(y=>y!==o);o.pos=from;src.tiles.push(o)}}
+  else if(o)o.pos=from;
+  x.pos=p},src!==dst?T('Verplaatst naar {0}',dst.name):'')});
+
+$('#ver').textContent=T('Versie {0}',APP_VERSION);
+if(ACC?ACC.ingelogd:!isSample)render(); /* zonder account niets tonen, dus ook geen logo's ophalen; de demo wacht op links.json */
+if(!ACC)oudeTegels();
+toHash();showStatus();if(ACC)ACC.start({herlaad:async()=>{remoteJson=undefined;ghState='';ghSha=null;showStatus();await loadRemote()},melding:toast,wijzigingOpen:()=>dirty});if(!ACC||ACC.ingelogd)loadRemote();loadThema();
+/* Delen → Linkwijzer (Android, share_target in manifest.json) of de bladwijzer "+ Linkwijzer" geven ?url=&title=(&text=&desc=) mee */
+{const q=new URLSearchParams(location.search);if((!ACC||ACC.ingelogd)&&(q.has('url')||q.has('text')||q.has('title'))){
+ const all=['url','text','title'].map(k=>q.get(k)||'').join(' '),m=all.match(/https?:\/\/[^\s"<>]+/);
+ const title=(q.get('title')||(q.get('text')||'').replace(m?m[0]:'','')).trim();
+ try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+ let g=null;try{const a=JSON.parse(lsGet(LSA)||'null');if(a&&Date.now()-a.t<36e5&&state.themes.some(t=>t.id===a.g))g=a.g}catch(e){}
+ if(g)cur=g;
+ if(m)openTile(null,null,{url:m[0],title,desc:q.get('desc')||''});else toast(T('Er kwam geen webadres mee. Kopieer het adres en kies Plakken.'))}}
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
