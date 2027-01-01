@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.9.0 (2027-01-01)
+De kaart vult het hele vierkant rond de windroos en gebruikt zo de hele breedte van de pagina. Windroos en windpijl houden dezelfde vorm.
+
 ## 1.8.0 (2027-01-01)
 Plaatsen zoeken op spelling, klank en context: bij zeilen eerst het vaargebied, dan de rest van Nederland en Griekenland; bij skiën de Alpen. Tikfouten en andere schrijfwijzen (Starum, Snits, Korfoe) mogen. De app laat zien hoe een naam gelezen is en biedt andere plaatsen aan. Werkt voor deze gebieden ook zonder internet.
 
