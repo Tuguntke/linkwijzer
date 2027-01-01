@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.1 (2027-01-01)
+Vaarplan en havenlijst werken ook zonder locatie en buiten het vaargebied; een eerder bewaard bestand zonder vaarwegen wordt direct vernieuwd.
+
 ## 1.7.0 (2027-01-01)
 Vaarplan (zeilen): vertrek, tussenpunten en bestemming invullen, met snelheid, diepgang en hoogte van de boot. Route over het vaarwegnetwerk met de vroegste aankomst, rekening houdend met brughoogte, bedientijden, diepte en maximumsnelheid. Per brug en sluis het tijdstip, wachttijd en telefoonnummer. Wind, neerslag en golven onderweg. Rechte lijnen voor open water en gebieden zonder vaarweggegevens, zoals Griekenland. Route op de kaart. Het laatste plan blijft bewaard, ook zonder internet.
 

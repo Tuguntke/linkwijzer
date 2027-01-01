@@ -133,9 +133,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <p>m/s × 3,6<br>knopen × 1,852<br>mph × 1,609</p>
 <p>Beaufort geldt voor de gemiddelde wind over 10 minuten. Windstoten liggen hoger.</p>
 
-<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>. Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.7.0</p>
+<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>. Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.7.1</p>
 </main><script>'use strict';
-const APP_VERSION='1.7.0';
+const APP_VERSION='1.7.1';
 const R=['noorden','noordnoordoosten','noordoosten','oostnoordoosten','oosten','oostzuidoosten','zuidoosten','zuidzuidoosten','zuiden','zuidzuidwesten','zuidwesten','westzuidwesten','westen','westnoordwesten','noordwesten','noordnoordwesten'];
 const G=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7],L=['N','NO','O','ZO','Z','ZW','W','NW'];
 const WIND=['Windstil','Zwakke wind','Zwakke wind','Matige wind','Matige wind','Vrij krachtige wind','Krachtige wind','Harde wind','Stormachtige wind','Storm','Zware storm','Zeer zware storm','Orkaan'];
@@ -340,14 +340,16 @@ function zoomNaar(z){
   if(laag)schaal(laag,2**(zoom-laagZ));for(const e of['punten','route'])$(e).removeAttribute('transform');kaart();
 }
 // Bruggen en sluizen. Het bestand wordt wekelijks gemaakt (haal-vaarwegen.py) en blijft in IndexedDB, dus ook zonder internet.
-let V=null,vaarStand='',vaarAantal=8,mast=+lees('mast')||0,marge=lees('marge',.3),vaarBezig=false;
+let V=null,vaarStand='',vaarAantal=8,mast=+lees('mast')||0,marge=lees('marge',.3),vaarBezig=false,vaarPoging=0;
 if(typeof marge!=='number')marge=.3;
 const kluis=(mode,f)=>new Promise((ok,nee)=>{const o=indexedDB.open('windroos',1);o.onupgradeneeded=()=>o.result.createObjectStore('d');o.onerror=()=>nee(o.error);o.onsuccess=()=>{const t=o.result.transaction('d',mode),r=f(t.objectStore('d'));t.oncomplete=()=>{ok(r.result);o.result.close()};t.onerror=()=>nee(t.error)}});
-async function laadVaar(){
-  if(vaarBezig)return;vaarBezig=true;
+let vaarLaden=null;
+const laadVaar=()=>vaarLaden||=haalVaar().finally(()=>{vaarLaden=null}); // gelijktijdige aanroepen wachten op dezelfde
+async function haalVaar(){
+  vaarBezig=true;
   if(!V)try{V=await kluis('readonly',s=>s.get('vaar'))||null}catch{}
   if(V)toonVaar();
-  if(!V||Date.now()-(V.gezien||0)>432e5){
+  if(!V?.net||Date.now()-(V.gezien||0)>432e5){
     for(const u of['https://raw.githubusercontent.com/Tuguntke/linkwijzer/main/windroos/vaarwegen.json','vaarwegen.json'])try{
       const d=await haal(u);if(d.v!==1||!d.bruggen?.length)throw 0;
       d.gezien=Date.now();V=d;try{await kluis('readwrite',s=>s.put(d,'vaar'))}catch{}break;
@@ -416,7 +418,7 @@ function toonVaar(){
   v.hidden=stand!=='zeil'||!D||lo<g[0]||lo>g[2]||la<g[1]||la>g[3];
   tekenPunten();if(v.hidden)return;
   if(!V){$('vaarmelding').textContent=vaarStand==='fout'?'De bruggen en sluizen konden niet worden opgehaald. Maak verbinding met internet en vernieuw.':'Bruggen en sluizen laden…';if(vaarStand!=='fout')laadVaar();return}
-  if(Date.now()-(V.gezien||0)>432e5)laadVaar();
+  if((!V.net||Date.now()-(V.gezien||0)>432e5)&&!vaarBezig&&Date.now()-vaarPoging>6e4){vaarPoging=Date.now();laadVaar()}
   if(!$('datum').value)$('datum').value=vandaag();
   const d=$('datum').value,keus=$('soort').value,open=new Set([...$('lijst').querySelectorAll('details[open]')].map(e=>e.dataset.id));
   const L=buurt().filter(({o})=>keus==='alles'||(keus==='open'?o.kan||o.sluis:['open','laag','twijfel'].includes(oordeel(o)[0])));
@@ -652,7 +654,7 @@ async function maakPlan(){
   if(!d)return mis('vertrek','Vul een vertrektijd in.');
   knop.disabled=true;zeg('Vaarplan maken…');
   try{
-    if(!V)await laadVaar();
+    if(!V?.net)await laadVaar();
     const punten=[];for(const s of inv.s)punten.push(await vindPunt(s.q));
     if(mij!==planBeurt)return;
     const wijze=inv.s.map(s=>s.m),water=punten.some((p,i)=>i&&wijze[i]!=='recht'&&(binnen(p.p)||binnen(punten[i-1].p)));
@@ -739,6 +741,7 @@ for(const k of['diep','snel'])$(k).addEventListener('input',()=>{boot[k]=Math.ma
 {const d=new Date(Math.ceil(Date.now()/9e5)*9e5);$('vertrek').value=d.toLocaleString('sv-SE').slice(0,16).replace(' ','T')}
 $('via').addEventListener('click',()=>{leesInvoer();inv.s.splice(-1,0,{q:'',m:'auto'});bewaar('invoer',inv);toonInvoer();$('stop'+(inv.s.length-2)).focus()});
 $('planform').addEventListener('submit',e=>{e.preventDefault();maakPlan()});
+$('stops').addEventListener('focusin',()=>{if(!V?.net&&Date.now()-vaarPoging>6e4){vaarPoging=Date.now();laadVaar()}});
 toonInvoer();
 $('mast').value=mast||'';$('marge-m').value=marge;
 $('mast').addEventListener('input',()=>{mast=Math.max(0,+$('mast').value||0);bewaar('mast',mast);toonVaar()});
@@ -756,7 +759,7 @@ function knoppen(){
   $('plekken').replaceChildren(...[null,...plekken].map(p=>{const b=document.createElement('button');b.textContent=p?p.naam:'Mijn locatie';b.setAttribute('aria-pressed',p?!!keuze&&zelfde(p,keuze):!keuze);b.addEventListener('click',()=>{keuze=p;vaarAantal=8;ververs()});return b}));
 }
 function teken(){
-  knoppen();if(!D)return;
+  knoppen();if(!D){toonPlan();return}
   U=kies();$('plaats').textContent=titel();
   if(U.length<2){$('nu').classList.add('leeg');$('lawine').hidden=true;toonVaar();return}
   const top=Math.max(1,...U.map(u=>u.mm*3600/u.duur/2)),N=U.length,x=$('uur');
