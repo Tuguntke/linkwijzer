@@ -1,4 +1,4 @@
-const C='windroos-1.11.0';
+const C='windroos-1.12.0';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','manifest.json','icon-192.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('windroos-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Weer en plaatsnaam gaan altijd live; alleen de app zelf komt in de cache.

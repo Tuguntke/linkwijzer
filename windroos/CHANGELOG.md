@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.12.0 (2027-01-01)
+Nieuw veld Hoogte aan de wind (30 tot 70 graden, leeg is 45): bepaalt wanneer je moet laveren en hoeveel langer de weg dan wordt. Het plan toont de extra afstand door het water.
+
 ## 1.11.0 (2027-01-01)
 Vaarplan en windschaal zijn in- en uitklapbaar. De app onthoudt de stand. Ingeklapt zie je de laatste route en de huidige windkracht.
 
