@@ -85,7 +85,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 #glas,#pijl,#plek{pointer-events:none}#punten{display:none}.metkaart #punten{display:block}#punten g{cursor:pointer}#punten text{font-size:13px;font-weight:800;text-anchor:middle;fill:#fff}
 .m-ok{--k:#1b7a3d}.m-open{--k:#a35200}.m-laag{--k:#b3261e}.m-twijfel{--k:#5b6470}.m-vast{--k:#0c2233}.m-sluis{--k:#5a2391}
 #punten .p{fill:var(--k);stroke:#fff;stroke-width:2}
-#vaar{margin:0 0 32px}#vaar[hidden],#meer[hidden]{display:none}#vaar h2{margin:0 0 8px}
+#vaar{margin:0}#vaarvouw>summary span,#bronvouw>summary span{white-space:normal}#vaar[hidden],#meer[hidden]{display:none}
 .velden{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.velden label{font-size:14px}.velden input,.velden select{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;font:inherit;font-size:16px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
 #lijst details{border-bottom:1px solid var(--line)}#lijst summary{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 0;min-height:44px;cursor:pointer;list-style:none}#lijst summary::-webkit-details-marker{display:none}
 #lijst summary i{grid-row:1/3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font-style:normal;font-weight:800}#lijst summary b{all:unset;font-weight:700;overflow-wrap:anywhere}#lijst summary small{grid-column:2/4;font-size:14px;line-height:1.35}#lijst summary span{font-size:14px;white-space:nowrap}
@@ -115,9 +115,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <label class="veld">Type schip<input id="type" list="types" autocomplete="off" maxlength="60" placeholder="bijv. Hanse 315"></label><datalist id="types"></datalist><div id="schipmelding" role="status"></div>
 <div class="velden"><label>Snelheid op de motor (knopen)<input id="snel" type="number" inputmode="decimal" min="0" max="40" step="0.1" placeholder="bijv. 5"><span id="snelkm"></span></label><label id="zeilvak">Zeilsnelheid bij halve wind, 4 Bft (knopen)<input id="zeil" type="number" inputmode="decimal" min="0" max="40" step="0.1" placeholder="zelfde als motor"></label><label id="windvak">Hoogte aan de wind (graden)<input id="aanwind" type="number" inputmode="numeric" min="30" max="70" step="1" placeholder="45"></label><label>Diepgang (m)<input id="diep" type="number" inputmode="decimal" min="0" max="6" step="0.05" placeholder="bijv. 1,2"></label><label>Hoogte boven water, met mast (m)<input id="mast" type="number" inputmode="decimal" min="0" max="60" step="0.1" placeholder="bijv. 12,5"></label><label>Marge onder bruggen (m)<input id="marge-m" type="number" inputmode="decimal" min="0" max="3" step="0.1"></label><label>Mast strijken<select id="strijk"><option value="">Niet</option><option value="1">Als dat sneller is</option></select></label><label class="strijk">Hoogte met gestreken mast (m)<input id="laag" type="number" inputmode="decimal" min="0" max="20" step="0.1" placeholder="bijv. 2,8"></label><label class="strijk">Strijken en zetten samen (min)<input id="min" type="number" inputmode="numeric" min="0" max="600" step="5" placeholder="60"></label></div></details>
 <button class="knop vol" id="planknop">Maak vaarplan</button></form><p id="planmelding" role="status"></p><div id="planuit" hidden></div></details></section>
-<section id="vaar" hidden><h2>Bruggen en sluizen</h2>
+<section id="vaar" hidden><details class="vouw" id="vaarvouw"><summary><h2>Bruggen en sluizen</h2><span id="vaarkort"></span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
 <div class="velden"><label>Datum<input id="datum" type="date"></label><label>Toon<select id="soort"><option value="alles">Alles</option><option value="open">Beweegbaar en sluizen</option><option value="laag">Te laag of moet open</option></select></label></div>
-<p id="vaarmelding" role="status"></p><div id="lijst"></div><button id="meer" hidden>Meer tonen</button><p class="bron" id="vaarbron"></p></section>
+<p id="vaarmelding" role="status"></p><div id="lijst"></div><button id="meer" hidden>Meer tonen</button><p class="bron" id="vaarbron"></p></details></section>
 <details class="vouw" id="schaalvouw"><summary><h2>Windschaal</h2><span id="schaalkort"></span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
 <table>
 <thead><tr><th scope="col">Bft</th><th scope="col">km/u</th><th scope="col">m/s</th><th scope="col">knopen</th><th scope="col">mph</th></tr></thead>
@@ -141,10 +141,10 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <p>Beaufort geldt voor de gemiddelde wind over 10 minuten. Windstoten liggen hoger.</p>
 </details>
 
-<details class="vouw" id="bronvouw"><summary><h2>Bronnen en privacy</h2><span>Versie 1.14.1</span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Maten van schepen: boat-specs.com en opgaven van werven en verhuurders. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).</p><p class="bron">Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server.</p></details>
+<details class="vouw" id="bronvouw"><summary><h2>Bronnen en privacy</h2><span>Versie 1.14.2</span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Maten van schepen: boat-specs.com en opgaven van werven en verhuurders. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).</p><p class="bron">Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server.</p></details>
 <p class="bron">Weer en golven komen uit modellen en zijn geen meting ter plaatse. Niet geschikt voor navigatie.</p>
 </main><script>'use strict';
-const APP_VERSION='1.14.1';
+const APP_VERSION='1.14.2';
 const R=['noorden','noordnoordoosten','noordoosten','oostnoordoosten','oosten','oostzuidoosten','zuidoosten','zuidzuidoosten','zuiden','zuidzuidwesten','zuidwesten','westzuidwesten','westen','westnoordwesten','noordwesten','noordnoordwesten'];
 const G=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7],L=['N','NO','O','ZO','Z','ZW','W','NW'];
 const WIND=['Windstil','Zwakke wind','Zwakke wind','Matige wind','Matige wind','Vrij krachtige wind','Krachtige wind','Harde wind','Stormachtige wind','Storm','Zware storm','Zeer zware storm','Orkaan'];
@@ -482,7 +482,7 @@ function toonVaar(){
   const v=$('vaar'),[la,lo]=D?midden():[0,0],g=V?.gebied||[4.7,52.3,6.35,53.52];
   v.hidden=stand!=='zeil'||!D||lo<g[0]||lo>g[2]||la<g[1]||la>g[3];
   tekenPunten();if(v.hidden)return;
-  if(!V){$('vaarmelding').textContent=vaarStand==='fout'?'De bruggen en sluizen konden niet worden opgehaald. Maak verbinding met internet en vernieuw.':'Bruggen en sluizen laden…';if(vaarStand!=='fout')laadVaar();return}
+  if(!V){$('vaarkort').textContent=vaarStand==='fout'?'niet opgehaald':'laden…';$('vaarmelding').textContent=vaarStand==='fout'?'De bruggen en sluizen konden niet worden opgehaald. Maak verbinding met internet en vernieuw.':'Bruggen en sluizen laden…';if(vaarStand!=='fout')laadVaar();return}
   if((!V.net||Date.now()-(V.gezien||0)>432e5)&&!vaarBezig&&Date.now()-vaarPoging>6e4){vaarPoging=Date.now();laadVaar()}
   if(!$('datum').value)$('datum').value=vandaag();
   const d=$('datum').value,keus=$('soort').value,open=new Set([...$('lijst').querySelectorAll('details[open]')].map(e=>e.dataset.id));
@@ -503,7 +503,7 @@ function toonVaar(){
     e.append(s,x);return e;
   }));
   $('meer').hidden=L.length<=vaarAantal;
-  const oud=(Date.now()-Date.parse(V.opgehaald))/864e5,w=$('vaarbron');w.replaceChildren((oud>21?'Let op, deze gegevens zijn verouderd. ':'')+`Opgehaald op ${new Date(V.opgehaald).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})}. Stremmingen, storingen en de actuele waterstand staan er niet in: `);
+  const oud=(Date.now()-Date.parse(V.opgehaald))/864e5,w=$('vaarbron');$('vaarkort').textContent=(oud>21?'verouderd · ':'')+`${L.length} binnen 25 km`;w.replaceChildren((oud>21?'Let op, deze gegevens zijn verouderd. ':'')+`Opgehaald op ${new Date(V.opgehaald).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})}. Stremmingen, storingen en de actuele waterstand staan er niet in: `);
   const a=document.createElement('a');a.href='https://www.vaarweginformatie.nl/';a.textContent='vaarweginformatie.nl';w.append(a,' (Rijkswaterstaat).');
 }
 const L8=L;
@@ -521,7 +521,7 @@ function tekenPunten(){
     e.setAttribute('class','m-'+k);e.setAttribute('transform',`translate(${200+(X(o.x)-x0)*S} ${200+(Y(o.y)-y0)*S})`);c(18);c(9,1);
     const t=document.createElementNS(NS,'text');t.setAttribute('y',4.5);t.textContent=teken;e.append(t);
     const ti=document.createElementNS(NS,'title');ti.textContent=`${o.naam||''}: ${uitleg}`;e.append(ti);
-    e.addEventListener('click',()=>{$('soort').value='alles';const i=buurt().findIndex(q=>q.o.id===o.id);vaarAantal=Math.max(vaarAantal,i+1);toonVaar();const d=$('lijst').querySelector(`[data-id="${o.id}"]`);if(d){d.open=true;d.scrollIntoView({block:'center'});d.firstChild.focus({preventScroll:true})}});
+    e.addEventListener('click',()=>{$('soort').value='alles';const i=buurt().findIndex(q=>q.o.id===o.id);vaarAantal=Math.max(vaarAantal,i+1);toonVaar();const d=$('lijst').querySelector(`[data-id="${o.id}"]`);if(d){$('vaarvouw').open=d.open=true;d.scrollIntoView({block:'center'});d.firstChild.focus({preventScroll:true})}});
     g.append(e);
   }
 }
@@ -973,7 +973,7 @@ $('planform').addEventListener('submit',e=>{e.preventDefault();maakPlan()});
 $('stops').addEventListener('focusin',()=>{laadPlaatsen();if(!V?.net&&Date.now()-vaarPoging>6e4){vaarPoging=Date.now();laadVaar()}});
 toonInvoer();
 // In- en uitklappen; de stand blijft bewaard.
-for(const k of['planvouw','schaalvouw','schipvouw','bronvouw']){const e=$(k);e.open=lees(k,k==='schipvouw'&&!mast)===true;e.addEventListener('toggle',()=>bewaar(k,e.open))}
+for(const k of['planvouw','schaalvouw','schipvouw','bronvouw','vaarvouw']){const e=$(k);e.open=lees(k,k==='schipvouw'&&!mast)===true;e.addEventListener('toggle',()=>bewaar(k,e.open))}
 $('mast').value=mast||'';$('marge-m').value=marge;
 $('mast').addEventListener('input',()=>{mast=Math.max(0,+$('mast').value||0);bewaar('mast',mast);schipKort();toonVaar()});
 $('marge-m').addEventListener('input',()=>{marge=Math.max(0,+$('marge-m').value||0);bewaar('marge',marge);toonVaar()});

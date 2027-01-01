@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.14.2 (2027-01-01)
+De lijst Bruggen en sluizen is in te klappen. Tikken op een brug op de kaart opent de lijst bij die brug.
+
 ## 1.14.1 (2027-01-01)
 De bronnenlijst onderaan is in te klappen. Het versienummer en een korte waarschuwing blijven zichtbaar.
 
