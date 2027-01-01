@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.0 (2027-01-01)
+MET Norway als reserve (per uur) als Open-Meteo niet antwoordt of de daglimiet bereikt is.
+
 ## 1.1.1 (2027-01-01)
 Foutmelding noemt de oorzaak; nieuwe versies verschijnen direct in plaats van na 10 minuten cache.
 
