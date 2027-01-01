@@ -141,9 +141,10 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <p>Beaufort geldt voor de gemiddelde wind over 10 minuten. Windstoten liggen hoger.</p>
 </details>
 
-<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Maten van schepen: boat-specs.com en opgaven van werven en verhuurders. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.14.0</p>
+<details class="vouw" id="bronvouw"><summary><h2>Bronnen en privacy</h2><span>Versie 1.14.1</span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary><p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Maten van schepen: boat-specs.com en opgaven van werven en verhuurders. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0).</p><p class="bron">Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server.</p></details>
+<p class="bron">Weer en golven komen uit modellen en zijn geen meting ter plaatse. Niet geschikt voor navigatie.</p>
 </main><script>'use strict';
-const APP_VERSION='1.14.0';
+const APP_VERSION='1.14.1';
 const R=['noorden','noordnoordoosten','noordoosten','oostnoordoosten','oosten','oostzuidoosten','zuidoosten','zuidzuidoosten','zuiden','zuidzuidwesten','zuidwesten','westzuidwesten','westen','westnoordwesten','noordwesten','noordnoordwesten'];
 const G=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7],L=['N','NO','O','ZO','Z','ZW','W','NW'];
 const WIND=['Windstil','Zwakke wind','Zwakke wind','Matige wind','Matige wind','Vrij krachtige wind','Krachtige wind','Harde wind','Stormachtige wind','Storm','Zware storm','Zeer zware storm','Orkaan'];
@@ -972,7 +973,7 @@ $('planform').addEventListener('submit',e=>{e.preventDefault();maakPlan()});
 $('stops').addEventListener('focusin',()=>{laadPlaatsen();if(!V?.net&&Date.now()-vaarPoging>6e4){vaarPoging=Date.now();laadVaar()}});
 toonInvoer();
 // In- en uitklappen; de stand blijft bewaard.
-for(const k of['planvouw','schaalvouw','schipvouw']){const e=$(k);e.open=lees(k,k==='schipvouw'&&!mast)===true;e.addEventListener('toggle',()=>bewaar(k,e.open))}
+for(const k of['planvouw','schaalvouw','schipvouw','bronvouw']){const e=$(k);e.open=lees(k,k==='schipvouw'&&!mast)===true;e.addEventListener('toggle',()=>bewaar(k,e.open))}
 $('mast').value=mast||'';$('marge-m').value=marge;
 $('mast').addEventListener('input',()=>{mast=Math.max(0,+$('mast').value||0);bewaar('mast',mast);schipKort();toonVaar()});
 $('marge-m').addEventListener('input',()=>{marge=Math.max(0,+$('marge-m').value||0);bewaar('marge',marge);toonVaar()});
