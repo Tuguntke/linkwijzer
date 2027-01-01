@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.5.0 (2027-01-01)
+Standen Zeilen en Skiën. Windstoten op de windroos. Plekken bewaren. Tijdbalk van 3, 12 of 24 uur. Verwachting voor 2 dagen blijft op het toestel, ook zonder internet. Golven (zeilen). Gevoelstemperatuur, sneeuw, nulgradengrens, zicht, hoogte kiezen en lawinegevaar (skiën). Windstoten horen nu bij het juiste tijdvak.
+
 ## 1.4.0 (2027-01-01)
 Kaart in- en uitzoomen met knoppen of twee vingers; de app onthoudt de stand en toont de breedte.
 
