@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Maakt plaatsen.json uit GeoNames (CC BY 4.0): Nederland, Griekse kust en eilanden, en de Alpen in Italie en Oostenrijk.
+"""Maakt plaatsen.json uit GeoNames (CC BY 4.0): Nederland, Griekse kust en eilanden, en de Alpen in Italie en Oostenrijk,
+met eilanden, meren, havens, bergen en passen.
 Plaatsnamen veranderen zelden: een bestand jonger dan 180 dagen blijft staan, tenzij dit script een nieuwere versie heeft."""
 import datetime, io, json, pathlib, re, sys, unicodedata, urllib.request, zipfile
 
-VERSIE = 1
+VERSIE = 3
 DOEL = pathlib.Path(__file__).with_name('plaatsen.json')
 BASIS = 'https://download.geonames.org/export/dump/'
 PROV = {'North Holland': 'Noord-Holland', 'South Holland': 'Zuid-Holland', 'North Brabant': 'Noord-Brabant'}
@@ -35,7 +36,10 @@ def main():
         for r in zipfile.ZipFile(io.BytesIO(haal(land + '.zip'))).read(land + '.txt').decode().splitlines():
             c = r.split('\t')
             naam, la, lo, klasse, code, pop, dem = c[1], float(c[4]), float(c[5]), c[6], c[7], int(c[14] or 0), int(c[16] or -9999)
-            eiland = land == 'GR' and code in ('ISL', 'ISLS')
+            # Ook eilanden, meren en havens (zeilen) en bekende bergen en passen (skien).
+            anders = len([a for a in c[3].split(',') if a])
+            eiland = (land in ('NL', 'GR') and code in ('ISL', 'ISLS') or land == 'NL' and code in ('LK', 'LKS') or land == 'GR' and code in ('HBR', 'PRT', 'MARN')
+                      or land in ('IT', 'AT') and la > 44 and dem >= 1200 and (code == 'PASS' or code in ('MT', 'MTS', 'PK') and anders >= 2))
             if not eiland and (klasse != 'P' or code in ('PPLH', 'PPLQ', 'PPLW', 'PPLCH')):
                 continue
             if land == 'GR' and not eiland and dem > 80 and pop < 1000:
@@ -50,7 +54,8 @@ def main():
                 if len(k) > 2 and len(k) >= .8 * len(re.sub(r'[\s\W\d]', '', a)) and k not in gezien and len(ander) < 8 and not a.isupper():
                     gezien.add(k)
                     ander.append(a)
-            uit.append([naam, round(la, 4), round(lo, 4), land, regio.get(c[10], '') if land == 'NL' else '', pop, ander])
+            # Zonder inwonertal: zo gaat een gelijknamige plaats voor.
+            uit.append([naam, round(la, 4), round(lo, 4), land, regio.get(c[10], '') if land == 'NL' else '', 0 if eiland else pop, ander])
         print(land, len(uit) - begin)
         if len(uit) - begin < 500:
             sys.exit(f'::error::{land}: te weinig plaatsen, oud bestand blijft staan')
