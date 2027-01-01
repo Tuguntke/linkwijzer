@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 1.24.1 – 2027-01-01
+
+### Toegevoegd
+- `icons/memomax.png`: het logo van MemoMax, te gebruiken als *Logo-adres*. MemoMax zit achter een login, dus Linkwijzer kan het logo daar niet zelf ophalen.
+
 ## 1.24.0 – 2026-12-30
 
 ### Gewijzigd

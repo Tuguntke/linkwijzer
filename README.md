@@ -39,7 +39,7 @@ Linkwijzer zelf kan de inhoud van andere sites niet lezen: browsers blokkeren da
 
 De logo's van de voorbeeldtegels staan als bestanden in de map `icons/` (merklogo's uit de open pakketten simple-icons en LobeHub Icons, en een paar van de sites zelf). Die laden zonder verzoek naar andere sites. In `links.json` staat dan bijvoorbeeld `"icon": "icons/t1.svg"`.
 
-Voor een tegel zonder eigen logo haalt de pagina het logo rechtstreeks bij de site op: eerst `/apple-touch-icon.png`, daarna `/favicon.ico`. Veel sites blokkeren dat of hebben die bestanden niet. Dan verschijnen letters. Er zit geen externe logodienst tussen, zoals die van Google of DuckDuckGo: zo'n dienst zou de lijst van al je sites te zien krijgen. Per site onthoudt de browser wat werkte. Werkte niets, dan probeert hij het na een dag opnieuw. Je kunt bij een tegel zelf een **Logo-adres** invullen: een https-adres van een afbeelding.
+Voor een tegel zonder eigen logo haalt de pagina het logo rechtstreeks bij de site op: eerst `/apple-touch-icon.png`, daarna `/favicon.ico`. Veel sites blokkeren dat of hebben die bestanden niet. Dan verschijnen letters. Er zit geen externe logodienst tussen, zoals die van Google of DuckDuckGo: zo'n dienst zou de lijst van al je sites te zien krijgen. Per site onthoudt de browser wat werkte. Werkte niets, dan probeert hij het na een dag opnieuw. Je kunt bij een tegel zelf een **Logo-adres** invullen: een https-adres van een afbeelding. Dat is ook nodig voor een site achter een login (zoals Cloudflare Access): die stuurt elk verzoek om een logo door naar de inlogpagina. Voor MemoMax staat het logo daarom in `icons/memomax.png`.
 
 ## Waar de tegels staan
 
