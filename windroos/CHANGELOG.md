@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0 (2027-01-01)
+Je plek is zichtbaar als blauwe stip; windsnelheid op een glasplaatje dat de pijl ontwijkt; doorzichtige pijl; kaart verder ingezoomd.
+
 ## 1.2.0 (2027-01-01)
 MET Norway als reserve (per uur) als Open-Meteo niet antwoordt of de daglimiet bereikt is.
 
