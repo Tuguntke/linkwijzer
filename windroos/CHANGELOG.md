@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.13.1 (2027-01-01)
+De windpijl draait altijd de kortste kant op. Eerst maakte hij bijna een hele draai als de windrichting langs het noorden ging.
+
 ## 1.13.0 (2027-01-01)
 Het vaarplan tekent de slagen bij het laveren als rode zigzaglijn, op de routekaart en op de windroos. Schematisch: de breedte van het vaarwater is een aanname.
 

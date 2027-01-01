@@ -138,9 +138,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <p>Beaufort geldt voor de gemiddelde wind over 10 minuten. Windstoten liggen hoger.</p>
 </details>
 
-<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.13.0</p>
+<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.13.1</p>
 </main><script>'use strict';
-const APP_VERSION='1.13.0';
+const APP_VERSION='1.13.1';
 const R=['noorden','noordnoordoosten','noordoosten','oostnoordoosten','oosten','oostzuidoosten','zuidoosten','zuidzuidoosten','zuiden','zuidzuidwesten','zuidwesten','westzuidwesten','westen','westnoordwesten','noordwesten','noordnoordwesten'];
 const G=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7],L=['N','NO','O','ZO','Z','ZW','W','NW'];
 const WIND=['Windstil','Zwakke wind','Zwakke wind','Matige wind','Matige wind','Vrij krachtige wind','Krachtige wind','Harde wind','Stormachtige wind','Storm','Zware storm','Zeer zware storm','Orkaan'];
@@ -339,10 +339,12 @@ function toonLawine(){
   }else p(w.geen?'Voor deze plek heeft de app geen lawinebericht.':w.fout?'Het lawinebericht kon niet worden opgehaald.':w.R?'Het bewaarde lawinebericht is verlopen. Vernieuw voor het actuele bericht.':'Er is nu geen geldig lawinebericht voor deze plek.');
   const e=p('Bron: ','bron'),a=document.createElement('a');a.href=url;a.textContent=door;e.append(a);
 }
+let pijlHoek=135; // telt door voorbij 360; 135 is de beginstand in de tekening
 function toon(){
   const i=Math.min(+$('uur').value,U.length-1),u=U[i],b=G.filter(g=>Math.round(u.ms*10)/10>=g).length,r=Math.round(u.van/22.5)%16,ski=stand==='ski';
   const k=kn(u.ms),eh=x=>x===1?'knoop':'knopen',snel=x=>ski?kmu(x)+' km/u':kn(x)+' '+eh(kn(x)),beide=x=>ski?`${kmu(x)} km/u (${kn(x)} ${eh(kn(x))})`:`${kn(x)} ${eh(kn(x))} (${kmu(x)} km/u)`;
-  $('pijl').style.transform=`rotate(${u.van}deg)`;$('pijl').style.opacity=b?1:0;
+  pijlHoek+=((u.van-pijlHoek)%360+540)%360-180;$('pijl').style.transform=`rotate(${pijlHoek}deg)`; // kortste kant op: van 350 naar 10 is 20 graden, niet 340 terug
+  $('pijl').style.opacity=b?1:0;
   $('glas').classList.toggle('boven',b>0&&u.van>90&&u.van<270); // nooit over de pijl
   $('bft').textContent=b+' Bft';$('kn').textContent=snel(u.ms);
   $('kop').textContent=WIND[b]+(b?' uit het '+R[r]:'');
