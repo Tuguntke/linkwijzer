@@ -104,11 +104,10 @@ def netwerk(g, objecten, vakken_van):
     for d in alles(g, 'maximumdimensions'):
         if d.get('GeneralDepth'):
             maxdiep.setdefault(d.get('RouteId'), []).append((d['RouteKmBegin'], d['RouteKmEnd'], d['GeneralDepth']))
-    try:
-        for d in alles(g, 'maximumspeed'):
-            snel.setdefault(d.get('RouteId'), []).append((d.get('RouteKmBegin'), d.get('RouteKmEnd'), [d.get('Speed'), d.get('ShipType')]))
-    except Exception as e:
-        print('snelheid niet beschikbaar:', e)
+    for d in alles(g, 'navigationspeed'):
+        w = [x for x in (d.get('MaxSpeedUp'), d.get('MaxSpeedDown')) if x]
+        if w:
+            snel.setdefault(d.get('RouteId'), []).append((d.get('RouteKmBegin'), d.get('RouteKmEnd'), min(w)))
 
     def raakt(lijst, a, b):
         return [x for x in lijst if x[0] is not None and x[1] is not None and min(x[1], b) - max(x[0], a) > .005]
@@ -128,7 +127,7 @@ def netwerk(g, objecten, vakken_van):
         ondiep = min(d, key=lambda x: x[2]) if d else None
         vakken.append(kaal({'id': s['Id'], 'a': knoop[s['StartJunctionId']], 'b': knoop[s['EndJunctionId']], 'km': s.get('Length'), 'naam': namen.get(s.get('FairwayId')),
                             'd': ondiep[2] if ondiep else None, 'dp': ondiep[3] if ondiep else None, 'md': min(x[2] for x in m) if m else None, 'soort': s.get('TypeId'), 'kant': s.get('Direction'),
-                            'snel': [x[2] for x in v], 'g': [round(c * 1e5) for p in dunner(l) for c in p]}))
+                            'vmax': min(x[2] for x in v) if v else None, 'g': [round(c * 1e5) for p in dunner(l) for c in p]}))
     bekend = {v['id'] for v in vakken}
     los = 0
     for o in objecten:
