@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.14.0 (2027-01-01)
+De instellingen van het schip zijn in te klappen. Nieuw veld Type schip: voor ruim 40 gangbare uitvoeringen vult de app diepgang, masthoogte en een geschatte snelheid in, met bron. Tikfouten mogen. Ontbreekt een maat, dan blijft het veld leeg met een waarschuwing.
+
 ## 1.13.1 (2027-01-01)
 De windpijl draait altijd de kortste kant op. Eerst maakte hij bijna een hele draai als de windrichting langs het noorden ging.
 
