@@ -1,5 +1,5 @@
 # Wekelijks: bruggen, sluizen en bedientijden voor Windroos ophalen (Rijkswaterstaat, CC0).
-# Wijzigt alleen windroos/vaarwegen.json. Uitzetten: GitHub > Actions > Windroos vaarwegen > Disable workflow.
+# En twee keer per jaar plaatsnamen (GeoNames, CC BY). Wijzigt alleen windroos/vaarwegen.json en windroos/plaatsen.json. Uitzetten: GitHub > Actions > Windroos vaarwegen > Disable workflow.
 name: Windroos vaarwegen
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [windroos/haal-vaarwegen.py, .github/workflows/windroos-vaarwegen.yml]
+    paths: [windroos/haal-vaarwegen.py, windroos/haal-plaatsen.py, .github/workflows/windroos-vaarwegen.yml]
 permissions:
   contents: write
 concurrency: windroos-vaarwegen
@@ -17,12 +17,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - run: python3 windroos/haal-plaatsen.py
       - run: python3 windroos/haal-vaarwegen.py
       - name: Opslaan
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add windroos/vaarwegen.json
+          git add windroos/vaarwegen.json windroos/plaatsen.json
           git diff --cached --quiet && exit 0
           git commit -m 'Windroos: bruggen, sluizen en bedientijden bijgewerkt'
           git pull --rebase origin main
