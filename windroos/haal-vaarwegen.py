@@ -2,36 +2,45 @@
 """Haalt bruggen, sluizen en bedientijden op bij Vaarweginformatie (Rijkswaterstaat, CC0)
 en zet ze compact in vaarwegen.json. Draait wekelijks via .github/workflows/windroos-vaarwegen.yml.
 Schrijft niets weg als de gegevens onvolledig lijken."""
-import datetime, json, math, pathlib, re, sys, time, urllib.request
+import datetime, http.client, json, math, pathlib, re, sys, time
 
-BASIS = 'https://www.vaarweginformatie.nl/wfswms/dataservice/1.4/'
+HOST, BASIS = 'www.vaarweginformatie.nl', '/wfswms/dataservice/1.4/'
 DOEL = pathlib.Path(__file__).with_name('vaarwegen.json')
 WEST, ZUID, OOST, NOORD = 4.70, 52.30, 6.35, 53.52  # Friesland, IJsselmeer, Markermeer en randmeren
 
 
+_open = None  # een verbinding voor alles
+
+
 def haal(pad):
+    """De dienst weigert na enkele tientallen verzoeken kort na elkaar nieuwe verbindingen.
+    Daarom: weinig en grote verzoeken, een open verbinding, steeds een pauze en bij weigering lang wachten."""
+    global _open
     for poging in range(3):
         try:
-            r = urllib.request.Request(BASIS + pad, headers={'User-Agent': 'windroos-app (github.com/Tuguntke/linkwijzer)', 'Accept': 'application/json'})
-            with urllib.request.urlopen(r, timeout=60) as f:
-                return json.load(f)
+            time.sleep(2)
+            if _open is None:
+                _open = http.client.HTTPSConnection(HOST, timeout=120)
+            _open.request('GET', BASIS + pad, headers={'User-Agent': 'windroos-app (github.com/Tuguntke/linkwijzer)', 'Accept': 'application/json'})
+            r = _open.getresponse()
+            tekst = r.read()
+            if r.status != 200:
+                raise RuntimeError(f'status {r.status} {tekst[:80]!r}')
+            return json.loads(tekst)
         except Exception as e:
+            if _open:
+                _open.close()
+            _open = None
+            print(pad, e, flush=True)
             if poging == 2:
                 raise RuntimeError(f'{pad}: {e}')
-            time.sleep(5 * (poging + 1))
+            time.sleep(120)
 
 
 def alles(gen, soort):
-    rijen, totaal, stap, begin = [], None, 200, time.time()  # kleine porties: lijnen zijn groot
+    rijen, totaal, begin = [], None, time.time()
     while totaal is None or len(rijen) < totaal:
-        try:
-            d = haal(f'{gen}/{soort}?offset={len(rijen)}&count={stap}')
-        except RuntimeError:
-            if stap <= 25:
-                raise
-            stap //= 4
-            print(soort, 'kleinere porties:', stap, flush=True)
-            continue
+        d = haal(f'{gen}/{soort}?offset={len(rijen)}&count=2000')
         totaal = d['TotalCount']
         if not d['Result']:
             break
