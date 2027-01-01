@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.1.0 (2027-01-01)
+Kaart van je omgeving (OpenStreetMap) als achtergrond van de windroos. Zonder kaart blijft de ster staan.
+
 ## 1.0.2 (2027-01-01)
 Tweede poging via gps als de snelle locatiebepaling mislukt; duidelijkere foutmeldingen.
 
