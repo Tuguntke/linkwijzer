@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.8.0 (2027-01-01)
+Plaatsen zoeken op spelling, klank en context: bij zeilen eerst het vaargebied, dan de rest van Nederland en Griekenland; bij skiën de Alpen. Tikfouten en andere schrijfwijzen (Starum, Snits, Korfoe) mogen. De app laat zien hoe een naam gelezen is en biedt andere plaatsen aan. Werkt voor deze gebieden ook zonder internet.
+
 ## 1.7.1 (2027-01-01)
 Vaarplan en havenlijst werken ook zonder locatie en buiten het vaargebied; een eerder bewaard bestand zonder vaarwegen wordt direct vernieuwd.
 

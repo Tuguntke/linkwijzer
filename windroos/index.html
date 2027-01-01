@@ -73,6 +73,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 #hoogvak{margin-top:16px}#hoogvak[hidden]{display:none}.nu #hoogvak label{display:inline;border:0;padding:0;margin-right:12px;font-size:16px;font-weight:700}#hoogte{height:44px;padding:0 12px;font:inherit;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
 #lawine{margin:0 0 32px;padding:4px 16px 12px;border:1px solid var(--line);border-radius:10px}#lawine[hidden]{display:none}#lawine h2{margin:12px 0 8px}
 .niveau{display:flex;align-items:center;gap:12px;font-weight:700}.g1{--c:#ccff66}.g2{--c:#ffff00}.g3{--c:#ff9900}.g4{--c:#ff0000;--t:#fff}.g5{--c:#7a0000;--t:#fff}
+.anders{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;font-size:14px}.anders[hidden]{display:none}.anders span{width:100%}.anders button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}.anders button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 #plan{margin:0 0 32px}#plan[hidden],#planuit[hidden],#via[hidden]{display:none}#plan h2{margin:0 0 8px}#plan h3{font-size:20px;line-height:1.25;margin:24px 0 8px;overflow-wrap:anywhere}#planuit{scroll-margin-top:8px}
 .stop{display:flex;gap:8px;align-items:end;margin-bottom:12px}.stop label{font-size:14px;flex:3}.stop label+label{flex:2}.stop input,.stop select{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;font:inherit;font-size:16px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}.weg{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer}
 .knop{display:block;width:100%;height:48px;margin:0 0 16px;border:1px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.vol{margin:16px 0 0;background:var(--ink);color:var(--bg)}.knop:disabled{opacity:.5}.knop:focus-visible,.weg:focus-visible,.stop input:focus-visible,.stop select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -96,6 +97,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <div class="keus" role="group" aria-label="Activiteit"><button data-stand="zeil">Zeilen</button><button data-stand="ski">Skiën</button></div>
 <p id="melding" role="status">Locatie bepalen…</p>
 <form id="zoek" hidden><label for="plaatsnaam">Zoek een plaats</label><div><input id="plaatsnaam" type="search" autocomplete="off" maxlength="80"><button aria-label="Zoeken" title="Zoeken"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/></svg></button></div></form>
+<div class="anders" id="anders" hidden></div>
 <section class="nu leeg" id="nu"><div class="l"><div class="roos" id="vlak"><svg id="roos" viewBox="0 0 400 400" role="img" aria-label="Windroos: wind uit het zuidoosten, 4 Beaufort, 13 knopen"><circle cx="200" cy="200" r="160" fill="var(--sea)" stroke="var(--ink)" stroke-width="2"/><clipPath id="rond"><circle cx="200" cy="200" r="159"/></clipPath><g clip-path="url(#rond)"><g id="kaart"></g><g id="route"></g></g><path d="M200.0 40.0L200.0 56.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M227.8 42.4L226.0 52.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M254.7 49.6L251.3 59.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M280.0 61.4L272.0 75.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M302.8 77.4L296.4 85.1" stroke="var(--ink)" stroke-width="1.5"/><path d="M322.6 97.2L314.9 103.6" stroke="var(--ink)" stroke-width="1.5"/><path d="M338.6 120.0L324.7 128.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M350.4 145.3L341.0 148.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M357.6 172.2L347.7 174.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M360.0 200.0L344.0 200.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M357.6 227.8L347.7 226.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M350.4 254.7L341.0 251.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M338.6 280.0L324.7 272.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M322.6 302.8L314.9 296.4" stroke="var(--ink)" stroke-width="1.5"/><path d="M302.8 322.6L296.4 314.9" stroke="var(--ink)" stroke-width="1.5"/><path d="M280.0 338.6L272.0 324.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M254.7 350.4L251.3 341.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M227.8 357.6L226.0 347.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M200.0 360.0L200.0 344.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M172.2 357.6L174.0 347.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M145.3 350.4L148.7 341.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M120.0 338.6L128.0 324.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M97.2 322.6L103.6 314.9" stroke="var(--ink)" stroke-width="1.5"/><path d="M77.4 302.8L85.1 296.4" stroke="var(--ink)" stroke-width="1.5"/><path d="M61.4 280.0L75.3 272.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M49.6 254.7L59.0 251.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M42.4 227.8L52.3 226.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M40.0 200.0L56.0 200.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M42.4 172.2L52.3 174.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M49.6 145.3L59.0 148.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M61.4 120.0L75.3 128.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M77.4 97.2L85.1 103.6" stroke="var(--ink)" stroke-width="1.5"/><path d="M97.2 77.4L103.6 85.1" stroke="var(--ink)" stroke-width="1.5"/><path d="M120.0 61.4L128.0 75.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M145.3 49.6L148.7 59.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M172.2 42.4L174.0 52.3" stroke="var(--ink)" stroke-width="1.5"/><g id="ster"><g opacity="0.75"><path d="M200 200L200.0 154.0L279.2 120.8Z" fill="var(--r1)"/><path d="M200 200L246.0 200.0L279.2 120.8Z" fill="var(--r2)"/></g><g opacity="0.75"><path d="M200 200L246.0 200.0L279.2 279.2Z" fill="var(--r1)"/><path d="M200 200L200.0 246.0L279.2 279.2Z" fill="var(--r2)"/></g><g opacity="0.75"><path d="M200 200L200.0 246.0L120.8 279.2Z" fill="var(--r1)"/><path d="M200 200L154.0 200.0L120.8 279.2Z" fill="var(--r2)"/></g><g opacity="0.75"><path d="M200 200L154.0 200.0L120.8 120.8Z" fill="var(--r1)"/><path d="M200 200L200.0 154.0L120.8 120.8Z" fill="var(--r2)"/></g><g opacity="1"><path d="M200 200L167.5 167.5L200.0 62.0Z" fill="var(--r1)"/><path d="M200 200L232.5 167.5L200.0 62.0Z" fill="var(--r2)"/></g><g opacity="1"><path d="M200 200L232.5 167.5L338.0 200.0Z" fill="var(--r1)"/><path d="M200 200L232.5 232.5L338.0 200.0Z" fill="var(--r2)"/></g><g opacity="1"><path d="M200 200L232.5 232.5L200.0 338.0Z" fill="var(--r1)"/><path d="M200 200L167.5 232.5L200.0 338.0Z" fill="var(--r2)"/></g><g opacity="1"><path d="M200 200L167.5 232.5L62.0 200.0Z" fill="var(--r1)"/><path d="M200 200L167.5 167.5L62.0 200.0Z" fill="var(--r2)"/></g></g><text x="200.0" y="27.0" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">N</text><text x="327.3" y="78.7" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">NO</text><text x="380.0" y="207.0" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">O</text><text x="327.3" y="333.3" text-anchor="middle" font-size="22" font-weight="800" fill="var(--hot)">ZO</text><text x="200.0" y="387.0" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">Z</text><text x="72.7" y="333.3" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">ZW</text><text x="20.0" y="207.0" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">W</text><text x="72.7" y="78.7" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">NW</text><g id="punten"></g><g id="plek"><circle id="marge" cx="200" cy="200" r="0"/><circle cx="200" cy="200" r="9"/></g><g id="pijl" style="transform:rotate(135deg)"><path d="M190 44H210V92H226L200 126L174 92H190Z"/></g></svg><button id="uit" aria-label="Uitzoomen" title="Uitzoomen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 12H18"/></svg></button><button id="in" aria-label="Inzoomen" title="Inzoomen"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 12H18M12 6V18"/></svg></button><div id="glas" aria-hidden="true"><strong id="bft"></strong><span id="kn"></span><span id="stoot"></span></div></div><p class="osm"><span id="breed"></span> breed. Kaart © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-bijdragers</a></p>
 <div class="keus" role="group" aria-label="Tijdsduur"><button data-bereik="3">3 uur</button><button data-bereik="12">12 uur</button><button data-bereik="24">24 uur</button></div>
 <div class="regen" id="regen" aria-hidden="true"></div>
@@ -133,9 +135,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <p>m/s × 3,6<br>knopen × 1,852<br>mph × 1,609</p>
 <p>Beaufort geldt voor de gemiddelde wind over 10 minuten. Windstoten liggen hoger.</p>
 
-<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>. Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.7.1</p>
+<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.8.0</p>
 </main><script>'use strict';
-const APP_VERSION='1.7.1';
+const APP_VERSION='1.8.0';
 const R=['noorden','noordnoordoosten','noordoosten','oostnoordoosten','oosten','oostzuidoosten','zuidoosten','zuidzuidoosten','zuiden','zuidzuidwesten','zuidwesten','westzuidwesten','westen','westnoordwesten','noordwesten','noordnoordwesten'];
 const G=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7],L=['N','NO','O','ZO','Z','ZW','W','NW'];
 const WIND=['Windstil','Zwakke wind','Zwakke wind','Matige wind','Matige wind','Vrij krachtige wind','Krachtige wind','Harde wind','Stormachtige wind','Storm','Zware storm','Zeer zware storm','Orkaan'];
@@ -247,11 +249,65 @@ async function lawine(hier,code){
     return{leeg:true};
   }catch{return{fout:true}}
 }
-async function zoekPlaats(q){
-  const j=await haal('https://geocoding-api.open-meteo.com/v1/search?count=1&language=nl&format=json&name='+encodeURIComponent(q)),p=j.results&&j.results[0];
-  if(!p)throw new Error('Plaats niet gevonden. Controleer de spelling.');
-  return{la:+p.latitude.toFixed(2),lo:+p.longitude.toFixed(2),hier:[p.latitude,p.longitude,0],naam:p.name+(p.country_code&&p.country_code!=='NL'?', '+(p.country||p.country_code):'')};
+// Plaats zoeken: op spelling, klank en context. De lijst (plaatsen.json, GeoNames) staat bij de app; de wereldwijde zoekdienst vult aan.
+const LAND={NL:'Nederland',GR:'Griekenland',IT:'Italië',AT:'Oostenrijk'},letters=s=>s.toLowerCase().normalize('NFD').replace(/ß/g,'ss').replace(/[^a-z]/g,'');
+// Klank: verschillende schrijfwijzen van dezelfde klank worden gelijk.
+const klank=s=>letters(s).replace(/sch|sj|sh/g,'s').replace(/tsj|tch/g,'s').replace(/ou|au|oe|uu|ue/g,'u').replace(/eij|ij|ei|ey|ie|y/g,'i').replace(/ae|aa/g,'a').replace(/ee|eu/g,'e').replace(/oo/g,'o').replace(/ph|v/g,'f').replace(/ck|q/g,'k').replace(/ch|gh/g,'g').replace(/c(?=[ei])/g,'s').replace(/c/g,'k').replace(/x/g,'ks').replace(/z/g,'s').replace(/th|dt/g,'t').replace(/d$/,'t').replace(/b$/,'p').replace(/(?!^)h/g,'').replace(/(.)\1+/g,'$1').replace(/([lr])[eu](?=[kmfpg]$)/,'$1');
+// Aantal tikfouten (ook omgewisselde letters); stopt boven max.
+function fouten(a,b,max){
+  if(Math.abs(a.length-b.length)>max)return max+1;
+  let v=[],w=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    const r=[i];let laag=i;
+    for(let j=1;j<=b.length;j++){r[j]=Math.min(w[j]+1,r[j-1]+1,w[j-1]+(a[i-1]!==b[j-1]));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])r[j]=Math.min(r[j],v[j-2]+1);if(r[j]<laag)laag=r[j]}
+    if(laag>max)return max+1;v=w;w=r;
+  }
+  return w[b.length];
 }
+let plaatsen=null,plaatsLaden=null;
+const SOORT=/(^|[\s-])(passo|pass|monte|piz|pizzo|cima|lago|nis[ií]da|nis[ií]|n[ií]sos|island|ormos|lim[aá]ni?|di|del|della|d')(?=[\s-]|$)/giu; // Passo Pordoi is ook te vinden als Pordoi
+const laadPlaatsen=()=>plaatsLaden||=haal('plaatsen.json').then(j=>{plaatsen=j.p.map(([naam,la,lo,land,regio,pop,ander])=>({naam,la,lo,land,regio:regio||LAND[land],pop,w:[naam,...ander].flatMap((x,i)=>{const y=x.replace(SOORT,' ').trim();return[[x,i],...(y&&y!==x?[[y,i+1]]:[])]}).map(([x,i])=>({l:letters(x),k:klank(x),i})).filter(x=>x.l.length>1)}))}).catch(()=>{plaatsLaden=null});
+// Hoe goed past een naam: 0 is precies goed, hoger is slechter.
+function lijkt(l,k,w){
+  let b=9;const max=l.length<4?0:l.length<7?1:l.length<10?2:3;
+  for(const x of w){
+    const e=x.i?.05:0;if(x.l===l)return e;
+    if(k.length>2&&x.k===k)b=Math.min(b,.4+e+.1*Math.min(4,fouten(l,x.l,4)));
+    if(l.length>3&&x.l.startsWith(l))b=Math.min(b,1+e+.05*(x.l.length-l.length));
+    if(max&&b>1){const f=Math.min(fouten(l,x.l,max),k.length>3?fouten(k,x.k,max)+.3:9);if(f<=max+.3)b=Math.min(b,(x.l[0]===l[0]||x.k[0]===k[0]?.6:1.2)+e+f*4/l.length)}
+  }
+  return b;
+}
+// Context: bij zeilen eerst het vaargebied, dan de Griekse kust en de rest van Nederland; bij skiën de Alpen. ref: een plaats die al vaststaat.
+function past(p,ref){
+  let s=0;const friesland=p.lo>=4.7&&p.lo<=6.35&&p.la>=52.3&&p.la<=53.52;
+  if(stand==='ski')s=p.land==='IT'?(p.la>44?0:.9):p.land==='AT'?.15:p.land==='NL'?1:['CH','FR','DE','SI'].includes(p.land)?.4:1.2;
+  else s=p.land==='NL'?friesland?0:.5:p.land==='GR'?.25:p.land==='IT'||p.land==='AT'?1.2:['HR','TR','ES','FR','DK','DE','BE','GB'].includes(p.land)?.9:1.5;
+  if(ref)s+=Math.min(1,kmTussen([p.la,p.lo],ref)/250)*.8;
+  return s-.06*Math.log10((p.pop||0)+1);
+}
+async function zoekPlaats(q,ref){
+  const[deel,...rest]=q.split(','),l=letters(deel),k=klank(deel),streek=letters(rest.join(''));
+  if(!l)throw new Error('Plaats niet gevonden. Controleer de spelling.');
+  await laadPlaatsen();
+  const bij=p=>!streek||letters(p.regio+(LAND[p.land]||'')).includes(streek);
+  let K=[];for(const p of plaatsen||[]){if(!bij(p))continue;const f=lijkt(l,k,p.w);if(f<9)K.push({p,f,s:f+past(p,ref)})}
+  K.sort((a,b)=>a.s-b.s);
+  // Geen vrijwel zekere treffer: ook de wereldwijde dienst vragen.
+  if(!K.length||K[0].s>.3){
+    try{
+      const j=await haal('https://geocoding-api.open-meteo.com/v1/search?count=10&language=nl&format=json&name='+encodeURIComponent(deel.trim()));
+      for(const r of j.results||[]){const p={naam:r.name,la:r.latitude,lo:r.longitude,land:r.country_code,regio:r.country_code==='NL'?r.admin1||'Nederland':r.country||r.country_code||'',pop:r.population||0};if(!bij(p)||K.some(x=>kmTussen([x.p.la,x.p.lo],[p.la,p.lo])<8&&letters(x.p.naam)===letters(p.naam)))continue;const f=Math.min(1.6,lijkt(l,k,[{l:letters(p.naam),k:klank(p.naam),i:0}]));K.push({p,f,s:f+past(p,ref)})}
+      K.sort((a,b)=>a.s-b.s);
+    }catch(e){if(!K.length)throw e}
+  }
+  if(!K.length)throw new Error('Plaats niet gevonden. Controleer de spelling.');
+  const maak=({p,f})=>({la:+p.la.toFixed(2),lo:+p.lo.toFixed(2),hier:[p.la,p.lo,0],naam:p.naam+(p.land!=='NL'?', '+(LAND[p.land]||p.regio):''),vol:p.naam+', '+p.regio,precies:f<.1});
+  const U=[];for(const x of K){if(x.s>K[0].s+(K[0].f<.1?.7:1.6)&&x.f>.1)continue;if(!U.some(y=>kmTussen([y.p.la,y.p.lo],[x.p.la,x.p.lo])<25&&klank(y.p.naam)===klank(x.p.naam))&&!U.some(y=>y.p.naam===x.p.naam&&y.p.regio===x.p.regio))U.push(x);if(U.length>3)break}
+  return{...maak(U[0]),ander:U.slice(1).map(maak)};
+}
+// Knoppen met andere mogelijkheden.
+function anders(v,ander,cb){v.replaceChildren();v.hidden=!ander?.length;if(v.hidden)return;const s=document.createElement('span');s.textContent='Andere plaats bedoeld?';v.append(s,...ander.map(p=>{const b=document.createElement('button');b.type='button';b.textContent=p.vol;b.addEventListener('click',()=>cb(p));return b}))}
 // Tijdstippen vanaf nu. Zonder verse kwartieren (reservebron, of lang offline) gaat 3 uur per uur.
 function kies(){
   const nu=Date.now()/1000,uit=(r,stap,aantal)=>{const i=r.findIndex(u=>u.at<=nu&&nu<u.at+stap);return i<0?[]:r.slice(i,i+aantal)};
@@ -563,13 +619,15 @@ function zoekRoute(A,B,t0,d0,los){
   return{pad,A:pad[0].A,B:best.B};
 }
 const stukLijn=(e,s0,s1)=>{const punt=s=>{let i=1;while(i<e.l.length-1&&e.l[i]<s)i++;const q=(e.l[i]-e.l[i-1])||1,f=(s-e.l[i-1])/q,a=e.g[i-1],b=e.g[i];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]},lo=Math.min(s0,s1),hi=Math.max(s0,s1),r=[[lo,punt(lo)],...e.g.map((g,i)=>[e.l[i],g]).filter(([s])=>s>lo&&s<hi),[hi,punt(hi)]];return s1<s0?r.reverse():r};
-async function vindPunt(q){
+async function vindPunt(q,ref){
   const k=q.trim().toLowerCase();
   if(!k){if(!D)throw new Error('Je locatie is nog niet bekend. Vul een vertrekplaats in.');return{naam:titel(),p:midden()}}
   const b=plekken.find(x=>x.naam.toLowerCase()===k);if(b)return{naam:b.naam,p:b.hier||[b.la,b.lo]};
   const h=(V?.havens||[]).find(x=>x.naam.toLowerCase()===k);if(h)return{naam:h.naam,p:[h.y,h.x]};
-  let z;try{z=await zoekPlaats(q.trim())}catch(e){throw new Error(e.message.startsWith('Plaats')?`"${q.trim()}" is niet gevonden. Controleer de spelling of kies een haven uit de lijst.`:'Zoeken lukt nu niet. Controleer je internet, of kies een haven uit de lijst.')}
-  return{naam:z.naam,p:z.hier,ruim:true};
+  // Jachthaven met andere spelling of een deel van de naam.
+  if(/haven/.test(k)){const W=k.split(/[^\p{L}\d]+/u).filter(w=>w.length>2&&!/^(jacht)?haven$/.test(w)).map(klank),T=(V?.havens||[]).filter(x=>{const N=x.naam.split(/[^\p{L}\d]+/u).map(klank);return W.length&&W.every(w=>N.some(y=>y===w||w.length>3&&fouten(w,y,1)<=1))});if(T.length)return{naam:T[0].naam,p:[T[0].y,T[0].x],gok:T.length>1?`"${q.trim()}" past op ${T.length} jachthavens. Gekozen: ${T[0].naam}.`:''}}
+  let z;try{z=await zoekPlaats(q.trim(),ref)}catch(e){throw new Error(e.message.startsWith('Plaats')?`"${q.trim()}" is niet gevonden. Controleer de spelling of kies een haven uit de lijst.`:'Zoeken lukt nu niet. Controleer je internet, of kies een haven uit de lijst.')}
+  return{naam:z.naam,p:z.hier,ruim:true,z,gok:z.precies?'':`"${q.trim()}" gelezen als ${z.vol}.`};
 }
 // Dijken en land waar een rechte lijn niet doorheen kan: West-Friesland met de Houtribdijk, en de Afsluitdijk. Grof, alleen voor een waarschuwing.
 const DIJK=[['West-Friesland of de Houtribdijk',[[52.66,5.1],[52.755,5.12],[52.74,5.2],[52.7,5.27],[52.6921,5.2823],[52.6908,5.2954],[52.5277,5.4344],[52.51,5.47]]],['de Afsluitdijk of Friesland',[[52.92,5.02],[52.9308,5.0468],[53.0692,5.3371],[53.072,5.6]]]];
@@ -656,6 +714,9 @@ async function maakPlan(){
   try{
     if(!V?.net)await laadVaar();
     const punten=[];for(const s of inv.s)punten.push(await vindPunt(s.q));
+    // Een plaats die vaststaat helpt bij de rest: met Lefkada als vertrek ligt de bestemming waarschijnlijk ook in Griekenland.
+    const vastI=punten.findIndex((p,i)=>inv.s[i].q.trim()&&(!p.z||p.z.precies)),vastP=punten[vastI<0?punten.findIndex(p=>p.z):vastI];
+    if(vastP)for(let i=0;i<punten.length;i++)if(punten[i].z&&punten[i]!==vastP)punten[i]=await vindPunt(inv.s[i].q,vastP.p);
     if(mij!==planBeurt)return;
     const wijze=inv.s.map(s=>s.m),water=punten.some((p,i)=>i&&wijze[i]!=='recht'&&(binnen(p.p)||binnen(punten[i-1].p)));
     if(water&&!V?.net)throw new Error('De vaarwegen zijn nog niet opgehaald. Maak verbinding met internet en probeer het opnieuw.');
@@ -664,7 +725,7 @@ async function maakPlan(){
     const d0=d.slice(0,10),t0=minuten(d.slice(11,16)),zone=punten.some(p=>binnen(p.p))?'Europe/Amsterdam':Intl.DateTimeFormat().resolvedOptions().timeZone,ms=t=>naarMs(d0,t,zone);
     await new Promise(r=>setTimeout(r,20));
     const R=bereken(punten,wijze,d0,t0),w=await routeWeer(R,ms);if(mij!==planBeurt)return;
-    P={v:1,op:Date.now(),d0,t0,zone,namen:punten.map(p=>p.naam),boot:{mast,marge,...boot},...R,vaarwegen:R.namen,W:w.W,wfout:w.fout};P.namen=punten.map(p=>p.naam);
+    P={v:1,op:Date.now(),d0,t0,zone,namen:punten.map(p=>p.naam),boot:{mast,marge,...boot},...R,vaarwegen:R.namen,W:w.W,wfout:w.fout};P.namen=punten.map(p=>p.naam);P.meld.unshift(...punten.map(p=>p.gok).filter(Boolean));P.ander=punten.map(p=>p.z?.ander||[]);P.zoek=inv.s.map(s=>s.q);
     bewaar('plan',P);zeg('');toonPlan();tekenPunten();$('planuit').scrollIntoView({block:'start'});
   }catch(e){if(mij===planBeurt)zeg(e.message,true)}
   finally{if(mij===planBeurt)knop.disabled=false}
@@ -718,6 +779,7 @@ function toonPlan(){
   if(P.lijn.some(p=>p[4])&&P.G.some(g=>g.s==='recht'))let_.push(['De rechte lijn houdt geen rekening met land, ondieptes, netten, bruggen of sluizen. Controleer hem op een zeekaart.',1]);
   for(const m of P.meld)let_.push([m]);if(P.wfout)let_.push([P.wfout]);
   if(let_.length){const u=mk('ul','');for(const[t,f]of let_)mk('li',t,u,f?'fout':'')}
+  (P.ander||[]).forEach((a,i)=>{if(!a.length||P.zoek[i]!==inv.s[i]?.q)return;const d=mk('div','',v,'anders');anders(d,a,p=>{$('stop'+i).value=p.vol;maakPlan()});d.firstChild.textContent=`Andere plaats dan ${P.namen[i]}?`});
   const k=mk('div','',v,'routekaart');k.append(routeKaart());const o=mk('p','Kaart © ',v,'bron'),oa=mk('a','OpenStreetMap-bijdragers',o);oa.href='https://www.openstreetmap.org/copyright';
   const T=[...P.G.filter(g=>g.s!=='past').map(g=>({...g})),...P.W.filter(w=>getal(w.ms)).map(w=>({t:w.t,s:'wind',w,k:[G.filter(x=>Math.round(w.ms*10)/10>=x).length,Math.round(w.van/45)%8,getal(w.koers)?zeilhoek(w.koers,w.van):'',w.mm>=.1].join()})).filter((x,i,a)=>!i||x.k!==a[i-1].k)].sort((a,b)=>a.t-b.t),L=mk('ol','',v,'reis');let dagNu=0;
   const regel=(t,teken,naam,klein,kl)=>{const i=mk('li','',L,kl);mk('span',tijd(t),i);mk('i',teken,i).setAttribute('aria-hidden','true');const d=mk('div','',i);mk('strong',naam,d);if(klein)mk('small',klein,d);return d};
@@ -741,7 +803,7 @@ for(const k of['diep','snel'])$(k).addEventListener('input',()=>{boot[k]=Math.ma
 {const d=new Date(Math.ceil(Date.now()/9e5)*9e5);$('vertrek').value=d.toLocaleString('sv-SE').slice(0,16).replace(' ','T')}
 $('via').addEventListener('click',()=>{leesInvoer();inv.s.splice(-1,0,{q:'',m:'auto'});bewaar('invoer',inv);toonInvoer();$('stop'+(inv.s.length-2)).focus()});
 $('planform').addEventListener('submit',e=>{e.preventDefault();maakPlan()});
-$('stops').addEventListener('focusin',()=>{if(!V?.net&&Date.now()-vaarPoging>6e4){vaarPoging=Date.now();laadVaar()}});
+$('stops').addEventListener('focusin',()=>{laadPlaatsen();if(!V?.net&&Date.now()-vaarPoging>6e4){vaarPoging=Date.now();laadVaar()}});
 toonInvoer();
 $('mast').value=mast||'';$('marge-m').value=marge;
 $('mast').addEventListener('input',()=>{mast=Math.max(0,+$('mast').value||0);bewaar('mast',mast);toonVaar()});
@@ -756,7 +818,7 @@ function knoppen(){
   $('hoogvak').hidden=stand!=='ski';$('hoogte').value=hoogte();
   const ster=D&&plekken.some(p=>zelfde(p,{...D,naam:titel()}));
   $('bewaar').hidden=!D;$('bewaar').setAttribute('aria-pressed',!!ster);$('bewaar').title=ster?'Plek niet meer bewaren':'Plek bewaren';$('bewaar').setAttribute('aria-label',$('bewaar').title);
-  $('plekken').replaceChildren(...[null,...plekken].map(p=>{const b=document.createElement('button');b.textContent=p?p.naam:'Mijn locatie';b.setAttribute('aria-pressed',p?!!keuze&&zelfde(p,keuze):!keuze);b.addEventListener('click',()=>{keuze=p;vaarAantal=8;ververs()});return b}));
+  $('plekken').replaceChildren(...[null,...plekken].map(p=>{const b=document.createElement('button');b.textContent=p?p.naam:'Mijn locatie';b.setAttribute('aria-pressed',p?!!keuze&&zelfde(p,keuze):!keuze);b.addEventListener('click',()=>{keuze=p;vaarAantal=8;$('anders').hidden=true;ververs()});return b}));
 }
 function teken(){
   knoppen();if(!D){toonPlan();return}
@@ -798,7 +860,7 @@ async function ververs(opties={}){
 for(const b of document.querySelectorAll('[data-stand]'))b.addEventListener('click',()=>{if(stand===b.dataset.stand)return;stand=b.dataset.stand;bewaar('stand',stand);ververs({zelfde:true})});
 for(const b of document.querySelectorAll('[data-bereik]'))b.addEventListener('click',()=>{bereik=+b.dataset.bereik;bewaar('bereik',bereik);$('uur').value=0;teken()});
 $('hoogte').addEventListener('change',()=>{hoogtes[sleutelVan(keuze)]=+$('hoogte').value;const{hier:_,...vast}=hoogtes;bewaar('hoogtes',vast);ververs({zelfde:true})});
-$('zoekknop').addEventListener('click',()=>{$('zoek').hidden=!$('zoek').hidden;if(!$('zoek').hidden)$('plaatsnaam').focus()});
+$('zoekknop').addEventListener('click',()=>{$('zoek').hidden=!$('zoek').hidden;if(!$('zoek').hidden){laadPlaatsen();$('plaatsnaam').focus()}});
 $('bewaar').addEventListener('click',()=>{
   const p={naam:titel(),la:D.la,lo:D.lo,hier:D.hier},i=plekken.findIndex(q=>zelfde(q,p));
   if(i<0)plekken.push(p);else plekken.splice(i,1);
@@ -816,7 +878,7 @@ $('in').addEventListener('click',()=>zoomNaar(zoom+1));$('uit').addEventListener
   r.addEventListener('touchend',stop);r.addEventListener('touchcancel',stop);
   r.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();if(e.timeStamp-a1>250){a1=e.timeStamp;zoomNaar(zoom-Math.sign(e.deltaY))}}},{passive:false});let a1=0;
 }
-$('zoek').addEventListener('submit',e=>{e.preventDefault();const q=$('plaatsnaam').value.trim();if(!q)return;const mij=++beurt;meld('Plaats zoeken…');zoekPlaats(q).then(p=>{if(mij!==beurt)return;keuze=p;$('zoek').hidden=true;ververs()},e=>{if(mij!==beurt)return;$('ververs').disabled=false;meld(e.message.startsWith('Plaats')?e.message:'Zoeken lukt nu niet. Controleer je internet en probeer het opnieuw.',true)})});
+$('zoek').addEventListener('submit',e=>{e.preventDefault();const q=$('plaatsnaam').value.trim();if(!q)return;const mij=++beurt;meld('Plaats zoeken…');zoekPlaats(q).then(p=>{if(mij!==beurt)return;const gok=p=>{const{ander,vol,precies,...x}=p;keuze=x;vaarAantal=8;$('zoek').hidden=true;ververs()};gok(p);anders($('anders'),p.ander,x=>{const rest=[p,...p.ander].filter(y=>y!==x);gok(x);anders($('anders'),rest,y=>{$('anders').hidden=true;gok(y)})})},e=>{if(mij!==beurt)return;$('ververs').disabled=false;meld(e.message.startsWith('Plaats')?e.message:'Zoeken lukt nu niet. Controleer je internet en probeer het opnieuw.',true)})});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(!D||Date.now()/1000-D.op>300)ververs();else teken()});
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 ververs();

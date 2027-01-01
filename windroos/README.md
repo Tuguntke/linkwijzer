@@ -4,7 +4,8 @@ Wind, neerslag en temperatuur op je huidige locatie, nu en 3, 12 of 24 uur vooru
 - **Installeren (Android):** open de app in Chrome, menu, Toevoegen aan startscherm. **iPhone:** Safari, deelknop, Zet op beginscherm.
 - **Locatie:** de browser vraagt eenmalig toestemming. De locatie gaat, afgerond op 2 decimalen, naar Open-Meteo (weer; als reserve MET Norway) en BigDataCloud (plaatsnaam); bij zeilen ook naar Open-Meteo Marine. OpenStreetMap levert de kaart en ziet welk gebied wordt opgehaald.
 - **Kaart:** in- en uitzoombaar (standaard circa 5 km breed), jouw plek als blauwe stip in het midden. De lichte cirkel is de onzekerheid van de locatiebepaling. De precieze plek blijft op je toestel.
-- **Geen locatie:** dan verschijnt een zoekveld voor een plaats (Open-Meteo).
+- **Geen locatie:** dan verschijnt een zoekveld voor een plaats.
+- **Plaatsen zoeken:** op spelling, klank en context in `plaatsen.json` (GeoNames, CC BY 4.0: Nederland, Griekse kust en eilanden, Alpen in Italië en Oostenrijk). Zonder vrijwel zekere treffer vraagt de app ook Open-Meteo. Met een streek erachter zoek je gericht, bijvoorbeeld "Hoorn, Friesland". `haal-plaatsen.py` vernieuwt het bestand ongeveer twee keer per jaar in dezelfde taak als de vaarwegen.
 - **Vernieuwen:** bij openen, bij terugkeren na 5 minuten of via de knop. Zonder internet toont de app de laatst opgehaalde gegevens, met tijdstip.
 - **Plekken:** zoek een plaats en tik op de ster om die te bewaren. Bewaarde plekken staan alleen op je toestel.
 - **Zonder internet:** de laatst opgehaalde verwachting (2 dagen) blijft werken voor je locatie en voor bewaarde plekken die je eerder opende.
