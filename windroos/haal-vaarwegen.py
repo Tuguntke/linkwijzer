@@ -10,27 +10,35 @@ WEST, ZUID, OOST, NOORD = 4.70, 52.30, 6.35, 53.52  # Friesland, IJsselmeer, Mar
 
 
 def haal(pad):
-    for poging in range(4):
+    for poging in range(3):
         try:
             r = urllib.request.Request(BASIS + pad, headers={'User-Agent': 'windroos-app (github.com/Tuguntke/linkwijzer)', 'Accept': 'application/json'})
-            with urllib.request.urlopen(r, timeout=90) as f:
+            with urllib.request.urlopen(r, timeout=60) as f:
                 return json.load(f)
         except Exception as e:
-            if poging == 3:
+            if poging == 2:
                 raise RuntimeError(f'{pad}: {e}')
             time.sleep(5 * (poging + 1))
 
 
 def alles(gen, soort):
-    rijen, totaal = [], None
+    rijen, totaal, stap, begin = [], None, 200, time.time()  # kleine porties: lijnen zijn groot
     while totaal is None or len(rijen) < totaal:
-        d = haal(f'{gen}/{soort}?offset={len(rijen)}&count=500')
+        try:
+            d = haal(f'{gen}/{soort}?offset={len(rijen)}&count={stap}')
+        except RuntimeError:
+            if stap <= 25:
+                raise
+            stap //= 4
+            print(soort, 'kleinere porties:', stap, flush=True)
+            continue
         totaal = d['TotalCount']
         if not d['Result']:
             break
         rijen += d['Result']
     if len(rijen) != totaal:
         raise RuntimeError(f'{soort}: {len(rijen)} van {totaal} ontvangen')
+    print(soort, totaal, f'{time.time() - begin:.0f} s', flush=True)
     return rijen
 
 
@@ -88,8 +96,8 @@ def netwerk(g, objecten, vakken_van):
         if d.get('GeneralDepth'):
             maxdiep.setdefault(d.get('RouteId'), []).append((d['RouteKmBegin'], d['RouteKmEnd'], d['GeneralDepth']))
     try:
-        for d in alles(g, 'speed'):
-            snel.setdefault(d.get('RouteId'), []).append((d.get('RouteKmBegin'), d.get('RouteKmEnd'), {k: v for k, v in d.items() if k not in ('Geometry', 'GeoType', 'GeoGeneration', 'VinCode', 'RouteId')}))
+        for d in alles(g, 'maximumspeed'):
+            snel.setdefault(d.get('RouteId'), []).append((d.get('RouteKmBegin'), d.get('RouteKmEnd'), [d.get('Speed'), d.get('ShipType')]))
     except Exception as e:
         print('snelheid niet beschikbaar:', e)
 
@@ -111,7 +119,7 @@ def netwerk(g, objecten, vakken_van):
         ondiep = min(d, key=lambda x: x[2]) if d else None
         vakken.append(kaal({'id': s['Id'], 'a': knoop[s['StartJunctionId']], 'b': knoop[s['EndJunctionId']], 'km': s.get('Length'), 'naam': namen.get(s.get('FairwayId')),
                             'd': ondiep[2] if ondiep else None, 'dp': ondiep[3] if ondiep else None, 'md': min(x[2] for x in m) if m else None, 'soort': s.get('TypeId'), 'kant': s.get('Direction'),
-                            'snel': [x[2] for x in v][:2], 'g': [round(c * 1e5) for p in dunner(l) for c in p]}))
+                            'snel': [x[2] for x in v], 'g': [round(c * 1e5) for p in dunner(l) for c in p]}))
     bekend = {v['id'] for v in vakken}
     los = 0
     for o in objecten:
@@ -201,4 +209,8 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    try:
+        main()
+    except Exception as e:
+        print(f'::error::{type(e).__name__}: {e}'.replace('\n', ' '))  # zichtbaar op de pagina van de taak
+        raise
