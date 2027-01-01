@@ -110,9 +110,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <p>m/s × 3,6<br>knopen × 1,852<br>mph × 1,609</p>
 <p>Beaufort geldt voor de gemiddelde wind over 10 minuten. Windstoten liggen hoger.</p>
 
-<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>. Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. De app zelf heeft geen server. Versie 1.5.0</p>
+<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>. Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. De app zelf heeft geen server. Versie 1.5.1</p>
 </main><script>'use strict';
-const APP_VERSION='1.5.0';
+const APP_VERSION='1.5.1';
 const R=['noorden','noordnoordoosten','noordoosten','oostnoordoosten','oosten','oostzuidoosten','zuidoosten','zuidzuidoosten','zuiden','zuidzuidwesten','zuidwesten','westzuidwesten','westen','westnoordwesten','noordwesten','noordnoordwesten'];
 const G=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7],L=['N','NO','O','ZO','Z','ZW','W','NW'];
 const WIND=['Windstil','Zwakke wind','Zwakke wind','Matige wind','Matige wind','Vrij krachtige wind','Krachtige wind','Harde wind','Stormachtige wind','Storm','Zware storm','Zeer zware storm','Orkaan'];
@@ -180,7 +180,7 @@ async function weerReserve(la,lo,h){
   return{K:[],H,zone:Intl.DateTimeFormat().resolvedOptions().timeZone,hoog:h||null,reserve:true};
 }
 async function weerOfReserve(la,lo,h){
-  try{return await weer(la,lo,h)}catch(e){try{return await weerReserve(la,lo,h)}catch(f){throw new Error('Open-Meteo: '+e.message.replace(/\.$/,'')+'; MET Norway: '+f.message)}}
+  try{return await weer(la,lo,h)}catch(e){try{return{...await weerReserve(la,lo,h),waarom:e.message.replace(/\.$/,'')}}catch(f){throw new Error('Open-Meteo: '+e.message.replace(/\.$/,'')+'; MET Norway: '+f.message)}}
 }
 // Golven uit een zeemodel. Te ver van de gevraagde plek of leeg: dan zijn er geen gegevens.
 async function golven(la,lo){
@@ -262,13 +262,13 @@ function toon(){
   const k=kn(u.ms),eh=x=>x===1?'knoop':'knopen',snel=x=>ski?kmu(x)+' km/u':kn(x)+' '+eh(kn(x)),beide=x=>ski?`${kmu(x)} km/u (${kn(x)} ${eh(kn(x))})`:`${kn(x)} ${eh(kn(x))} (${kmu(x)} km/u)`;
   $('pijl').style.transform=`rotate(${u.van}deg)`;$('pijl').style.opacity=b?1:0;
   $('glas').classList.toggle('boven',b>0&&u.van>90&&u.van<270); // nooit over de pijl
-  $('bft').textContent=b+' Bft';$('kn').textContent=snel(u.ms);$('stoot').textContent=getal(u.stoot)?'stoten '+(ski?kmu(u.stoot)+' km/u':kn(u.stoot)+' kn'):'';
+  $('bft').textContent=b+' Bft';$('kn').textContent=snel(u.ms);
   $('kop').textContent=WIND[b]+(b?' uit het '+R[r]:'');
   $('tijd').textContent=i?'Verwachting voor '+dag(u.at)+klok(u.at)+' uur':'Nu, '+klok(u.at)+' uur';
-  const s=u.nat||soort(u.code),rij=[['Wind',beide(u.ms)],['Windstoten',getal(u.stoot)?'tot '+beide(u.stoot):'niet in deze bron']];
+  const s=u.nat||soort(u.code),uur=D.H.find(x=>x.at<=u.at&&u.at<x.at+3600)||u,stoot=getal(u.stoot)?u.stoot:uur.stoot,rij=[['Wind',beide(u.ms)],['Windstoten',getal(stoot)?'tot '+beide(stoot):'niet in deze bron']];
+  $('stoot').textContent=getal(stoot)?'stoten '+(ski?kmu(stoot)+' km/u':kn(stoot)+' kn'):'';
   rij.push(['Neerslag',u.mm<.1?'droog':`${n(u.mm)} mm${s==='neerslag'?'':' '+s}, ${klok(u.at)} tot ${klok(u.at+u.duur)} uur`]);
   // Kwartieren hebben geen gevoelstemperatuur, zicht of golven: neem die van het hele uur.
-  const uur=D.H.find(x=>x.at<=u.at&&u.at<x.at+3600)||u;
   if(ski&&getal(uur.cm)&&uur.cm>=.1)rij.push(['Verse sneeuw',`${n(uur.cm)} cm, ${klok(uur.at)} tot ${klok(uur.at+3600)} uur`]);
   rij.push(['Temperatuur',n(u.t)+' °C'+(getal(uur.voel)?', voelt als '+n(uur.voel)+' °C':'')]);
   if(ski&&getal(uur.nul))rij.push(['Nulgradengrens',Math.round(uur.nul/50)*50+' m hoogte']);
@@ -358,7 +358,7 @@ async function ververs(opties={}){
     if(ski&&vorige?.law?.R&&vorige.la===la&&vorige.lo===lo)D.law=vorige.law;
     if(!opties.zelfde)$('uur').value=0;
     const klaar=()=>{opslag[sleutel]=D;const mogen=new Set(['hier',...plekken.map(sleutelVan)]);for(const k in opslag)if(!mogen.has(k)&&k!==sleutel)delete opslag[k];bewaar('weer',opslag)};
-    klaar();teken();meld('Bijgewerkt om '+klok(D.op)+' uur'+(doel?' (gekozen plek)':'')+(D.reserve?'. Reservebron MET Norway, per uur':''));
+    klaar();teken();meld('Bijgewerkt om '+klok(D.op)+' uur'+(doel?' (gekozen plek)':'')+(D.reserve?`. Reservebron MET Norway, per uur (Open-Meteo: ${D.waarom})`:''));
     if(ski){law=await lawine(hier||[la,lo],o.code);if(!mag())return;if(!((law.fout||law.leeg)&&D.law?.R&&D.law.tot>Date.now()))D.law=law;klaar();toonLawine()}
   }catch(e){if(mag())meld(e.message+(D?U.length>1?` Je ziet de gegevens van ${titel()}, ${new Date(D.op*1000).toLocaleDateString('nl-NL',{timeZone:D.zone})}, ${klok(D.op)} uur.`:' De bewaarde gegevens zijn verlopen.':''),true)}
   finally{if(mag())$('ververs').disabled=false}
