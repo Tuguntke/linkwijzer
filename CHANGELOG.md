@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 1.24.2 – 2027-01-01
+
+### Toegevoegd
+- Voorbeeldtegel **Windroos** in de groep Vrije tijd, met een eigen logo (`icons/windroos.svg`): een stuurwiel als windroos met een zeilboot.
+
 ## 1.24.1 – 2027-01-01
 
 ### Toegevoegd

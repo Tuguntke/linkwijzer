@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.9.1 (2027-01-01)
+Nieuw logo: een stuurwiel als windroos met een zeilboot.
+
 ## 1.9.0 (2027-01-01)
 De kaart vult het hele vierkant rond de windroos en gebruikt zo de hele breedte van de pagina. Windroos en windpijl houden dezelfde vorm.
 

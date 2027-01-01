@@ -4,7 +4,7 @@
 <title>Windroos</title>
 <meta name="description" content="Wind, neerslag en temperatuur op je huidige locatie, nu en tot 24 uur vooruit, met standen voor zeilen en skiën.">
 <meta name="theme-color" content="#0c2233">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png?v=2"><link rel="apple-touch-icon" href="icon-192.png?v=2">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a26);--ink:light-dark(#0c2233,#eaf3f9);--line:light-dark(#c9d8e2,#294052)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -135,9 +135,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <p>m/s × 3,6<br>knopen × 1,852<br>mph × 1,609</p>
 <p>Beaufort geldt voor de gemiddelde wind over 10 minuten. Windstoten liggen hoger.</p>
 
-<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.9.0</p>
+<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.9.1</p>
 </main><script>'use strict';
-const APP_VERSION='1.9.0';
+const APP_VERSION='1.9.1';
 const R=['noorden','noordnoordoosten','noordoosten','oostnoordoosten','oosten','oostzuidoosten','zuidoosten','zuidzuidoosten','zuiden','zuidzuidwesten','zuidwesten','westzuidwesten','westen','westnoordwesten','noordwesten','noordnoordwesten'];
 const G=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7],L=['N','NO','O','ZO','Z','ZW','W','NW'];
 const WIND=['Windstil','Zwakke wind','Zwakke wind','Matige wind','Matige wind','Vrij krachtige wind','Krachtige wind','Harde wind','Stormachtige wind','Storm','Zware storm','Zeer zware storm','Orkaan'];

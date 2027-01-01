@@ -82,6 +82,14 @@
      "color": "#c2410c",
      "icon": "icons/f-www.museumkaart.nl.webp",
      "desc": "Musea en tentoonstellingen"
+    },
+    {
+     "id": "d22",
+     "name": "Windroos",
+     "url": "https://tuguntke.github.io/linkwijzer/windroos/",
+     "color": "#0c2a42",
+     "icon": "icons/windroos.svg",
+     "desc": "Wind, neerslag en vaarplan voor zeilen en skiën"
     }
    ]
   },
