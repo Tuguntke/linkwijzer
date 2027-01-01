@@ -74,7 +74,8 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 #lawine{margin:0 0 32px;padding:4px 16px 12px;border:1px solid var(--line);border-radius:10px}#lawine[hidden]{display:none}#lawine h2{margin:12px 0 8px}
 .niveau{display:flex;align-items:center;gap:12px;font-weight:700}.g1{--c:#ccff66}.g2{--c:#ffff00}.g3{--c:#ff9900}.g4{--c:#ff0000;--t:#fff}.g5{--c:#7a0000;--t:#fff}
 .anders{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px;font-size:14px}.anders[hidden]{display:none}.anders span{width:100%}.anders button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}.anders button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-#plan{margin:0 0 32px}#plan[hidden],#planuit[hidden],#via[hidden]{display:none}#plan h2{margin:0 0 8px}#plan h3{font-size:20px;line-height:1.25;margin:24px 0 8px;overflow-wrap:anywhere}#planuit{scroll-margin-top:8px}
+.vouw{border:1px solid var(--line);border-radius:10px;padding:0 16px;margin:0 0 16px}.vouw[open]{padding-bottom:16px}.vouw>summary{display:flex;align-items:center;gap:10px;min-height:56px;cursor:pointer;list-style:none}.vouw>summary::-webkit-details-marker{display:none}.vouw>summary h2,#plan .vouw>summary h2{margin:0;font-size:20px}.vouw>summary span{flex:1;min-width:0;text-align:right;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vouw>summary svg{flex:none;transition:transform .2s}.vouw[open]>summary svg{transform:rotate(180deg)}.vouw>summary:focus-visible{outline:3px solid var(--hot);outline-offset:-3px;border-radius:10px}.vouw h3{font-size:18px;margin:20px 0 4px}@media(max-width:420px){.vouw{padding-inline:10px}#schaalvouw table{width:calc(100% + 16px);margin-inline:-8px}#schaalvouw :is(th,td){font-size:12px}#schaalvouw th:first-child{width:33%}#schaalvouw b{width:25px}#schaalvouw tbody th div{gap:4px}}
+#plan{margin:0 0 16px}#plan[hidden],#planuit[hidden],#via[hidden]{display:none}#plan h2{margin:0 0 8px}#plan h3{font-size:20px;line-height:1.25;margin:24px 0 8px;overflow-wrap:anywhere}#planuit{scroll-margin-top:8px}
 .stop{display:flex;gap:8px;align-items:end;margin-bottom:12px}.stop label{font-size:14px;flex:3}.stop label+label{flex:2}.stop input,.stop select{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;font:inherit;font-size:16px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}.weg{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer}
 .knop{display:block;width:100%;height:48px;margin:0 0 16px;border:1px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.vol{margin:16px 0 0;background:var(--ink);color:var(--bg)}.knop:disabled{opacity:.5}.knop:focus-visible,.weg:focus-visible,.stop input:focus-visible,.stop select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 #planform .velden{align-items:end}#snelkm{display:block;min-height:20px}#planform .velden label:has(#snelkm){align-self:start}#planform .velden{align-items:start}#planform .velden label:first-child,#planform .velden label:has(#varen,#strijk){grid-column:1/-1}.velden label[hidden]{display:none}#planmelding{min-height:24px;font-weight:700}#planuit ul{padding-left:20px;margin:8px 0 16px}#planuit .tip{font-weight:700}#planuit .fout,#planmelding.fout{color:var(--hot);font-weight:700}
@@ -107,13 +108,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <div><h2 id="kop"></h2><p id="tijd"></p><dl id="feiten"></dl><p id="samen"></p>
 <div id="hoogvak" hidden><label for="hoogte">Hoogte</label><select id="hoogte"><option value="0">Op deze plek</option><option value="1500">1500 m</option><option value="2000">2000 m</option><option value="2500">2500 m</option><option value="3000">3000 m</option></select></div><p id="hoog" class="bron"></p></div></section>
 <section id="lawine" hidden></section>
-<section id="plan" hidden><h2>Vaarplan</h2>
+<section id="plan" hidden><details class="vouw" id="planvouw"><summary><h2>Vaarplan</h2><span id="plankort"></span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
 <form id="planform" novalidate><div id="stops"></div><datalist id="havens"></datalist><button type="button" class="knop" id="via">Tussenpunt toevoegen</button>
 <div class="velden"><label>Vertrek<input id="vertrek" type="datetime-local"></label><label>Varen<select id="varen"><option value="zeil">Zoveel mogelijk zeilen</option><option value="snel">Motor als dat sneller is</option><option value="motor">Alleen motor</option></select></label><label>Snelheid op de motor (knopen)<input id="snel" type="number" inputmode="decimal" min="0" max="40" step="0.1" placeholder="bijv. 5"><span id="snelkm"></span></label><label id="zeilvak">Zeilsnelheid bij halve wind, 4 Bft (knopen)<input id="zeil" type="number" inputmode="decimal" min="0" max="40" step="0.1" placeholder="zelfde als motor"></label><label>Diepgang (m)<input id="diep" type="number" inputmode="decimal" min="0" max="6" step="0.05" placeholder="bijv. 1,2"></label><label>Hoogte boven water, met mast (m)<input id="mast" type="number" inputmode="decimal" min="0" max="60" step="0.1" placeholder="bijv. 12,5"></label><label>Marge onder bruggen (m)<input id="marge-m" type="number" inputmode="decimal" min="0" max="3" step="0.1"></label><label>Mast strijken<select id="strijk"><option value="">Niet</option><option value="1">Als dat sneller is</option></select></label><label class="strijk">Hoogte met gestreken mast (m)<input id="laag" type="number" inputmode="decimal" min="0" max="20" step="0.1" placeholder="bijv. 2,8"></label><label class="strijk">Strijken en zetten samen (min)<input id="min" type="number" inputmode="numeric" min="0" max="600" step="5" placeholder="60"></label></div>
-<button class="knop vol" id="planknop">Maak vaarplan</button></form><p id="planmelding" role="status"></p><div id="planuit" hidden></div></section>
+<button class="knop vol" id="planknop">Maak vaarplan</button></form><p id="planmelding" role="status"></p><div id="planuit" hidden></div></details></section>
 <section id="vaar" hidden><h2>Bruggen en sluizen</h2>
 <div class="velden"><label>Datum<input id="datum" type="date"></label><label>Toon<select id="soort"><option value="alles">Alles</option><option value="open">Beweegbaar en sluizen</option><option value="laag">Te laag of moet open</option></select></label></div>
 <p id="vaarmelding" role="status"></p><div id="lijst"></div><button id="meer" hidden>Meer tonen</button><p class="bron" id="vaarbron"></p></section>
+<details class="vouw" id="schaalvouw"><summary><h2>Windschaal</h2><span id="schaalkort"></span><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
 <table>
 <thead><tr><th scope="col">Bft</th><th scope="col">km/u</th><th scope="col">m/s</th><th scope="col">knopen</th><th scope="col">mph</th></tr></thead>
 <tbody>
@@ -131,13 +133,14 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <tr><th scope="row"><div><b style="--c:#86207a;--t:#fff">11</b>zeer zware storm</div></th><td>103–117</td><td>28,5–32,6</td><td>56–63</td><td>64–72</td></tr>
 <tr><th scope="row"><div><b style="--c:#5a2391;--t:#fff">12</b>orkaan</div></th><td>&gt;117</td><td>&gt;32,6</td><td>≥64</td><td>≥73</td></tr>
 </tbody></table>
-<h2>Omrekenen naar km/u</h2>
+<h3>Omrekenen naar km/u</h3>
 <p>m/s × 3,6<br>knopen × 1,852<br>mph × 1,609</p>
 <p>Beaufort geldt voor de gemiddelde wind over 10 minuten. Windstoten liggen hoger.</p>
+</details>
 
-<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.10.1</p>
+<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.11.0</p>
 </main><script>'use strict';
-const APP_VERSION='1.10.1';
+const APP_VERSION='1.11.0';
 const R=['noorden','noordnoordoosten','noordoosten','oostnoordoosten','oosten','oostzuidoosten','zuidoosten','zuidzuidoosten','zuiden','zuidzuidwesten','zuidwesten','westzuidwesten','westen','westnoordwesten','noordwesten','noordnoordwesten'];
 const G=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7],L=['N','NO','O','ZO','Z','ZW','W','NW'];
 const WIND=['Windstil','Zwakke wind','Zwakke wind','Matige wind','Matige wind','Vrij krachtige wind','Krachtige wind','Harde wind','Stormachtige wind','Storm','Zware storm','Zeer zware storm','Orkaan'];
@@ -354,7 +357,7 @@ function toon(){
   if(getal(uur.zicht))rij.push(['Zicht',uur.zicht>=10000?'meer dan 10 km':uur.zicht>=1000?n(uur.zicht/1000)+' km':Math.round(uur.zicht/50)*50+' m']);
   if(!ski&&D.golf){const g=D.golf.g?.[uur.at];rij.push(['Golven',g?`${n(g[0])} m`+(getal(g[1])?' uit het '+R[Math.round(g[1]/22.5)%16]:'')+(getal(g[2])?`, om de ${n(g[2])} s`:'')+' (indicatie)':D.golf.fout?'niet opgehaald':'geen gegevens voor deze plek'])}
   $('feiten').replaceChildren(...rij.flatMap(([a,c])=>{const t=document.createElement('dt'),d=document.createElement('dd');t.textContent=a;d.textContent=c;return[t,d]}));
-  rows.forEach((x,j)=>x.classList.toggle('hier',j===b));
+  rows.forEach((x,j)=>x.classList.toggle('hier',j===b));$('schaalkort').textContent=`${i?'dan':'nu'} ${b} Bft`;
   document.querySelectorAll('#roos text').forEach(t=>{const j=L.indexOf(t.textContent);if(j<0)return;const on=b&&j*2===r,h=on||j%2===0;t.setAttribute('fill',on?'var(--hot)':'var(--ink)');t.setAttribute('font-weight',h?800:400);t.setAttribute('font-size',h?22:16)});
   [...$('regen').children].forEach((x,j)=>x.classList.toggle('op',j===i));
   $('uur').setAttribute('aria-valuetext',dag(u.at)+klok(u.at)+' uur');
@@ -842,7 +845,7 @@ function routeKaart(){
 function toonPlan(){
   const v=$('planuit'),mk=(t,c,o=v,k)=>{const e=document.createElement(t);e.textContent=c;if(k)e.className=k;o.append(e);return e};
   $('plan').hidden=stand!=='zeil';if(stand!=='zeil')return;havenLijst();
-  v.replaceChildren();v.hidden=!P;if(!P)return;
+  v.replaceChildren();v.hidden=!P;$('plankort').textContent=P?P.namen.map(x=>x.split(',')[0]).join(' → '):'';if(!P)return;
   const ms=t=>naarMs(P.d0,t,P.zone),tijd=t=>new Date(ms(t)).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',timeZone:P.zone}),dg=t=>new Date(ms(t)).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',timeZone:P.zone}),dagNr=t=>Math.floor(t/1440);
   mk('h3',P.namen.join(' → '));
   const TI=P.tijdIn,stil=P.G.reduce((s,g)=>s+(g.blok||g.s==='mast'?0:(g.wacht||0)+(g.duur||0)),0),F=mk('dl','');
@@ -889,6 +892,8 @@ $('via').addEventListener('click',()=>{leesInvoer();inv.s.splice(-1,0,{q:'',m:'a
 $('planform').addEventListener('submit',e=>{e.preventDefault();maakPlan()});
 $('stops').addEventListener('focusin',()=>{laadPlaatsen();if(!V?.net&&Date.now()-vaarPoging>6e4){vaarPoging=Date.now();laadVaar()}});
 toonInvoer();
+// In- en uitklappen; de stand blijft bewaard.
+for(const k of['planvouw','schaalvouw']){const e=$(k);e.open=lees(k,false)===true;e.addEventListener('toggle',()=>bewaar(k,e.open))}
 $('mast').value=mast||'';$('marge-m').value=marge;
 $('mast').addEventListener('input',()=>{mast=Math.max(0,+$('mast').value||0);bewaar('mast',mast);toonVaar()});
 $('marge-m').addEventListener('input',()=>{marge=Math.max(0,+$('marge-m').value||0);bewaar('marge',marge);toonVaar()});

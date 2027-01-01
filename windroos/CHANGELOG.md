@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.11.0 (2027-01-01)
+Vaarplan en windschaal zijn in- en uitklapbaar. De app onthoudt de stand. Ingeklapt zie je de laatste route en de huidige windkracht.
+
 ## 1.10.1 (2027-01-01)
 Moet je lang wachten bij een brug of sluis, dan rekent het vaarplan uit of eerder vertrekken of de motor bijzetten helpt, en geeft het een tip.
 
