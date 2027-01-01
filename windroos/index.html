@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Windroos</title>
+<meta name="description" content="Wind, neerslag en temperatuur op je huidige locatie, nu en de komende 3 uur.">
+<meta name="theme-color" content="#0c2233">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a26);--ink:light-dark(#0c2233,#eaf3f9);--line:light-dark(#c9d8e2,#294052)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:28px 16px 48px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:0 0 20px}
+h2{font-size:22px;margin:32px 0 8px}
+p{margin:8px 0;max-width:65ch}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+thead th{font-size:14px;vertical-align:bottom}
+th:first-child{text-align:left;white-space:normal;padding-left:0;width:36%}
+tbody th{font-weight:400;line-height:1.2}
+tbody th div{display:flex;align-items:center;gap:10px}
+b{flex:none;width:38px;height:38px;border-radius:6px;display:grid;place-items:center;font-size:20px;background:var(--c);color:var(--t,#0c2233)}
+@media(max-width:600px){td,tbody th,thead th{font-size:13px}tbody th div{gap:7px}b{width:32px;height:32px;font-size:17px}}
+@media(max-width:420px){main{padding-inline:12px}th,td{padding-inline:2px}tbody th div{gap:5px}b{width:27px;height:32px;font-size:16px}}
+td:nth-child(even),thead th:nth-child(even){background:light-dark(#edf5fa,#152a3a)}
+
+:root{--sea:light-dark(#e3f3fb,#14303f);--r1:light-dark(#9cc9de,#2c5a72);--r2:light-dark(#c3e0ee,#21475b);--hot:light-dark(#c42d1e,#ff8a70)}
+.nu{display:flex;flex-wrap:wrap;align-items:center;gap:8px 32px;margin-bottom:32px}
+.nu .l{flex:1 1 300px;max-width:420px;margin:auto}.nu svg{display:block;width:100%;font-family:system-ui,sans-serif}
+.nu>div:last-child{flex:1 1 240px}.nu h2{margin:0 0 8px;font-size:26px;line-height:1.15}
+.nu a{color:inherit}
+#pijl{transform-origin:200px 200px;transition:transform .4s}@media(prefers-reduced-motion:reduce){#pijl{transition:none}}
+.regen{display:grid;grid-template-columns:repeat(13,1fr);align-items:end;height:92px;margin-top:12px;text-align:center;font-size:14px}
+.regen i{display:block;width:70%;margin:0 auto;border-radius:4px 4px 0 0;background:light-dark(#2b7fb0,#6dbbe6);opacity:.45}.regen .op{font-weight:800}.regen .op i{opacity:1}
+.nu label{display:block;border-top:1px solid var(--line);padding-top:8px;font-size:15px;text-align:center}
+#uur{display:block;width:calc(92.3% + 16px);height:44px;margin:0 auto;accent-color:var(--hot)}
+.uren{display:grid;grid-template-columns:repeat(13,1fr);text-align:center;font-size:15px}.uren .op{font-weight:800}
+.bron{font-size:14px}
+tr.hier{outline:2px solid var(--hot);outline-offset:-1px}tr.hier th,tr.hier td{font-weight:800}
+
+.uren{display:flex;justify-content:space-between}.regen{height:80px}
+.kop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.kop h1{margin:0}
+.kop button{flex:none;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;background:var(--sea);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.kop button:focus-visible,#uur:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.kop button[disabled] svg{animation:draai 1s linear infinite}@keyframes draai{to{transform:rotate(360deg)}}
+#melding{min-height:24px;margin:0 0 12px;font-weight:700}#melding.fout{color:var(--hot)}
+.leeg{visibility:hidden}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<div class="kop"><h1 id="plaats">Windroos</h1><button id="ververs" aria-label="Vernieuwen" title="Vernieuwen"><svg aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-110h80v280H520v-80h168q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q77 0 139-44t87-116h84q-28 106-114 173t-196 67Z"/></svg></button></div>
+<p id="melding" role="status">Locatie bepalen…</p>
+<section class="nu leeg" id="nu"><div class="l"><svg id="roos" viewBox="0 0 400 400" role="img" aria-label="Windroos: wind uit het zuidoosten, 4 Beaufort, 13 knopen"><circle cx="200" cy="200" r="160" fill="var(--sea)" stroke="var(--ink)" stroke-width="2"/><path d="M200.0 40.0L200.0 56.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M227.8 42.4L226.0 52.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M254.7 49.6L251.3 59.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M280.0 61.4L272.0 75.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M302.8 77.4L296.4 85.1" stroke="var(--ink)" stroke-width="1.5"/><path d="M322.6 97.2L314.9 103.6" stroke="var(--ink)" stroke-width="1.5"/><path d="M338.6 120.0L324.7 128.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M350.4 145.3L341.0 148.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M357.6 172.2L347.7 174.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M360.0 200.0L344.0 200.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M357.6 227.8L347.7 226.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M350.4 254.7L341.0 251.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M338.6 280.0L324.7 272.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M322.6 302.8L314.9 296.4" stroke="var(--ink)" stroke-width="1.5"/><path d="M302.8 322.6L296.4 314.9" stroke="var(--ink)" stroke-width="1.5"/><path d="M280.0 338.6L272.0 324.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M254.7 350.4L251.3 341.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M227.8 357.6L226.0 347.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M200.0 360.0L200.0 344.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M172.2 357.6L174.0 347.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M145.3 350.4L148.7 341.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M120.0 338.6L128.0 324.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M97.2 322.6L103.6 314.9" stroke="var(--ink)" stroke-width="1.5"/><path d="M77.4 302.8L85.1 296.4" stroke="var(--ink)" stroke-width="1.5"/><path d="M61.4 280.0L75.3 272.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M49.6 254.7L59.0 251.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M42.4 227.8L52.3 226.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M40.0 200.0L56.0 200.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M42.4 172.2L52.3 174.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M49.6 145.3L59.0 148.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M61.4 120.0L75.3 128.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M77.4 97.2L85.1 103.6" stroke="var(--ink)" stroke-width="1.5"/><path d="M97.2 77.4L103.6 85.1" stroke="var(--ink)" stroke-width="1.5"/><path d="M120.0 61.4L128.0 75.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M145.3 49.6L148.7 59.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M172.2 42.4L174.0 52.3" stroke="var(--ink)" stroke-width="1.5"/><g opacity="0.75"><path d="M200 200L200.0 154.0L279.2 120.8Z" fill="var(--r1)"/><path d="M200 200L246.0 200.0L279.2 120.8Z" fill="var(--r2)"/></g><g opacity="0.75"><path d="M200 200L246.0 200.0L279.2 279.2Z" fill="var(--r1)"/><path d="M200 200L200.0 246.0L279.2 279.2Z" fill="var(--r2)"/></g><g opacity="0.75"><path d="M200 200L200.0 246.0L120.8 279.2Z" fill="var(--r1)"/><path d="M200 200L154.0 200.0L120.8 279.2Z" fill="var(--r2)"/></g><g opacity="0.75"><path d="M200 200L154.0 200.0L120.8 120.8Z" fill="var(--r1)"/><path d="M200 200L200.0 154.0L120.8 120.8Z" fill="var(--r2)"/></g><g opacity="1"><path d="M200 200L167.5 167.5L200.0 62.0Z" fill="var(--r1)"/><path d="M200 200L232.5 167.5L200.0 62.0Z" fill="var(--r2)"/></g><g opacity="1"><path d="M200 200L232.5 167.5L338.0 200.0Z" fill="var(--r1)"/><path d="M200 200L232.5 232.5L338.0 200.0Z" fill="var(--r2)"/></g><g opacity="1"><path d="M200 200L232.5 232.5L200.0 338.0Z" fill="var(--r1)"/><path d="M200 200L167.5 232.5L200.0 338.0Z" fill="var(--r2)"/></g><g opacity="1"><path d="M200 200L167.5 232.5L62.0 200.0Z" fill="var(--r1)"/><path d="M200 200L167.5 167.5L62.0 200.0Z" fill="var(--r2)"/></g><text x="200.0" y="27.0" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">N</text><text x="327.3" y="78.7" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">NO</text><text x="380.0" y="207.0" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">O</text><text x="327.3" y="333.3" text-anchor="middle" font-size="22" font-weight="800" fill="var(--hot)">ZO</text><text x="200.0" y="387.0" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">Z</text><text x="72.7" y="333.3" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">ZW</text><text x="20.0" y="207.0" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">W</text><text x="72.7" y="78.7" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">NW</text><g id="pijl" style="transform:rotate(135deg)" fill="var(--hot)"><path d="M193 46H207V122H193Z"/><path d="M178 112H222L200 142Z"/><path d="M193 262H207V340H193Z"/></g><circle cx="200" cy="200" r="66" fill="#7fd6c4"/><g fill="#0c2233" text-anchor="middle" font-weight="800"><text x="200" y="199" font-size="44" id="bft">4 Bft</text><text x="200" y="230" font-size="23" id="kn">13 knopen</text></g></svg>
+<div class="regen" id="regen" aria-hidden="true"></div>
+<label for="uur">Schuif door de komende 3 uur</label>
+<input type="range" id="uur" min="0" max="12" step="1" value="0">
+<div class="uren" id="uren" aria-hidden="true"></div></div>
+<div><h2 id="kop"></h2><p id="tijd"></p><p id="nat"></p><p id="wind"></p><p id="temp"></p><p id="samen"></p></div></section>
+<table>
+<thead><tr><th scope="col">Bft</th><th scope="col">km/u</th><th scope="col">m/s</th><th scope="col">knopen</th><th scope="col">mph</th></tr></thead>
+<tbody>
+<tr><th scope="row"><div><b style="--c:#e3f3fb">0</b>windstil</div></th><td>&lt;1</td><td>0–0,2</td><td>&lt;1</td><td>&lt;1</td></tr>
+<tr><th scope="row"><div><b style="--c:#cdeaf8">1</b>zwak</div></th><td>1–5</td><td>0,3–1,5</td><td>1–3</td><td>1–3</td></tr>
+<tr><th scope="row"><div><b style="--c:#aeddf3">2</b>zwak</div></th><td>6–11</td><td>1,6–3,3</td><td>4–6</td><td>4–7</td></tr>
+<tr><th scope="row"><div><b style="--c:#8ad0ea">3</b>matig</div></th><td>12–19</td><td>3,4–5,4</td><td>7–10</td><td>8–12</td></tr>
+<tr><th scope="row"><div><b style="--c:#7fd6c4">4</b>matig</div></th><td>20–28</td><td>5,5–7,9</td><td>11–16</td><td>13–18</td></tr>
+<tr><th scope="row"><div><b style="--c:#b5dc7a">5</b>vrij krachtig</div></th><td>29–38</td><td>8,0–10,7</td><td>17–21</td><td>19–24</td></tr>
+<tr><th scope="row"><div><b style="--c:#f5dc55">6</b>krachtig</div></th><td>39–49</td><td>10,8–13,8</td><td>22–27</td><td>25–31</td></tr>
+<tr><th scope="row"><div><b style="--c:#f9b13f">7</b>hard</div></th><td>50–61</td><td>13,9–17,1</td><td>28–33</td><td>32–38</td></tr>
+<tr><th scope="row"><div><b style="--c:#f58a45">8</b>stormachtig</div></th><td>62–74</td><td>17,2–20,7</td><td>34–40</td><td>39–46</td></tr>
+<tr><th scope="row"><div><b style="--c:#cf3a2b;--t:#fff">9</b>storm</div></th><td>75–88</td><td>20,8–24,4</td><td>41–47</td><td>47–54</td></tr>
+<tr><th scope="row"><div><b style="--c:#ab1f4c;--t:#fff">10</b>zware storm</div></th><td>89–102</td><td>24,5–28,4</td><td>48–55</td><td>55–63</td></tr>
+<tr><th scope="row"><div><b style="--c:#86207a;--t:#fff">11</b>zeer zware storm</div></th><td>103–117</td><td>28,5–32,6</td><td>56–63</td><td>64–72</td></tr>
+<tr><th scope="row"><div><b style="--c:#5a2391;--t:#fff">12</b>orkaan</div></th><td>&gt;117</td><td>&gt;32,6</td><td>≥64</td><td>≥73</td></tr>
+</tbody></table>
+<h2>Omrekenen naar km/u</h2>
+<p>m/s × 3,6<br>knopen × 1,852<br>mph × 1,609</p>
+<p>Beaufort geldt voor de gemiddelde wind over 10 minuten. Windstoten liggen hoger.</p>
+
+<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>. Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>. Je locatie gaat, afgerond op ongeveer 1 km, naar deze twee diensten. De app zelf heeft geen server. Versie 1.0.0</p>
+</main><script>'use strict';
+const APP_VERSION='1.0.0';
+const R=['noorden','noordnoordoosten','noordoosten','oostnoordoosten','oosten','oostzuidoosten','zuidoosten','zuidzuidoosten','zuiden','zuidzuidwesten','zuidwesten','westzuidwesten','westen','westnoordwesten','noordwesten','noordnoordwesten'];
+const G=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7],L=['N','NO','O','ZO','Z','ZW','W','NW'];
+const WIND=['Windstil','Zwakke wind','Zwakke wind','Matige wind','Matige wind','Vrij krachtige wind','Krachtige wind','Harde wind','Stormachtige wind','Storm','Zware storm','Zeer zware storm','Orkaan'];
+const $=i=>document.getElementById(i),n=x=>x.toFixed(1).replace('.',',').replace('-0,0','0,0'),rows=[...document.querySelectorAll('tbody tr')];
+const kn=ms=>Math.round(ms*3.6/1.852),kmu=ms=>Math.round(ms*3.6),getal=x=>typeof x==='number'&&isFinite(x);
+// WMO-weercodes: soort neerslag
+const soort=c=>[71,73,75,77,85,86].includes(c)?'sneeuw':[56,57,66,67].includes(c)?'ijzel':[95,96,99].includes(c)?'onweer':c>=51?'regen':'neerslag';
+let D=null,bezig=false;
+const klok=(s,z=D.zone)=>new Date(s*1000).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',timeZone:z});
+const meld=(t,f)=>{$('melding').textContent=t;$('melding').className=f?'fout':''};
+
+function plek(){return new Promise((ok,nee)=>{
+  if(!navigator.geolocation)return nee(new Error('Deze browser kan je locatie niet bepalen.'));
+  navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude].map(x=>+x.toFixed(2))),
+    e=>nee(new Error(e.code===1?'Geen toestemming voor je locatie. Zet locatie aan voor deze site en tik op vernieuwen.':'Je locatie is niet gevonden. Zet locatie aan op je telefoon en tik op vernieuwen.')),
+    {enableHighAccuracy:false,timeout:15000,maximumAge:0});
+})}
+async function haal(u){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
+  try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error('status '+r.status);return await r.json()}finally{clearTimeout(t)}
+}
+async function weer(la,lo){
+  const v='temperature_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m';
+  const j=await haal(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&minutely_15=${v}&past_minutely_15=4&forecast_minutely_15=20&wind_speed_unit=ms&timeformat=unixtime&timezone=auto`);
+  const m=j.minutely_15,nu=Date.now()/1000;
+  let a=-1;m.time.forEach((t,i)=>{if(t<=nu)a=i});
+  const U=[];
+  // Neerslag is de som van de 15 minuten ervoor: de waarde van het volgende tijdstip hoort bij dit kwartier.
+  for(let i=a;a>=0&&i<a+13;i++){
+    const u={at:m.time[i],ms:m.wind_speed_10m[i],van:m.wind_direction_10m[i],stoot:m.wind_gusts_10m[i],t:m.temperature_2m[i],mm:m.precipitation[i+1],code:m.weather_code[i+1]};
+    if(![u.at,u.ms,u.van,u.t,u.mm].every(getal))throw new Error('onvolledig');
+    U.push(u);
+  }
+  if(U.length<13)throw new Error('onvolledig');
+  return{U,zone:j.timezone,la,lo,op:Math.round(nu)};
+}
+async function naam(la,lo){
+  try{const j=await haal(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${lo}&localityLanguage=nl`);return j.locality||j.city||j.principalSubdivision||''}catch{return''}
+}
+function samen(){
+  const nat=D.U.filter(u=>u.mm>=.1),tot=D.U.slice(0,12).reduce((s,u)=>s+u.mm,0);
+  if(!nat.length)return'De komende 3 uur blijft het droog.';
+  return(nat[0]===D.U[0]?'Er valt nu neerslag.':'Neerslag vanaf ongeveer '+klok(nat[0].at)+' uur.')+' Komende 3 uur samen: '+n(tot)+' mm.';
+}
+function toon(){
+  const i=+$('uur').value,u=D.U[i],b=G.filter(g=>Math.round(u.ms*10)/10>=g).length,r=Math.round(u.van/22.5)%16,k=kn(u.ms);
+  $('pijl').style.transform=`rotate(${u.van}deg)`;$('pijl').style.opacity=b?1:0;
+  $('bft').textContent=b+' Bft';$('kn').textContent=k+(k===1?' knoop':' knopen');
+  $('kop').textContent=WIND[b]+(b?' uit het '+R[r]:'');
+  $('tijd').textContent=(i?'Verwachting voor ':'Nu, ')+klok(u.at)+' uur';
+  $('nat').textContent=u.mm<.1?'Droog.':`Neerslag (${soort(u.code)}): ${n(u.mm)} mm tussen ${klok(u.at)} en ${klok(u.at+900)} uur.`.replace('(neerslag)','').replace('  ',' ').replace(' :',':');
+  $('wind').textContent=`Gemiddeld ${k} ${k===1?"knoop":"knopen"} (${n(u.ms)} m/s, ${kmu(u.ms)} km/u).`+(getal(u.stoot)?` Windstoten tot ${kn(u.stoot)} knopen (${kmu(u.stoot)} km/u).`:'');
+  $('temp').textContent='Temperatuur '+n(u.t)+' °C.';
+  rows.forEach((x,j)=>x.classList.toggle('hier',j===b));
+  document.querySelectorAll('#roos text').forEach(t=>{const j=L.indexOf(t.textContent);if(j<0)return;const on=b&&j*2===r,h=on||j%2===0;t.setAttribute('fill',on?'var(--hot)':'var(--ink)');t.setAttribute('font-weight',h?800:400);t.setAttribute('font-size',h?22:16)});
+  [...$('regen').children].forEach((x,j)=>x.classList.toggle('op',j===i));
+  $('uur').setAttribute('aria-valuetext',klok(u.at)+' uur');
+  $('roos').setAttribute('aria-label',`Windroos: ${$('kop').textContent}, ${b} Beaufort, ${k} knopen`);
+}
+function teken(){
+  const top=Math.max(1,...D.U.map(u=>u.mm));
+  $('plaats').textContent=D.naam||`${String(D.la).replace('.',',')}° NB, ${String(D.lo).replace('.',',')}° OL`;
+  $('regen').innerHTML=D.U.map(u=>`<div><i style="height:${u.mm<.1?2:Math.max(6,u.mm/top*72)}px"></i></div>`).join('');
+  $('uren').innerHTML=[0,4,8,12].map(i=>`<span>${klok(D.U[i].at)}</span>`).join('');
+  $('samen').textContent=samen();$('nu').classList.remove('leeg');toon();
+}
+async function ververs(){
+  if(bezig)return;bezig=true;$('ververs').disabled=true;meld('Locatie bepalen…');
+  try{
+    const[la,lo]=await plek();meld('Weer ophalen…');
+    let w,p;
+    try{[w,p]=await Promise.all([weer(la,lo),naam(la,lo)])}catch{throw new Error('Het weer kon niet worden opgehaald. Controleer je internet en tik op vernieuwen.')}
+    D={...w,naam:p};try{localStorage.setItem('windroos',JSON.stringify(D))}catch{}
+    $('uur').value=0;teken();meld('Bijgewerkt om '+klok(D.op)+' uur');
+  }catch(e){meld(e.message+(D?` Je ziet de gegevens van ${new Date(D.op*1000).toLocaleDateString('nl-NL',{timeZone:D.zone})}, ${klok(D.op)} uur.`:''),true)}
+  finally{bezig=false;$('ververs').disabled=false}
+}
+try{const o=JSON.parse(localStorage.getItem('windroos'));if(o&&o.U&&o.U.length===13){D=o;teken()}}catch{D=null}
+$('uur').addEventListener('input',()=>D&&toon());
+$('ververs').addEventListener('click',ververs);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!D||Date.now()/1000-D.op>300))ververs()});
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+ververs();
+</script></body></html>

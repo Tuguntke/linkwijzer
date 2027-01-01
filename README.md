@@ -77,7 +77,7 @@ Naar een tabblad of groep springen kan met de naam achter een `#`, bijvoorbeeld 
 
 ## Techniek
 
-Eén `index.html` met inline CSS en JavaScript, zonder bouwstap of externe bibliotheken. Verder `manifest.json` en `sw.js` (PWA; netwerk eerst, offline de laatst bewaarde versie), `links.json` (de voorbeeldtegels) en iconen. In `tekst-plaatje/` staat een los hulpmiddel, de Tekst-Plaatje Maker. Wijzigingen per versie staan in [CHANGELOG.md](CHANGELOG.md).
+Eén `index.html` met inline CSS en JavaScript, zonder bouwstap of externe bibliotheken. Verder `manifest.json` en `sw.js` (PWA; netwerk eerst, offline de laatst bewaarde versie), `links.json` (de voorbeeldtegels) en iconen. In `tekst-plaatje/` staat een los hulpmiddel, de Tekst-Plaatje Maker. In `windroos/` staat een losse app, [Windroos](windroos/README.md): wind en neerslag op je huidige locatie, met een eigen versie en changelog. Wijzigingen per versie staan in [CHANGELOG.md](CHANGELOG.md).
 
 ## Huisstijl
 
