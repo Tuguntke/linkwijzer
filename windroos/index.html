@@ -81,9 +81,9 @@ tr.hier{outline:2px solid var(--hot);outline-offset:-1px}tr.hier th,tr.hier td{f
 <p>m/s × 3,6<br>knopen × 1,852<br>mph × 1,609</p>
 <p>Beaufort geldt voor de gemiddelde wind over 10 minuten. Windstoten liggen hoger.</p>
 
-<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>. Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>. Je locatie gaat, afgerond op ongeveer 1 km, naar deze twee diensten. De app zelf heeft geen server. Versie 1.0.1</p>
+<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>. Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>. Je locatie gaat, afgerond op ongeveer 1 km, naar deze twee diensten. De app zelf heeft geen server. Versie 1.0.2</p>
 </main><script>'use strict';
-const APP_VERSION='1.0.1';
+const APP_VERSION='1.0.2';
 const R=['noorden','noordnoordoosten','noordoosten','oostnoordoosten','oosten','oostzuidoosten','zuidoosten','zuidzuidoosten','zuiden','zuidzuidwesten','zuidwesten','westzuidwesten','westen','westnoordwesten','noordwesten','noordnoordwesten'];
 const G=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7],L=['N','NO','O','ZO','Z','ZW','W','NW'];
 const WIND=['Windstil','Zwakke wind','Zwakke wind','Matige wind','Matige wind','Vrij krachtige wind','Krachtige wind','Harde wind','Stormachtige wind','Storm','Zware storm','Zeer zware storm','Orkaan'];
@@ -95,12 +95,21 @@ let D=null,bezig=false;
 const klok=(s,z=D.zone)=>new Date(s*1000).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',timeZone:z});
 const meld=(t,f)=>{$('melding').textContent=t;$('melding').className=f?'fout':''};
 
-function plek(){return new Promise((ok,nee)=>{
-  if(!navigator.geolocation)return nee(new Error('Deze browser kan je locatie niet bepalen.'));
-  navigator.geolocation.getCurrentPosition(p=>ok([p.coords.latitude,p.coords.longitude].map(x=>+x.toFixed(2))),
-    e=>nee(new Error(e.code===1?'Geen toestemming voor je locatie. Zet locatie aan voor deze site en tik op vernieuwen.':'Je locatie is niet gevonden. Zet locatie aan op je telefoon en tik op vernieuwen.')),
-    {enableHighAccuracy:false,timeout:15000,maximumAge:0});
-})}
+const vraagPlek=o=>new Promise((ok,nee)=>navigator.geolocation.getCurrentPosition(ok,nee,o));
+async function plek(){
+  if(!navigator.geolocation)throw new Error('Deze browser kan je locatie niet bepalen. Open de app in Chrome of Safari.');
+  let p;
+  // Eerst snel via wifi en zendmasten; lukt dat niet, dan via gps (duurt langer).
+  try{p=await vraagPlek({enableHighAccuracy:false,timeout:10000,maximumAge:0})}
+  catch(e){
+    if(e.code!==1){meld('Locatie zoeken via gps, dit kan een halve minuut duren…');
+      try{p=await vraagPlek({enableHighAccuracy:true,timeout:30000,maximumAge:300000})}catch(f){e=f}}
+    if(!p)throw new Error(e.code===1?'Geen toestemming voor je locatie. Sta locatie toe voor deze site én voor je browser-app, en tik op vernieuwen.'
+      :e.code===3?'Je locatie bepalen duurde te lang (code 3). Ga dichter bij een raam staan en tik op vernieuwen.'
+      :'Je toestel geeft geen locatie door (code 2). Controleer of je browser-app locatie mag gebruiken en tik op vernieuwen.');
+  }
+  return[p.coords.latitude,p.coords.longitude].map(x=>+x.toFixed(2));
+}
 async function haal(u){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);
   try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error('status '+r.status);return await r.json()}finally{clearTimeout(t)}
