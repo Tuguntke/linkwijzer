@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.13.0 (2027-01-01)
+Het vaarplan tekent de slagen bij het laveren als rode zigzaglijn, op de routekaart en op de windroos. Schematisch: de breedte van het vaarwater is een aanname.
+
 ## 1.12.0 (2027-01-01)
 Nieuw veld Hoogte aan de wind (30 tot 70 graden, leeg is 45): bepaalt wanneer je moet laveren en hoeveel langer de weg dan wordt. Het plan toont de extra afstand door het water.
 

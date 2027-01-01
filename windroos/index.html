@@ -79,7 +79,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 .stop{display:flex;gap:8px;align-items:end;margin-bottom:12px}.stop label{font-size:14px;flex:3}.stop label+label{flex:2}.stop input,.stop select{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;font:inherit;font-size:16px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}.weg{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer}
 .knop{display:block;width:100%;height:48px;margin:0 0 16px;border:1px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.vol{margin:16px 0 0;background:var(--ink);color:var(--bg)}.knop:disabled{opacity:.5}.knop:focus-visible,.weg:focus-visible,.stop input:focus-visible,.stop select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 #planform .velden{align-items:end}#snelkm{display:block;min-height:20px}#planform .velden label:has(#snelkm){align-self:start}#planform .velden{align-items:start}#planform .velden label:first-child,#planform .velden label:has(#varen,#strijk){grid-column:1/-1}.velden label[hidden]{display:none}#planmelding{min-height:24px;font-weight:700}#planuit ul{padding-left:20px;margin:8px 0 16px}#planuit .tip{font-weight:700}#planuit .fout,#planmelding.fout{color:var(--hot);font-weight:700}
-.routekaart svg{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--sea)}.rand,.route{fill:none;stroke-linejoin:round;stroke-linecap:round}.rand{stroke:#fff;stroke-width:8}.route{stroke:#1565d8;stroke-width:4.5}.routekaart .p{fill:var(--k);stroke:#fff;stroke-width:2}.eind{fill:#0c2233;stroke:#fff;stroke-width:2.5}.routekaart text{font-size:14px;font-weight:800;text-anchor:middle;fill:#fff}
+.routekaart svg{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--sea)}.rand,.route{fill:none;stroke-linejoin:round;stroke-linecap:round}.rand{stroke:#fff;stroke-width:8}.route{stroke:#1565d8;stroke-width:4.5}.slag{fill:none;stroke:#d4301f;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.routekaart .p{fill:var(--k);stroke:#fff;stroke-width:2}.eind{fill:#0c2233;stroke:#fff;stroke-width:2.5}.routekaart text{font-size:14px;font-weight:800;text-anchor:middle;fill:#fff}
 @media(prefers-color-scheme:dark){.tegels{filter:invert(1) hue-rotate(180deg) brightness(.95)}}
 .reis{list-style:none;margin:16px 0;padding:0}.reis li{display:grid;grid-template-columns:46px 32px minmax(0,1fr);gap:0 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.reis li>span{font-variant-numeric:tabular-nums}.reis i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font-style:normal;font-weight:800}.reis strong{display:block;line-height:1.3;overflow-wrap:anywhere}.reis small{display:block;font-size:14px;line-height:1.35}.reis a{display:inline-flex;align-items:center;min-height:44px;color:inherit}.reis .dag{display:block;font-weight:700;padding-top:16px}.m-wind{--k:#1565a8}.m-wind strong{font-weight:400}
 #glas,#pijl,#plek{pointer-events:none}#punten{display:none}.metkaart #punten{display:block}#punten g{cursor:pointer}#punten text{font-size:13px;font-weight:800;text-anchor:middle;fill:#fff}
@@ -138,9 +138,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <p>Beaufort geldt voor de gemiddelde wind over 10 minuten. Windstoten liggen hoger.</p>
 </details>
 
-<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.12.0</p>
+<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.13.0</p>
 </main><script>'use strict';
-const APP_VERSION='1.12.0';
+const APP_VERSION='1.13.0';
 const R=['noorden','noordnoordoosten','noordoosten','oostnoordoosten','oosten','oostzuidoosten','zuidoosten','zuidzuidoosten','zuiden','zuidzuidwesten','zuidwesten','westzuidwesten','westen','westnoordwesten','noordwesten','noordnoordwesten'];
 const G=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7],L=['N','NO','O','ZO','Z','ZW','W','NW'];
 const WIND=['Windstil','Zwakke wind','Zwakke wind','Matige wind','Matige wind','Vrij krachtige wind','Krachtige wind','Harde wind','Stormachtige wind','Storm','Zware storm','Zeer zware storm','Orkaan'];
@@ -506,6 +506,7 @@ function tekenPunten(){
   if(stand==='zeil'&&D&&P){
     const[a,o]=midden(),M=2**zoom*S,X=q=>(q+180)/360*M,Y=q=>(1-Math.asinh(Math.tan(q*Math.PI/180))/Math.PI)/2*M,x=X(o),y=Y(a),d='M'+P.lijn.map(p=>(200+X(p[1])-x).toFixed(1)+' '+(200+Y(p[0])-y).toFixed(1)).join('L');
     for(const c of['rand','route']){const e=document.createElementNS(NS,'path');e.setAttribute('d',d);e.setAttribute('class',c);h.append(e)}
+    for(const Z of P.slagen||[]){const e=document.createElementNS(NS,'path');e.setAttribute('d','M'+Z.map(p=>(200+X(p[1])-x).toFixed(1)+' '+(200+Y(p[0])-y).toFixed(1)).join('L'));e.setAttribute('class','slag');h.append(e)}
   }
   if(stand!=='zeil'||!V||!D||zoom<12)return;
   const[la,lo]=midden(),N=2**zoom,X=o=>(o+180)/360*N,Y=a=>(1-Math.asinh(Math.tan(a*Math.PI/180))/Math.PI)/2*N,x0=X(lo),y0=Y(la);
@@ -570,8 +571,8 @@ function reis(e,a,b,t,neer){
   const heen=b>=a,N=e.k.length;
   for(let x=0;x<N;x++){
     const i=heen?x:N-1-x,l=Math.min(Math.max(a,b),e.l[i+1])-Math.max(Math.min(a,b),e.l[i]);if(l<=0)continue;
-    const g=e.g[i],f=e.st?.[i]||0,[v,hoe,om=1]=tempo(heen?e.k[i]:(e.k[i]+180)%360,windBij(g[0],g[1],t),e.ruim,e.v.vmax,neer),vs=Math.min(boot.snel*1.852,e.v.vmax||1/0,STAD),ts=l*f/vs*60,tv=l*(1-f)/v*60;
-    t+=ts+tv;if(teller){teller.stad+=ts;teller.stadkm+=l*f;teller[hoe]+=tv;teller.extra+=l*(1-f)*(om-1)}
+    const g=e.g[i],f=e.st?.[i]||0,w=windBij(g[0],g[1],t),[v,hoe,om=1]=tempo(heen?e.k[i]:(e.k[i]+180)%360,w,e.ruim,e.v.vmax,neer),vs=Math.min(boot.snel*1.852,e.v.vmax||1/0,STAD),ts=l*f/vs*60,tv=l*(1-f)/v*60;
+    t+=ts+tv;if(teller){teller.stad+=ts;teller.stadkm+=l*f;teller[hoe]+=tv;teller.extra+=l*(1-f)*(om-1);if(hoe==='laveren'&&teller.lav){const van=Math.max(Math.min(a,b),e.l[i]),pt=s=>{const x=(s-e.l[i])/((e.l[i+1]-e.l[i])||1),h=e.g[i+1];return[g[0]+(h[0]-g[0])*x,g[1]+(h[1]-g[1])*x]},W=e.v.dp==='MP'?1:.2;teller.lav.push(heen?[pt(van),pt(van+l),w.van,W]:[pt(van+l),pt(van),w.van,W])}}
   }
   return t;
 }
@@ -681,6 +682,28 @@ async function vindPunt(q,ref){
 // Dijken en land waar een rechte lijn niet doorheen kan: West-Friesland met de Houtribdijk, en de Afsluitdijk. Grof, alleen voor een waarschuwing.
 const DIJK=[['West-Friesland of de Houtribdijk',[[52.66,5.1],[52.755,5.12],[52.74,5.2],[52.7,5.27],[52.6921,5.2823],[52.6908,5.2954],[52.5277,5.4344],[52.51,5.47]]],['de Afsluitdijk of Friesland',[[52.92,5.02],[52.9308,5.0468],[53.0692,5.3371],[53.072,5.6]]]];
 const kruist=(a,b)=>{const z=(p,q,x)=>(q[0]-p[0])*(x[1]-p[1])-(q[1]-p[1])*(x[0]-p[0]);return DIJK.filter(([,L])=>L.some((c,i)=>{const d=L[i+1];return d&&z(a,b,c)*z(a,b,d)<0&&z(c,d,a)*z(c,d,b)<0})).map(x=>x[0])};
+// Slagen voor op de kaart. Elk stuk: [van, naar, windrichting, halve breedte in km waarbinnen je kruist].
+// De breedte van het vaarwater staat niet in de gegevens: 1 km op IJsselmeer en Markermeer, 200 m op ander ruim water, bij een rechte lijn een achtste van de afstand (0,3 tot 2 km).
+function maakSlagen(L){
+  const a=aanWind(),uit=[],G=[];
+  for(const s of L){const g=G.at(-1),l=g?.at(-1);if(l&&kmTussen(l[1],s[0])<.02&&l[3]===s[3]&&Math.abs((l[2]-s[2]+540)%360-180)<20)g.push(s);else G.push([s])}
+  const zig=(A,B,w,W)=>{
+    const k=Math.cos(A[0]*Math.PI/180)*111.32,D=[(B[1]-A[1])*k,(B[0]-A[0])*111.2],len=Math.hypot(D[0],D[1]);if(len<.15)return;
+    const u=h=>[Math.sin(h*Math.PI/180),Math.cos(h*Math.PI/180)],u1=u(w+a),u2=u(w-a),det=u1[0]*u2[1]-u1[1]*u2[0];if(Math.abs(det)<1e-6)return;
+    const p=(D[0]*u2[1]-D[1]*u2[0])/det,q=(u1[0]*D[1]-u1[1]*D[0])/det;if(p<=0||q<=0)return;
+    const n=Math.min(12,Math.max(1,Math.ceil(p/2*Math.abs(u1[0]*D[1]-u1[1]*D[0])/len/W)));
+    let x=0,y=0;const P=[[+A[0].toFixed(5),+A[1].toFixed(5)]],stap=(v,d)=>{x+=v[0]*d;y+=v[1]*d;P.push([+(A[0]+y/111.2).toFixed(5),+(A[1]+x/k).toFixed(5)])};
+    stap(u1,p/2/n);for(let i=1;i<=n;i++){stap(u2,q/n);stap(u1,i<n?p/n:p/2/n)}
+    uit.push(P);
+  };
+  // In een bochtige vaarweg eerst de rechte stukken zoeken.
+  const deel=(g,i,j)=>{
+    const A=g[i][0],B=g[j][1],W=g[i][3],e={g:[A,B],l:[0,kmTussen(A,B)]};let m=0,mi=-1;for(let x=i;x<j;x++){const d=projectie(e,g[x][1]).km;if(d>m){m=d;mi=x}}
+    if(m>W&&mi>=0){deel(g,i,mi);deel(g,mi+1,j)}else zig(A,B,g[Math.floor((i+j)/2)][2],W);
+  };
+  for(const g of G)deel(g,0,g.length-1);
+  return uit;
+}
 function bereken(punten,wijze,d0,t0){
   punten=punten.map(p=>({...p})); // deze functie draait twee keer: eerst zonder, dan met wind
   // Een rechte lijn begint en eindigt op ruim water, zodat sluizen en havenbruggen in het deel over vaarwegen vallen.
@@ -689,7 +712,7 @@ function bereken(punten,wijze,d0,t0){
     const K=net.E.map((e,j)=>e.v.dp==='MP'?{...projectie(e,p.p),i:j}:null).filter(x=>x&&x.km<=3).sort((a,b)=>a.km-b.km).map(x=>({...x,straf:x.km*15})),b=K[0];if(!b)return p;
     return{...p,p:stukLijn(net.E[b.i],b.s,b.s)[0][1],vast:{...b,straf:0},kand:K,ruimWater:true};
   });
-  let t=t0,km=0;const G=[],lijn=[],meld=[],namen=[],diep={krap:0,onbekend:0,ondiep:0};let vast=false,neer=0;const tijdIn={zeil:0,laveren:0,motor:0,stad:0,stadkm:0,extra:0};
+  let t=t0,km=0;const G=[],lijn=[],meld=[],namen=[],diep={krap:0,onbekend:0,ondiep:0};let vast=false,neer=0;const tijdIn={zeil:0,laveren:0,motor:0,stad:0,stadkm:0,extra:0,lav:[]};
   const wissel=m=>{if(m===neer)return;G.push({t,s:'mast',naam:m?'Mast strijken':'Mast zetten',duur:strijkTijd()});t+=strijkTijd();neer=m};
   const erbij=(p,tt,x)=>{const l=lijn.at(-1);if(l)km+=kmTussen(l,p);lijn.push([+p[0].toFixed(5),+p[1].toFixed(5),+tt.toFixed(1),+km.toFixed(3),x?1:0])};
   for(let i=1;i<punten.length;i++){
@@ -700,7 +723,7 @@ function bereken(punten,wijze,d0,t0){
       else w='recht';
     }
     if(w==='recht'){
-      if(boot.varen!=='motor')wissel(0);const l=kmTussen(A.p,B.p),N=Math.max(1,Math.ceil(l/3)),koers=koersVan(A.p,B.p);let e=t;erbij(A.p,t,1);for(let q=0;q<N;q++){const p=f=>[0,1].map(c=>A.p[c]+(B.p[c]-A.p[c])*f),m=p((q+.5)/N),[v,hoe,om=1]=tempo(koers,windBij(m[0],m[1],e),true,0,neer),d=l/N/v*60;e+=d;tijdIn[hoe]+=d;tijdIn.extra+=l/N*(om-1);erbij(p((q+1)/N),e,1)}
+      if(boot.varen!=='motor')wissel(0);const l=kmTussen(A.p,B.p),N=Math.max(1,Math.ceil(l/3)),koers=koersVan(A.p,B.p);let e=t;erbij(A.p,t,1);for(let q=0;q<N;q++){const p=f=>[0,1].map(c=>A.p[c]+(B.p[c]-A.p[c])*f),m=p((q+.5)/N),ww=windBij(m[0],m[1],e),[v,hoe,om=1]=tempo(koers,ww,true,0,neer),d=l/N/v*60;e+=d;tijdIn[hoe]+=d;tijdIn.extra+=l/N*(om-1);if(hoe==='laveren')tijdIn.lav.push([p(q/N),p((q+1)/N),ww.van,Math.min(2,Math.max(.3,l/8))]);erbij(p((q+1)/N),e,1)}
       for(const x of kruist(A.p,B.p))meld.push(`De rechte lijn van ${A.naam} naar ${B.naam} lijkt ${x} te kruisen. Zet een tussenpunt bij de sluis en vaar dat deel over vaarwegen.`);
       G.push({t,s:'recht',naam:`Rechte lijn naar ${B.naam}`,x:`${n(l)} km (${n(l/1.852)} zeemijl), koers ${Math.round(koers)}°`});t=e;
     }else{
@@ -730,7 +753,8 @@ function bereken(punten,wijze,d0,t0){
   if(km<.05)throw new Error('Vertrek en bestemming liggen op dezelfde plek.');
   if(punten.some(p=>p.ruimWater))meld.push('Rechte lijnen beginnen en eindigen net buiten de haven. Bruggen en sluizen in de haven zelf staan dan niet in het plan als je daar vertrekt of aankomt.');
   wissel(0);
-  return{G,lijn,meld,namen,diep,vast,km,t,tijdIn,stops:punten.map(p=>p.p)};
+  const slagen=maakSlagen(tijdIn.lav);delete tijdIn.lav;
+  return{G,lijn,meld,namen,diep,vast,km,t,tijdIn,slagen,stops:punten.map(p=>p.p)};
 }
 // Wind, neerslag en golven op een aantal punten langs de route, op het moment dat je er bent.
 const punten10=(R,ms)=>{
@@ -839,7 +863,7 @@ function routeKaart(){
   const l=(x0()+x1()-B)/2,t=(y0()+y1()-H)/2,mk=(s,a,o)=>{const e=document.createElementNS(NS,s);for(const k in a)e.setAttribute(k,a[k]);o.append(e);return e},s=document.createElementNS(NS,'svg');
   s.setAttribute('viewBox',`0 0 ${B} ${H}`);s.setAttribute('role','img');s.setAttribute('aria-label','Kaart met de route van '+P.namen.join(' naar '));
   const g=mk('g',{class:'tegels'},s);for(let j=Math.floor(t/256);j<=Math.floor((t+H)/256);j++)for(let i=Math.floor(l/256);i<=Math.floor((l+B)/256);i++)if(j>=0&&j<2**z)mk('image',{x:i*256-l,y:j*256-t,width:256.5,height:256.5,href:`https://tile.openstreetmap.org/${z}/${(i%2**z+2**z)%2**z}/${j}.png`},g);
-  const d='M'+P.lijn.map(p=>(X(p[1],z)-l).toFixed(1)+' '+(Y(p[0],z)-t).toFixed(1)).join('L');mk('path',{d,class:'rand'},s);mk('path',{d,class:'route'},s);
+  const d='M'+P.lijn.map(p=>(X(p[1],z)-l).toFixed(1)+' '+(Y(p[0],z)-t).toFixed(1)).join('L');mk('path',{d,class:'rand'},s);mk('path',{d,class:'route'},s);for(const Z of P.slagen||[])mk('path',{d:'M'+Z.map(p=>(X(p[1],z)-l).toFixed(1)+' '+(Y(p[0],z)-t).toFixed(1)).join('L'),class:'slag'},s);
   for(const q of P.G)if(getal(q.la)&&q.s!=='past'){const k=mk('g',{class:'m-'+q.s},s);mk('circle',{class:'p',cx:X(q.lo,z)-l,cy:Y(q.la,z)-t,r:7},k)}
   P.stops.forEach((p,i)=>{const e=i?P.stops.length-1===i?P.lijn.at(-1):p:P.lijn[0],x=X(e[1],z)-l,y=Y(e[0],z)-t;mk('circle',{class:'eind',cx:x,cy:y,r:12},s);mk('text',{x,y:y+5},s).textContent=i?P.stops.length-1===i?'B':i:'A'});
   return s;
@@ -865,7 +889,7 @@ function toonPlan(){
   for(const m of P.meld)let_.push([m]);if(P.wfout)let_.push([P.wfout]);
   if(let_.length){const u=mk('ul','');for(const[t,f]of let_)mk('li',t,u,f===2?'tip':f?'fout':'')}
   (P.ander||[]).forEach((a,i)=>{if(!a.length||P.zoek[i]!==inv.s[i]?.q)return;const d=mk('div','',v,'anders');anders(d,a,p=>{$('stop'+i).value=p.vol;maakPlan()});d.firstChild.textContent=`Andere plaats dan ${P.namen[i]}?`});
-  const k=mk('div','',v,'routekaart');k.append(routeKaart());const o=mk('p','Kaart © ',v,'bron'),oa=mk('a','OpenStreetMap-bijdragers',o);oa.href='https://www.openstreetmap.org/copyright';
+  const k=mk('div','',v,'routekaart');k.append(routeKaart());const o=mk('p','Kaart © ',v,'bron'),oa=mk('a','OpenStreetMap-bijdragers',o);oa.href='https://www.openstreetmap.org/copyright';if(P.slagen?.length)mk('p','Rode lijn: je slagen bij het laveren. Schematisch: de app kent de breedte van het vaarwater niet en houdt geen rekening met oevers, ondieptes of betonning.',v,'bron');
   const T=[...P.G.filter(g=>g.s!=='past').map(g=>({...g})),...P.W.filter(w=>getal(w.ms)).map(w=>({t:w.t,s:'wind',w,k:[G.filter(x=>Math.round(w.ms*10)/10>=x).length,Math.round(w.van/45)%8,getal(w.koers)?zeilhoek(w.koers,w.van,aanWind(P.boot)):'',w.mm>=.1].join()})).filter((x,i,a)=>!i||x.k!==a[i-1].k)].sort((a,b)=>a.t-b.t),L=mk('ol','',v,'reis');let dagNu=0;
   const regel=(t,teken,naam,klein,kl)=>{const i=mk('li','',L,kl);mk('span',tijd(t),i);mk('i',teken,i).setAttribute('aria-hidden','true');const d=mk('div','',i);mk('strong',naam,d);if(klein)mk('small',klein,d);return d};
   regel(P.t0,'A','Vertrek '+P.namen[0],'','m-vast');
