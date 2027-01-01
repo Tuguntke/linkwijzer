@@ -77,7 +77,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 #plan{margin:0 0 32px}#plan[hidden],#planuit[hidden],#via[hidden]{display:none}#plan h2{margin:0 0 8px}#plan h3{font-size:20px;line-height:1.25;margin:24px 0 8px;overflow-wrap:anywhere}#planuit{scroll-margin-top:8px}
 .stop{display:flex;gap:8px;align-items:end;margin-bottom:12px}.stop label{font-size:14px;flex:3}.stop label+label{flex:2}.stop input,.stop select{display:block;width:100%;height:44px;margin-top:4px;padding:0 10px;font:inherit;font-size:16px;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}.weg{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--ink);font:inherit;cursor:pointer}
 .knop{display:block;width:100%;height:48px;margin:0 0 16px;border:1px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.vol{margin:16px 0 0;background:var(--ink);color:var(--bg)}.knop:disabled{opacity:.5}.knop:focus-visible,.weg:focus-visible,.stop input:focus-visible,.stop select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-#planform .velden{align-items:end}#snelkm{display:block;min-height:20px}#planform .velden label:has(#snelkm){align-self:start}#planform .velden{align-items:start}#planform .velden label:first-child{grid-column:1/-1}#planmelding{min-height:24px;font-weight:700}#planuit ul{padding-left:20px;margin:8px 0 16px}#planuit .fout,#planmelding.fout{color:var(--hot);font-weight:700}
+#planform .velden{align-items:end}#snelkm{display:block;min-height:20px}#planform .velden label:has(#snelkm){align-self:start}#planform .velden{align-items:start}#planform .velden label:first-child,#planform .velden label:has(#varen,#strijk){grid-column:1/-1}.velden label[hidden]{display:none}#planmelding{min-height:24px;font-weight:700}#planuit ul{padding-left:20px;margin:8px 0 16px}#planuit .fout,#planmelding.fout{color:var(--hot);font-weight:700}
 .routekaart svg{display:block;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--sea)}.rand,.route{fill:none;stroke-linejoin:round;stroke-linecap:round}.rand{stroke:#fff;stroke-width:8}.route{stroke:#1565d8;stroke-width:4.5}.routekaart .p{fill:var(--k);stroke:#fff;stroke-width:2}.eind{fill:#0c2233;stroke:#fff;stroke-width:2.5}.routekaart text{font-size:14px;font-weight:800;text-anchor:middle;fill:#fff}
 @media(prefers-color-scheme:dark){.tegels{filter:invert(1) hue-rotate(180deg) brightness(.95)}}
 .reis{list-style:none;margin:16px 0;padding:0}.reis li{display:grid;grid-template-columns:46px 32px minmax(0,1fr);gap:0 10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.reis li>span{font-variant-numeric:tabular-nums}.reis i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font-style:normal;font-weight:800}.reis strong{display:block;line-height:1.3;overflow-wrap:anywhere}.reis small{display:block;font-size:14px;line-height:1.35}.reis a{display:inline-flex;align-items:center;min-height:44px;color:inherit}.reis .dag{display:block;font-weight:700;padding-top:16px}.m-wind{--k:#1565a8}.m-wind strong{font-weight:400}
@@ -109,7 +109,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <section id="lawine" hidden></section>
 <section id="plan" hidden><h2>Vaarplan</h2>
 <form id="planform" novalidate><div id="stops"></div><datalist id="havens"></datalist><button type="button" class="knop" id="via">Tussenpunt toevoegen</button>
-<div class="velden"><label>Vertrek<input id="vertrek" type="datetime-local"></label><label>Kruissnelheid (knopen)<input id="snel" type="number" inputmode="decimal" min="0" max="40" step="0.1" placeholder="bijv. 5"><span id="snelkm"></span></label><label>Diepgang (m)<input id="diep" type="number" inputmode="decimal" min="0" max="6" step="0.05" placeholder="bijv. 1,2"></label><label>Hoogte boven water, met mast (m)<input id="mast" type="number" inputmode="decimal" min="0" max="60" step="0.1" placeholder="bijv. 12,5"></label><label>Marge onder bruggen (m)<input id="marge-m" type="number" inputmode="decimal" min="0" max="3" step="0.1"></label></div>
+<div class="velden"><label>Vertrek<input id="vertrek" type="datetime-local"></label><label>Varen<select id="varen"><option value="zeil">Zoveel mogelijk zeilen</option><option value="snel">Motor als dat sneller is</option><option value="motor">Alleen motor</option></select></label><label>Snelheid op de motor (knopen)<input id="snel" type="number" inputmode="decimal" min="0" max="40" step="0.1" placeholder="bijv. 5"><span id="snelkm"></span></label><label id="zeilvak">Zeilsnelheid bij halve wind, 4 Bft (knopen)<input id="zeil" type="number" inputmode="decimal" min="0" max="40" step="0.1" placeholder="zelfde als motor"></label><label>Diepgang (m)<input id="diep" type="number" inputmode="decimal" min="0" max="6" step="0.05" placeholder="bijv. 1,2"></label><label>Hoogte boven water, met mast (m)<input id="mast" type="number" inputmode="decimal" min="0" max="60" step="0.1" placeholder="bijv. 12,5"></label><label>Marge onder bruggen (m)<input id="marge-m" type="number" inputmode="decimal" min="0" max="3" step="0.1"></label><label>Mast strijken<select id="strijk"><option value="">Niet</option><option value="1">Als dat sneller is</option></select></label><label class="strijk">Hoogte met gestreken mast (m)<input id="laag" type="number" inputmode="decimal" min="0" max="20" step="0.1" placeholder="bijv. 2,8"></label><label class="strijk">Strijken en zetten samen (min)<input id="min" type="number" inputmode="numeric" min="0" max="600" step="5" placeholder="60"></label></div>
 <button class="knop vol" id="planknop">Maak vaarplan</button></form><p id="planmelding" role="status"></p><div id="planuit" hidden></div></section>
 <section id="vaar" hidden><h2>Bruggen en sluizen</h2>
 <div class="velden"><label>Datum<input id="datum" type="date"></label><label>Toon<select id="soort"><option value="alles">Alles</option><option value="open">Beweegbaar en sluizen</option><option value="laag">Te laag of moet open</option></select></label></div>
@@ -135,9 +135,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:12px 0}dt{fon
 <p>m/s × 3,6<br>knopen × 1,852<br>mph × 1,609</p>
 <p>Beaufort geldt voor de gemiddelde wind over 10 minuten. Windstoten liggen hoger.</p>
 
-<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.9.1</p>
+<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>, als reserve <a href="https://www.met.no/">MET Norway</a>. Golven: indicatie uit een zeemodel van Open-Meteo, niet geschikt voor navigatie. Lawinegevaar: officiële diensten via avalanche.report, gebieden van EAWS. Bruggen en sluizen: Rijkswaterstaat, Vaarweginformatie (CC0). Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>; plaatsen zoeken: <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0). Je locatie gaat, afgerond op ongeveer 1 km, naar deze diensten; je precieze plek blijft op dit toestel. OpenStreetMap ziet welk kaartgebied wordt opgehaald: hoe verder je inzoomt, hoe preciezer. Voor een vaarplan gaan ook ongeveer 10 afgeronde punten langs je route naar Open-Meteo (of MET Norway), en onbekende plaatsnamen die je invult naar Open-Meteo; de route zelf wordt op dit toestel berekend. De app zelf heeft geen server. Versie 1.10.0</p>
 </main><script>'use strict';
-const APP_VERSION='1.9.1';
+const APP_VERSION='1.10.0';
 const R=['noorden','noordnoordoosten','noordoosten','oostnoordoosten','oosten','oostzuidoosten','zuidoosten','zuidzuidoosten','zuiden','zuidzuidwesten','zuidwesten','westzuidwesten','westen','westnoordwesten','noordwesten','noordnoordwesten'];
 const G=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7],L=['N','NO','O','ZO','Z','ZW','W','NW'];
 const WIND=['Windstil','Zwakke wind','Zwakke wind','Matige wind','Matige wind','Vrij krachtige wind','Krachtige wind','Harde wind','Stormachtige wind','Storm','Zware storm','Zeer zware storm','Orkaan'];
@@ -449,12 +449,12 @@ function bediening(o,d){
   return{tekst,lijst,n:r.n,feest:r.feest};
 }
 const m2=x=>x.toFixed(2).replace('.',',')+' m';
-function oordeel(o){
+function oordeel(o,h=mast){
   if(o.kolk||o.sluis)return['sluis','S','Sluis'];
   const op=(o.op||[]).filter(e=>getal(e.h)),top=op.length?Math.max(...op.map(e=>e.h)):null,zeker=o.mhw==='CANAL'&&['KP','MP','SP','PP','BP'].includes(o.peil)&&top!==null;
   const hoog=top===null?'hoogte onbekend':(o.kan?'dicht ':'')+m2(top);
-  if(!mast)return o.kan?['open','↕','Beweegbaar, '+hoog]:['vast','–','Vast, '+hoog];
-  const nodig=mast+marge;
+  if(!h)return o.kan?['open','↕','Beweegbaar, '+hoog]:['vast','–','Vast, '+hoog];
+  const nodig=h+marge;
   if(!zeker)return['twijfel','?',(o.kan?'Beweegbaar, ':'Vast, ')+hoog+', controleer zelf'];
   if(top>=nodig)return['ok','✓','Past eronder, '+hoog];
   if(!o.kan)return['laag','✕','Te laag voor je mast, '+hoog];
@@ -532,13 +532,52 @@ function projectie(e,p){
   }
   return b;
 }
+// Ruim water (meren, IJsselmeer, Wadden): daar kun je laveren. Afgeleid uit peil en naam, want breedtes staan niet in de bron.
+const RUIM=/meer|\bmar\b|mar$|fluessen|morra|oorden|brekken|wielen|poel|wijde\b|leien|kuilart|kreil|galle|vaarweg|kustroute|toeloop|balg|slenk|noordzee|\bwad\b/i,SMAL=/haven|kanaal|vaart|feart|sluis|gracht|sloot|vecht|zwarte ?water|wijmerts/i;
+// Bebouwde kom: rond plaatsen vanaf 1000 inwoners, straal geschat uit het inwonertal. Niet op ruim water en niet waar officieel meer dan 9 km/u mag.
+function maakStad(){
+  if(!net||net.stad||!plaatsen)return;
+  const S=plaatsen.filter(p=>p.land==='NL'&&p.pop>=1000&&binnen([p.la,p.lo])).map(p=>[p.la,p.lo,Math.min(2.5,Math.sqrt(p.pop/4000/Math.PI))]);
+  for(const e of net.E)e.st=e.k.map((_,i)=>{if(e.ruim||e.v.vmax>9)return 0;const a=e.g[i],b=e.g[i+1];let m=0;for(const f of[.1,.3,.5,.7,.9])if(S.some(p=>{const q=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];return Math.abs(q[0]-p[0])<.03&&kmTussen(q,p)<p[2]}))m+=.2;return m});
+  net.stad=true;
+}
+// Snelheid onder zeil als deel van de opgegeven zeilsnelheid (halve wind, 4 Bft). Vuistregels voor een gewoon kajuitjacht, geen gegevens van jouw boot.
+const tussen=(T,x)=>{let i=1;while(i<T.length-1&&T[i][0]<x)i++;const[a,b]=T[i-1],[c,d]=T[i];return b+(d-b)*Math.max(0,Math.min(1,(x-a)/(c-a)))};
+const HOEK=[[45,.8],[60,.92],[90,1],[120,1.05],[150,.95],[180,.85]],KRACHT=[[0,0],[4,.35],[7,.65],[10,.85],[13,1],[20,1.08],[27,1.05],[33,.8]];
+function zeilDeel(hoek,knp){
+  // Hoger dan 45 graden aan de wind gaat niet: dan laveren, een langere weg met 5% verlies bij overstag gaan.
+  const op=hoek<45?.8*Math.SQRT1_2/Math.cos(hoek*Math.PI/180)*.95:tussen(HOEK,hoek);
+  return op*tussen(KRACHT,knp)*(hoek<70&&knp>20?.85:1);
+}
+let wind0=null,teller=null; // wind0: windreeksen langs de route; teller: waar de tijd in gaat zitten
+function windBij(la,lo,t){
+  if(!wind0)return null;let b=null,m=1/0;for(const p of wind0.p){const d=(p.la-la)**2+((p.lo-lo)*.6)**2;if(d<m){m=d;b=p}}
+  const u=b.r[Math.floor((wind0.ep+t*60-b.at)/3600)];return u&&getal(u.ms)?u:null;
+}
+// km/u op een koers, met hoe je vaart.
+function tempo(koers,w,ruim,vmax,neer){
+  const motor=boot.snel*1.852,grens=vmax||1/0;if(!w)return[Math.min(motor,grens),'motor'];
+  const h=Math.abs((w.van-koers+540)%360-180),k=w.ms*1.94384,m=motor*(ruim&&h<60?k>=28?.65:k>=22?.8:k>=17?.9:1:1);
+  if(boot.varen!=='motor'&&!neer&&k<34&&(ruim||h>=60)){const z=(+boot.zeil||+boot.snel)*1.852*zeilDeel(h,k);if(z>=(boot.varen==='snel'?m:.5*motor))return[Math.min(z,grens),h<45?'laveren':'zeil']}
+  return[Math.min(m,grens),'motor'];
+}
+const STAD=6; // km/u in de bebouwde kom
+function reis(e,a,b,t,neer){
+  const heen=b>=a,N=e.k.length;
+  for(let x=0;x<N;x++){
+    const i=heen?x:N-1-x,l=Math.min(Math.max(a,b),e.l[i+1])-Math.max(Math.min(a,b),e.l[i]);if(l<=0)continue;
+    const g=e.g[i],f=e.st?.[i]||0,[v,hoe]=tempo(heen?e.k[i]:(e.k[i]+180)%360,windBij(g[0],g[1],t),e.ruim,e.v.vmax,neer),vs=Math.min(boot.snel*1.852,e.v.vmax||1/0,STAD),ts=l*f/vs*60,tv=l*(1-f)/v*60;
+    t+=ts+tv;if(teller){teller.stad+=ts;teller.stadkm+=l*f;teller[hoe]+=tv}
+  }
+  return t;
+}
 function maakNet(){
   if(!V?.net)return null;if(net?.van===V)return net;
   const buren=V.net.knopen.map(()=>[]),op=new Map();
   const E=V.net.vakken.map((v,i)=>{
     const g=[],l=[0];for(let j=0;j<v.g.length;j+=2)g.push([v.g[j+1]/1e5,v.g[j]/1e5]);
     for(let j=1;j<g.length;j++)l.push(l[j-1]+kmTussen(g[j-1],g[j]));
-    const e={v,g,l,km:l.at(-1),o:[]};buren[v.a].push([v.b,i]);buren[v.b].push([v.a,i]);op.set(v.id,e);return e;
+    const e={v,g,l,km:l.at(-1),o:[],nr:i,ruim:(v.dp==='MP'||RUIM.test(v.naam||''))&&!SMAL.test(v.naam||''),k:g.slice(1).map((p,j)=>koersVan(g[j],p))};buren[v.a].push([v.b,i]);buren[v.b].push([v.a,i]);op.set(v.id,e);return e;
   });
   for(const o of[...V.bruggen,...V.sluizen.map(s=>({...s,sluis:true}))])for(const id of o.vak||[]){const e=op.get(id);if(e)e.o.push({o,s:projectie(e,[o.y,o.x]).s})}
   for(const e of E)e.o.sort((a,b)=>a.s-b.s);
@@ -562,15 +601,15 @@ function venster(o,t,d0){
   }
   return null;
 }
-function passage(o,t,d0){
-  const k=oordeel(o)[0],nodig=mast+marge;
+function passage(o,t,d0,neer){
+  const hoog=neer?+boot.laag:mast,k=oordeel(o,hoog)[0],nodig=hoog+marge,laag=neer?'te laag, ook met gestreken mast':'te laag voor je mast';
   if(k==='ok')return{t,past:true};
-  if(k==='laag')return{t,blok:'te laag voor je mast'};
+  if(k==='laag')return{t,blok:laag};
   if(k==='twijfel'){
     // Peil staat niet vast: alleen een ruim verschil telt als zeker.
     const h=(o.op||[]).map(e=>e.h).filter(getal),top=h.length?Math.max(...h):null;
     if(top!==null&&top-1.5>=nodig)return{t,past:true};
-    if(!o.kan)return top!==null&&top+(o.mhw==='RIVER'?5:1.5)<nodig?{t,blok:'te laag voor je mast'}:{t,twijfel:true,straf:15};
+    if(!o.kan)return top!==null&&top+(o.mhw==='RIVER'?5:1.5)<nodig?{t,blok:laag}:{t,twijfel:true,straf:15};
   }
   if(staatOpen(o))return{t,tekst:'staat meestal open'};
   const w=venster(o,t,d0);if(!w)return{t,blok:'wordt de komende dagen niet bediend'};
@@ -585,38 +624,44 @@ function diepte(v){
   return d===null&&!getal(v.md)?'onbekend':'ok';
 }
 // Vaart een stuk van een vak. los = ook door wat niet kan (om uit te leggen waar het vastloopt).
-function vaarStuk(e,s0,s1,t,d0,los,log){
-  const heen=s1>=s0,diep=diepte(e.v),v=Math.min(boot.snel*1.852,e.v.vmax||1/0)/60;let s=s0,straf=0;
+function vaarStuk(e,s0,s1,t,d0,los,neer,log){
+  const heen=s1>=s0,diep=diepte(e.v);let s=s0,straf=0;
   if(diep==='ondiep'){if(!los)return null;straf+=600}
   if(diep==='krap')straf+=5;
   const O=e.o.filter(q=>q.s>=Math.min(s0,s1)&&q.s<=Math.max(s0,s1));if(!heen)O.reverse();
   for(const q of O){
-    t+=Math.abs(q.s-s)/v;s=q.s;
-    const r=passage(q.o,t,d0);if(r.blok){if(!los)return null;straf+=600}
+    t=reis(e,s,q.s,t,neer);s=q.s;
+    const r=passage(q.o,t,d0,neer);if(r.blok){if(!los)return null;straf+=600}
     if(log)log(q.o,t,r,s);t=r.t;straf+=r.straf||0;
   }
-  return{t:t+Math.abs(s1-s)/v,straf};
+  return{t:reis(e,s,s1,t,neer),straf};
 }
 // Vroegste aankomst (Dijkstra), met een kleine straf voor onzekere punten.
-function zoekRoute(A,B,t0,d0,los){
-  const{E,buren}=net,N=buren.length,C=Array(N).fill(1/0),T=Array(N),vorig=Array(N),klaar=Array(N).fill(false),open=new Set(),doel=new Map();let best={c:1/0};
+// Elke plek telt dubbel: met staande (0) en met gestreken mast (1). Wisselen kost de helft van de opgegeven tijd.
+const strijkTijd=()=>(getal(boot.min)?boot.min:60)/2;
+function zoekRoute(A,B,t0,d0,los,m0){ // eindigen met gestreken mast kost ook het zetten
+  const{E,buren}=net,N=buren.length*2,C=Array(N).fill(1/0),T=Array(N),vorig=Array(N),klaar=Array(N).fill(false),open=new Set(),doel=new Map(),mag=boot.strijk&&+boot.laag>0,half=strijkTijd();let best={c:1/0};
   const zet=(k,r,c,p)=>{if(r&&c+r.straf+r.t<C[k]){C[k]=c+r.straf+r.t;T[k]=r.t;vorig[k]=p;open.add(k)}};
   const eind=(r,c,x)=>{if(r&&c+r.t+r.straf<best.c)best={c:c+r.t+r.straf,...x}};
   for(const b of B){const e=E[b.i];for(const[k,van]of[[e.v.a,0],[e.v.b,e.km]]){if(!doel.has(k))doel.set(k,[]);doel.get(k).push({b,van})}}
-  for(const a of A){
-    const e=E[a.i];
-    for(const[k,tot]of[[e.v.a,0],[e.v.b,e.km]])zet(k,vaarStuk(e,a.s,tot,t0,d0,los),a.straf,{i:a.i,van:a.s,tot,A:a});
-    for(const b of B)if(b.i===a.i)eind(vaarStuk(e,a.s,b.s,t0,d0,los),a.straf+b.straf,{pad:[{i:a.i,van:a.s,tot:b.s}],A:a,B:b});
+  for(const m of mag?[m0,1-m0]:[m0]){
+    const t=t0+(m===m0?0:half);
+    for(const a of A){
+      const e=E[a.i];
+      for(const[k,tot]of[[e.v.a,0],[e.v.b,e.km]])zet(k*2+m,vaarStuk(e,a.s,tot,t,d0,los,m),a.straf,{i:a.i,van:a.s,tot,m,A:a});
+      for(const b of B)if(b.i===a.i)eind(vaarStuk(e,a.s,b.s,t,d0,los,m),a.straf+b.straf+m*half,{pad:[{i:a.i,van:a.s,tot:b.s,m}],A:a,B:b});
+    }
   }
   while(open.size){
     let x=-1;for(const k of open)if(x<0||C[k]<C[x])x=k;
-    if(C[x]>=best.c)break;open.delete(x);klaar[x]=true;const straf=C[x]-T[x];
-    for(const{b,van}of doel.get(x)||[])eind(vaarStuk(E[b.i],van,b.s,T[x],d0,los),straf+b.straf,{k:x,eind:{i:b.i,van,tot:b.s},B:b});
-    for(const[y,i]of buren[x])if(!klaar[y]){const e=E[i],vooruit=e.v.a===x,van=vooruit?0:e.km,tot=vooruit?e.km:0;zet(y,vaarStuk(e,van,tot,T[x],d0,los),straf,{i,van,tot,k:x})}
+    if(C[x]>=best.c)break;open.delete(x);klaar[x]=true;const straf=C[x]-T[x],kn=x>>1,m=x&1;
+    for(const{b,van}of doel.get(kn)||[])eind(vaarStuk(E[b.i],van,b.s,T[x],d0,los,m),straf+b.straf+m*half,{k:x,eind:{i:b.i,van,tot:b.s,m},B:b});
+    if(mag&&!klaar[x^1])zet(x^1,{t:T[x]+half,straf:2},straf,{wissel:1,k:x});
+    for(const[y,i]of buren[kn])if(!klaar[y*2+m]){const e=E[i],vooruit=e.v.a===kn,van=vooruit?0:e.km,tot=vooruit?e.km:0;zet(y*2+m,vaarStuk(e,van,tot,T[x],d0,los,m),straf,{i,van,tot,m,k:x})}
   }
   if(best.c===1/0)return null;if(best.pad)return best;
   const pad=[best.eind];let k=best.k;while(k!==undefined){pad.unshift(vorig[k]);k=vorig[k].k}
-  return{pad,A:pad[0].A,B:best.B};
+  return{pad:pad.filter(q=>!q.wissel),A:pad.find(q=>q.A).A,B:best.B};
 }
 const stukLijn=(e,s0,s1)=>{const punt=s=>{let i=1;while(i<e.l.length-1&&e.l[i]<s)i++;const q=(e.l[i]-e.l[i-1])||1,f=(s-e.l[i-1])/q,a=e.g[i-1],b=e.g[i];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]},lo=Math.min(s0,s1),hi=Math.max(s0,s1),r=[[lo,punt(lo)],...e.g.map((g,i)=>[e.l[i],g]).filter(([s])=>s>lo&&s<hi),[hi,punt(hi)]];return s1<s0?r.reverse():r};
 async function vindPunt(q,ref){
@@ -633,13 +678,15 @@ async function vindPunt(q,ref){
 const DIJK=[['West-Friesland of de Houtribdijk',[[52.66,5.1],[52.755,5.12],[52.74,5.2],[52.7,5.27],[52.6921,5.2823],[52.6908,5.2954],[52.5277,5.4344],[52.51,5.47]]],['de Afsluitdijk of Friesland',[[52.92,5.02],[52.9308,5.0468],[53.0692,5.3371],[53.072,5.6]]]];
 const kruist=(a,b)=>{const z=(p,q,x)=>(q[0]-p[0])*(x[1]-p[1])-(q[1]-p[1])*(x[0]-p[0]);return DIJK.filter(([,L])=>L.some((c,i)=>{const d=L[i+1];return d&&z(a,b,c)*z(a,b,d)<0&&z(c,d,a)*z(c,d,b)<0})).map(x=>x[0])};
 function bereken(punten,wijze,d0,t0){
+  punten=punten.map(p=>({...p})); // deze functie draait twee keer: eerst zonder, dan met wind
   // Een rechte lijn begint en eindigt op ruim water, zodat sluizen en havenbruggen in het deel over vaarwegen vallen.
   punten=punten.map((p,i)=>{
     const recht=j=>wijze[j]==='recht';if(!(i&&recht(i)||recht(i+1))||!binnen(p.p)||!maakNet())return p;
     const K=net.E.map((e,j)=>e.v.dp==='MP'?{...projectie(e,p.p),i:j}:null).filter(x=>x&&x.km<=3).sort((a,b)=>a.km-b.km).map(x=>({...x,straf:x.km*15})),b=K[0];if(!b)return p;
     return{...p,p:stukLijn(net.E[b.i],b.s,b.s)[0][1],vast:{...b,straf:0},kand:K,ruimWater:true};
   });
-  let t=t0,km=0;const G=[],lijn=[],meld=[],namen=[],diep={krap:0,onbekend:0,ondiep:0};let vast=false;
+  let t=t0,km=0;const G=[],lijn=[],meld=[],namen=[],diep={krap:0,onbekend:0,ondiep:0};let vast=false,neer=0;const tijdIn={zeil:0,laveren:0,motor:0,stad:0,stadkm:0};
+  const wissel=m=>{if(m===neer)return;G.push({t,s:'mast',naam:m?'Mast strijken':'Mast zetten',duur:strijkTijd()});t+=strijkTijd();neer=m};
   const erbij=(p,tt,x)=>{const l=lijn.at(-1);if(l)km+=kmTussen(l,p);lijn.push([+p[0].toFixed(5),+p[1].toFixed(5),+tt.toFixed(1),+km.toFixed(3),x?1:0])};
   for(let i=1;i<punten.length;i++){
     const A=punten[i-1],B=punten[i];let w=wijze[i];const water=(X,r)=>binnen(X.p)&&maakNet()?X===B&&X.kand?X.kand:X.vast?[X.vast]:aanWater(X.p,r??(X.ruim?2:0)):null,bij=x=>x&&x[0].km<=2.5;let a=water(A),b=water(B);
@@ -649,23 +696,25 @@ function bereken(punten,wijze,d0,t0){
       else w='recht';
     }
     if(w==='recht'){
-      const l=kmTussen(A.p,B.p),e=t+l/(boot.snel*1.852)*60;erbij(A.p,t,1);erbij(B.p,e,1);
+      if(boot.varen!=='motor')wissel(0);const l=kmTussen(A.p,B.p),N=Math.max(1,Math.ceil(l/3)),koers=koersVan(A.p,B.p);let e=t;erbij(A.p,t,1);for(let q=0;q<N;q++){const p=f=>[0,1].map(c=>A.p[c]+(B.p[c]-A.p[c])*f),m=p((q+.5)/N),[v,hoe]=tempo(koers,windBij(m[0],m[1],e),true,0,neer),d=l/N/v*60;e+=d;tijdIn[hoe]+=d;erbij(p((q+1)/N),e,1)}
       for(const x of kruist(A.p,B.p))meld.push(`De rechte lijn van ${A.naam} naar ${B.naam} lijkt ${x} te kruisen. Zet een tussenpunt bij de sluis en vaar dat deel over vaarwegen.`);
-      G.push({t,s:'recht',naam:`Rechte lijn naar ${B.naam}`,x:`${n(l)} km (${n(l/1.852)} zeemijl), koers ${Math.round(koersVan(A.p,B.p))}°`});t=e;
+      G.push({t,s:'recht',naam:`Rechte lijn naar ${B.naam}`,x:`${n(l)} km (${n(l/1.852)} zeemijl), koers ${Math.round(koers)}°`});t=e;
     }else{
       if(!bij(a)||!bij(b))throw new Error(`${(bij(a)?B:A).naam} ligt niet aan een vaarweg in het gebied van de app. Kies bij Route voor Recht, of een andere plaats.`);
       // Lukt het niet vanaf het dichtstbijzijnde water, dan ook de vaarwegen binnen 1 km proberen. Anders laten zien waar het vastloopt.
-      let z=zoekRoute(a,b,t,d0,false);
-      if(!z){z=zoekRoute(water(A,Math.max(1,A.ruim?2:0)),water(B,Math.max(1,B.ruim?2:0)),t,d0,false)}
-      if(!z){z=zoekRoute(a,b,t,d0,true);vast=true}
+      let z=zoekRoute(a,b,t,d0,false,neer);
+      if(!z){z=zoekRoute(water(A,Math.max(1,A.ruim?2:0)),water(B,Math.max(1,B.ruim?2:0)),t,d0,false,neer)}
+      if(!z){z=zoekRoute(a,b,t,d0,true,neer);vast=true}
       if(!z)throw new Error(`Er is geen verbinding over vaarwegen tussen ${A.naam} en ${B.naam}.`);
       const pad=z.pad;B.vast={...z.B,straf:0};if(B.kand)B.p=stukLijn(net.E[z.B.i],z.B.s,z.B.s)[0][1]; // een volgend deel begint waar dit eindigt
       for(const[x,y]of[[z.A,A],[z.B,B]])if(x.km>.3&&!meld.some(m=>m.startsWith(y.naam+':')))meld.push(`${y.naam}: gerekend met ${net.E[x.i].v.naam}, ${n(x.km)} km van ${y.ruim?'het centrum':'dit punt'}.`);
       for(const q of pad){
+        wissel(q.m);
         const e=net.E[q.i],dp=diepte(e.v),l=Math.abs(q.tot-q.van),stop=[];if(l<1e-6&&!e.o.some(o=>o.s===q.van))continue;
         if(namen.at(-1)!==e.v.naam)namen.push(e.v.naam);if(dp!=='ok')diep[dp]+=l;
         if(dp==='ondiep'&&!G.some(g=>g.s==='ondiep'&&g.naam===e.v.naam))G.push({t,s:'ondiep',naam:e.v.naam,x:`te ondiep: ${getal(e.v.md)?'toegestane diepgang '+m2(e.v.md):'diepte '+m2(e.v.d)}`});
-        const r=vaarStuk(e,q.van,q.tot,t,d0,true,(o,tt,x,s)=>{stop.push([s,tt,x.t]);G.push({t:tt,s:x.past?'past':x.blok?'laag':x.twijfel?'twijfel':o.sluis?'sluis':'open',id:o.id,naam:o.naam||(o.sluis?'Sluis':'Brug'),la:o.y,lo:o.x,wacht:x.wacht,duur:x.duur,a:x.a,onbekend:x.onbekend,blok:x.blok,vrij:x.tekst,tel:o.tel,meld:V.tijden[o.tijd]?.aanmelden})});
+        teller=tijdIn;const r=vaarStuk(e,q.van,q.tot,t,d0,true,neer,(o,tt,x,s)=>{stop.push([s,tt,x.t]);G.push({t:tt,s:x.past?'past':x.blok?'laag':x.twijfel?'twijfel':o.sluis?'sluis':'open',id:o.id,naam:o.naam||(o.sluis?'Sluis':'Brug'),la:o.y,lo:o.x,wacht:x.wacht,duur:x.duur,a:x.a,onbekend:x.onbekend,blok:x.blok,vrij:x.tekst,tel:o.tel,meld:V.tijden[o.tijd]?.aanmelden})});
+        teller=null;
         // Tijd langs de lijn: gelijkmatig tussen de stops.
         const S=[[q.van,t,t],...stop,[q.tot,r.t,r.t]];
         for(const[s,p]of stukLijn(e,q.van,q.tot)){let j=1;while(j<S.length-1&&Math.abs(S[j][0]-q.van)<Math.abs(s-q.van))j++;const x=S[j-1],y=S[j],f=Math.abs(y[0]-x[0]);erbij(p,x[2]+(f?Math.abs(s-x[0])/f:1)*(y[1]-x[2]),e.v.dp==='MP')}
@@ -676,29 +725,45 @@ function bereken(punten,wijze,d0,t0){
   }
   if(km<.05)throw new Error('Vertrek en bestemming liggen op dezelfde plek.');
   if(punten.some(p=>p.ruimWater))meld.push('Rechte lijnen beginnen en eindigen net buiten de haven. Bruggen en sluizen in de haven zelf staan dan niet in het plan als je daar vertrekt of aankomt.');
-  return{G,lijn,meld,namen,diep,vast,km,t,stops:punten.map(p=>p.p)};
+  wissel(0);
+  return{G,lijn,meld,namen,diep,vast,km,t,tijdIn,stops:punten.map(p=>p.p)};
 }
 // Wind, neerslag en golven op een aantal punten langs de route, op het moment dat je er bent.
-async function routeWeer(R,ms){
+const punten10=(R,ms)=>{
   const aantal=Math.max(2,Math.min(10,Math.ceil(R.km/5)+1)),W=[];
   for(let i=0;i<aantal;i++){const s=R.km*i/(aantal-1),j=Math.max(1,R.lijn.findIndex(x=>x[3]>=s-1e-3)),p=R.lijn[j-1],q=R.lijn[j]||p,f=q[3]>p[3]?(s-p[3])/(q[3]-p[3]):1,m=k=>p[k]+(q[k]-p[k])*f;W.push({la:m(0),lo:m(1),t:m(2),open:q[4],at:Math.round(ms(m(2))/1000)})}
   W.forEach((w,i)=>{const z=W[i+1]||w,y=W[i+1]?w:W[i-1];w.koers=kmTussen([y.la,y.lo],[z.la,z.lo])>.05?Math.round(koersVan([y.la,y.lo],[z.la,z.lo])):null});
-  if(W[0].at*1000>Date.now()+15*864e5)return{W,fout:'De vertrekdatum ligt te ver vooruit voor een weersverwachting.'};
-  const la=W.map(w=>w.la.toFixed(2)).join(),lo=W.map(w=>w.lo.toFixed(2)).join(),iso=s=>new Date(s*1000).toISOString().slice(0,10),eind=Math.min(W.at(-1).at+7200,Date.now()/1000+15*86400),dag=`&start_date=${iso(W[0].at-3600)}&end_date=${iso(eind)}&timeformat=unixtime`;
-  let fout='';
-  const rij=j=>Array.isArray(j)?j:[j];
+  return W;
+};
+// Haalt voor die punten hele reeksen per uur op, ruim voorbij de aankomst: met wind kan de tocht langer duren.
+async function haalReeksen(R,ms){
+  const W=punten10(R,ms),begin=W[0].at;
+  if(begin*1000>Date.now()+15*864e5)return{p:[],fout:'De vertrekdatum ligt te ver vooruit voor een weersverwachting. Gerekend zonder wind.'};
+  const la=W.map(w=>w.la.toFixed(2)).join(),lo=W.map(w=>w.lo.toFixed(2)).join(),iso=s=>new Date(s*1000).toISOString().slice(0,10),eind=Math.min(begin+Math.max(129600,(W.at(-1).at-begin)*2.5),Date.now()/1000+15*86400),dag=`&start_date=${iso(begin-3600)}&end_date=${iso(eind)}&timeformat=unixtime`,rij=j=>Array.isArray(j)?j:[j];
+  let p=[],fout='';
   try{
     const J=rij(await haal(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,temperature_2m,weather_code&wind_speed_unit=ms${dag}`));
-    W.forEach((w,i)=>{const u=reeks(J[i].hourly,3600).find(x=>x.at<=w.at&&w.at<x.at+3600);if(u)Object.assign(w,{ms:u.ms,van:u.van,stoot:u.stoot,mm:u.mm})});
+    p=W.map((w,i)=>({la:w.la,lo:w.lo,r:reeks(J[i].hourly,3600)}));
   }catch(e){
     fout='Reservebron MET Norway, zonder windstoten.';
-    try{for(const w of W){const r=await weerReserve(+w.la.toFixed(2),+w.lo.toFixed(2)),u=r.H.find(x=>x.at<=w.at&&w.at<x.at+3600);if(u)Object.assign(w,{ms:u.ms,van:u.van,mm:u.mm})}}catch{fout='De wind kon niet worden opgehaald. Maak het plan opnieuw als je internet hebt.'}
+    try{p=[];for(const w of W)p.push({la:w.la,lo:w.lo,r:(await weerReserve(+w.la.toFixed(2),+w.lo.toFixed(2))).H})}catch{p=[];fout='De wind kon niet worden opgehaald, dus er is zonder wind gerekend. Maak het plan opnieuw als je internet hebt.'}
   }
+  p=p.filter(x=>x.r.length);for(const x of p)x.at=x.r[0].at;
   if(W.some(w=>w.open))try{
     const J=rij(await haal(`https://marine-api.open-meteo.com/v1/marine?latitude=${la}&longitude=${lo}&hourly=wave_height${dag}`));
-    W.forEach((w,i)=>{const j=J[i],h=j?.hourly;if(!w.open||!h||kmTussen([j.latitude,j.longitude],[w.la,w.lo])>10)return;const k=h.time.findIndex(x=>x<=w.at&&w.at<x+3600);if(k>=0&&getal(h.wave_height[k]))w.golf=h.wave_height[k]});
+    p.forEach((x,i)=>{const j=J[i];if(j?.hourly&&kmTussen([j.latitude,j.longitude],[x.la,x.lo])<=10)x.g=Object.fromEntries(j.hourly.time.map((t,k)=>[t,j.hourly.wave_height[k]]))});
   }catch{}
-  if(!fout&&W.some(w=>!getal(w.ms)))fout=W.every(w=>!getal(w.ms))?'Voor dit tijdstip is geen windverwachting.':'Voor het laatste deel is geen windverwachting.';
+  return{p,fout};
+}
+// Weer op het moment dat je ergens bent.
+function routeWeer(R,ms,H){
+  const W=punten10(R,ms);let{fout}=H;
+  for(const w of W){
+    let b=null,m=1/0;for(const p of H.p){const d=kmTussen([p.la,p.lo],[w.la,w.lo]);if(d<m){m=d;b=p}}
+    const u=b?.r.find(x=>x.at<=w.at&&w.at<x.at+3600);if(u)Object.assign(w,{ms:u.ms,van:u.van,stoot:u.stoot,mm:u.mm});
+    const g=b?.g?.[Math.floor(w.at/3600)*3600];if(w.open&&getal(g))w.golf=g;
+  }
+  if(H.p.length&&W.some(w=>!getal(w.ms)))fout=(fout?fout+' ':'')+(W.every(w=>!getal(w.ms))?'Voor dit tijdstip is geen windverwachting. Gerekend zonder wind.':'Voor het laatste deel is geen windverwachting; daar is zonder wind gerekend.');
   return{W,fout};
 }
 const zeilhoek=(k,v)=>{const h=Math.abs((v-k+540)%360-180);return h<45?'tegenwind':h<70?'aan de wind':h<110?'halve wind':h<155?'ruime wind':'voor de wind'};
@@ -708,7 +773,8 @@ async function maakPlan(){
   const mis=(id,t)=>{zeg(t,true);$(id).focus()};
   if(!inv.s.at(-1).q.trim())return mis('stop'+(inv.s.length-1),'Vul een bestemming in.');
   if(inv.s.slice(1).some(s=>!s.q.trim()))return zeg('Vul elk tussenpunt in of haal het weg.',true);
-  if(!(boot.snel>0))return mis('snel','Vul je kruissnelheid in.');
+  if(!(boot.snel>0))return mis('snel','Vul je snelheid op de motor in.');
+  if(boot.strijk&&!(boot.laag>0))return mis('laag','Vul in hoe hoog je boot is met gestreken mast.');
   if(!d)return mis('vertrek','Vul een vertrektijd in.');
   knop.disabled=true;zeg('Vaarplan maken…');
   try{
@@ -724,7 +790,11 @@ async function maakPlan(){
     if(water&&!(boot.diep>0))return mis('diep','Vul je diepgang in.');
     const d0=d.slice(0,10),t0=minuten(d.slice(11,16)),zone=punten.some(p=>binnen(p.p))?'Europe/Amsterdam':Intl.DateTimeFormat().resolvedOptions().timeZone,ms=t=>naarMs(d0,t,zone);
     await new Promise(r=>setTimeout(r,20));
-    const R=bereken(punten,wijze,d0,t0),w=await routeWeer(R,ms);if(mij!==planBeurt)return;
+    await laadPlaatsen();if(water){maakNet();maakStad()}
+    // Eerst een route zonder wind, om te weten waar en wanneer je wind nodig hebt; daarna opnieuw met wind.
+    wind0=null;let R=bereken(punten,wijze,d0,t0);const H=await haalReeksen(R,ms);if(mij!==planBeurt)return;
+    if(H.p.length){wind0={p:H.p,ep:ms(0)/1000};R=bereken(punten,wijze,d0,t0);wind0=null}
+    const w=routeWeer(R,ms,H);
     P={v:1,op:Date.now(),d0,t0,zone,namen:punten.map(p=>p.naam),boot:{mast,marge,...boot},...R,vaarwegen:R.namen,W:w.W,wfout:w.fout};P.namen=punten.map(p=>p.naam);P.meld.unshift(...punten.map(p=>p.gok).filter(Boolean));P.ander=punten.map(p=>p.z?.ander||[]);P.zoek=inv.s.map(s=>s.q);
     bewaar('plan',P);zeg('');toonPlan();tekenPunten();$('planuit').scrollIntoView({block:'start'});
   }catch(e){if(mij===planBeurt)zeg(e.message,true)}
@@ -766,10 +836,10 @@ function toonPlan(){
   v.replaceChildren();v.hidden=!P;if(!P)return;
   const ms=t=>naarMs(P.d0,t,P.zone),tijd=t=>new Date(ms(t)).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit',timeZone:P.zone}),dg=t=>new Date(ms(t)).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',timeZone:P.zone}),dagNr=t=>Math.floor(t/1440);
   mk('h3',P.namen.join(' → '));
-  const stil=P.G.reduce((s,g)=>s+(g.blok?0:(g.wacht||0)+(g.duur||0)),0),F=mk('dl','');
-  for(const[a,b]of[['Vertrek',dg(P.t0)+', '+tijd(P.t0)],['Aankomst',(dagNr(P.t)>0?dg(P.t)+', ':'')+tijd(P.t)],['Afstand',`${n(P.km)} km (${n(P.km/1.852)} zeemijl)`],['Duur',duur(P.t-P.t0)+(stil>=1?`, waarvan ${duur(stil)} bij bruggen en sluizen`:'')],['Gerekend met',`${n(P.boot.snel)} knopen`+(P.vaarwegen.length?`, ${n(P.boot.mast)} m hoog, ${m2(+P.boot.diep)} diep`:'')]]){mk('dt',a,F);mk('dd',b,F)}
+  const TI=P.tijdIn,stil=P.G.reduce((s,g)=>s+(g.blok||g.s==='mast'?0:(g.wacht||0)+(g.duur||0)),0),F=mk('dl','');
+  for(const[a,b]of[['Vertrek',dg(P.t0)+', '+tijd(P.t0)],['Aankomst',(dagNr(P.t)>0?dg(P.t)+', ':'')+tijd(P.t)],['Afstand',`${n(P.km)} km (${n(P.km/1.852)} zeemijl)`],['Duur',duur(P.t-P.t0)+(stil>=1?`, waarvan ${duur(stil)} bij bruggen en sluizen`:'')],...(TI?[['Onderweg',[TI.zeil+TI.laveren>=1?`${duur(TI.zeil+TI.laveren)} onder zeil`+(TI.laveren>=1?` (waarvan ${duur(TI.laveren)} laveren)`:''):'',TI.motor>=1?duur(TI.motor)+' op de motor':'',TI.stad>=1?`${duur(TI.stad)} door bebouwing (${n(TI.stadkm)} km)`:''].filter(Boolean).join(', ')]]:[]),['Gerekend met',`${n(P.boot.snel)} knopen op de motor`+(P.boot.varen!=='motor'?`, ${n(+P.boot.zeil||P.boot.snel)} onder zeil`:'')+(P.vaarwegen.length?`, ${n(P.boot.mast)} m hoog, ${m2(+P.boot.diep)} diep`:'')]]){mk('dt',a,F);mk('dd',b,F)}
   const let_=[],tel=f=>P.G.filter(f).length,stuks=(a,e,m)=>`${a} ${a===1?e:m}`;
-  if(P.vast)let_.push(['Deze route kan niet met jouw boot of op dit tijdstip. Er is geen andere route gevonden. Hieronder zie je waar je vastloopt (✕).',1]);
+  if(P.vast)let_.push(['Deze route kan niet met jouw boot of op dit tijdstip. Er is geen andere route gevonden. Hieronder zie je waar je vastloopt (✕).'+(!P.boot.strijk&&P.G.some(g=>/te laag voor je mast/.test(g.blok||''))?' Kun je de mast strijken? Zet dan Mast strijken aan.':''),1]);
   const hard=Math.max(0,...P.W.filter(w=>getal(w.ms)).map(w=>G.filter(g=>Math.round(w.ms*10)/10>=g).length));if(hard>=6)let_.push([`Onderweg tot ${hard} Bft verwacht.`,1]);
   const nacht=P.G.filter(g=>g.wacht>=240);if(nacht.length)let_.push([`Je wacht lang bij ${nacht.map(g=>g.naam).join(', ')}. Vertrek op een ander tijdstip of overnacht onderweg.`]);
   const vz=tel(g=>g.a==='VERZ');if(vz)let_.push([`${stuks(vz,'brug of sluis','bruggen en sluizen')} alleen op verzoek: bel vooraf.`]);
@@ -787,19 +857,23 @@ function toonPlan(){
   for(const g of T){
     if(dagNr(g.t)!==dagNu){dagNu=dagNr(g.t);mk('li',dg(g.t),L,'dag')}
     if(g.w){const w=g.w,b=G.filter(x=>Math.round(w.ms*10)/10>=x).length;regel(g.t,'≈',`${b} Bft uit ${L8[Math.round(w.van/45)%8]}, ${kn(w.ms)} knopen`,[getal(w.stoot)?`stoten ${kn(w.stoot)} kn`:'',getal(w.koers)&&b?zeilhoek(w.koers,w.van):'',w.mm>=.1?`neerslag ${n(w.mm)} mm`:'',getal(w.golf)?`golven ${n(w.golf)} m`:''].filter(Boolean).join(' · '),'m-wind');continue}
-    const x=g.x||(g.blok?g.blok:[g.s==='twijfel'&&!g.duur?'hoogte onzeker':'',g.vrij,g.duur?(g.s==='sluis'?'schutten':'moet open'):'',g.wacht>=1?`wacht ${duur(g.wacht)}, open vanaf ${tijd(g.t+g.wacht)}`:'',AANB[g.a]&&g.a!=='RECR'?AANB[g.a]:'',g.onbekend?'bedientijden onbekend':'',getal(g.meld)&&g.meld>0?`${g.meld} uur vooraf aanmelden`:''].filter(Boolean).join(' · '));
-    const d=regel(g.t,{laag:'✕',ondiep:'✕',twijfel:'?',sluis:'S',open:'↕',stop:'•',recht:'↗'}[g.s],g.naam,x,'m-'+({ondiep:'laag',stop:'vast',recht:'vast'}[g.s]||g.s));
+    const x=g.s==='mast'?'duurt ongeveer '+duur(g.duur):g.x||(g.blok?g.blok:[g.s==='twijfel'&&!g.duur?'hoogte onzeker':'',g.vrij,g.duur?(g.s==='sluis'?'schutten':'moet open'):'',g.wacht>=1?`wacht ${duur(g.wacht)}, open vanaf ${tijd(g.t+g.wacht)}`:'',AANB[g.a]&&g.a!=='RECR'?AANB[g.a]:'',g.onbekend?'bedientijden onbekend':'',getal(g.meld)&&g.meld>0?`${g.meld} uur vooraf aanmelden`:''].filter(Boolean).join(' · '));
+    const d=regel(g.t,{mast:'⚑',laag:'✕',ondiep:'✕',twijfel:'?',sluis:'S',open:'↕',stop:'•',recht:'↗'}[g.s],g.naam,x,'m-'+({mast:'vast',ondiep:'laag',stop:'vast',recht:'vast'}[g.s]||g.s));
     const nr=(g.tel||'').split(/[,;\/]/)[0].replace(/[^\d+]/g,'');if(nr.length>=8&&!g.blok){const a=mk('a','Bel '+g.tel.split(/[,;\/]/)[0].trim(),d);a.href='tel:'+nr}
   }
   if(dagNr(P.t)!==dagNu)mk('li',dg(P.t),L,'dag');
   regel(P.t,'B','Aankomst '+P.namen.at(-1),'','m-vast');
   const past=tel(g=>g.s==='past');if(past)mk('p',`Onder ${stuks(past,'andere brug','andere bruggen')} op deze route pas je door.`);
   if(P.vaarwegen.length)mk('p','Vaarwegen: '+P.vaarwegen.join(', ')+'.');
-  mk('p',`Gemaakt op ${new Date(P.op).toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Hulpmiddel, geen navigatie. Stremmingen, drukte, stroming, getij en laveren tegen de wind in zijn niet meegerekend. Bij gewone bruggen telt de app 10 minuten wachten als de bron niets noemt, bij sluizen 20 minuten.`,v,'bron');
+  mk('p',`Gemaakt op ${new Date(P.op).toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Hulpmiddel, geen navigatie. De snelheid onder zeil is een schatting op basis van koers en windkracht, met vuistregels voor een gewoon jacht. In smal water en bij weinig wind gaat de motor aan; door bebouwing telt 6 km/u. Stremmingen, drukte, stroming en getij zijn niet meegerekend. Bij gewone bruggen telt de app 10 minuten wachten als de bron niets noemt, bij sluizen 20 minuten.`,v,'bron');
 }
 $('diep').value=boot.diep||'';$('snel').value=boot.snel||'';
 const snelTekst=()=>{$('snelkm').textContent=boot.snel>0?`${n(boot.snel*1.852)} km/u`:''};snelTekst();
-for(const k of['diep','snel'])$(k).addEventListener('input',()=>{boot[k]=Math.max(0,+$(k).value||0);bewaar('boot',boot);snelTekst()});
+const veldTonen=()=>{$('zeilvak').hidden=boot.varen==='motor';for(const e of document.querySelectorAll('.strijk'))e.hidden=!boot.strijk};
+$('zeil').value=boot.zeil||'';$('laag').value=boot.laag||'';$('min').value=boot.min??'';$('varen').value=['snel','motor'].includes(boot.varen)?boot.varen:'zeil';$('strijk').value=boot.strijk?'1':'';veldTonen();
+for(const k of['diep','snel','zeil','laag'])$(k).addEventListener('input',()=>{boot[k]=Math.max(0,+$(k).value||0);bewaar('boot',boot);snelTekst()});
+$('min').addEventListener('input',()=>{boot.min=$('min').value===''?undefined:Math.max(0,+$('min').value||0);bewaar('boot',boot)});
+$('varen').addEventListener('change',()=>{boot.varen=$('varen').value;bewaar('boot',boot);veldTonen()});$('strijk').addEventListener('change',()=>{boot.strijk=$('strijk').value?1:0;bewaar('boot',boot);veldTonen()});
 {const d=new Date(Math.ceil(Date.now()/9e5)*9e5);$('vertrek').value=d.toLocaleString('sv-SE').slice(0,16).replace(' ','T')}
 $('via').addEventListener('click',()=>{leesInvoer();inv.s.splice(-1,0,{q:'',m:'auto'});bewaar('invoer',inv);toonInvoer();$('stop'+(inv.s.length-2)).focus()});
 $('planform').addEventListener('submit',e=>{e.preventDefault();maakPlan()});
