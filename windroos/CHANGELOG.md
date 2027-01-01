@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.0 (2027-01-01)
+Kaart in- en uitzoomen met knoppen of twee vingers; de app onthoudt de stand en toont de breedte.
+
 ## 1.3.0 (2027-01-01)
 Je plek is zichtbaar als blauwe stip; windsnelheid op een glasplaatje dat de pijl ontwijkt; doorzichtige pijl; kaart verder ingezoomd.
 
