@@ -45,11 +45,15 @@ tr.hier{outline:2px solid var(--hot);outline-offset:-1px}tr.hier th,tr.hier td{f
 .kop button:focus-visible,#uur:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .kop button[disabled] svg{animation:draai 1s linear infinite}@keyframes draai{to{transform:rotate(360deg)}}
 #melding{min-height:24px;margin:0 0 12px;font-weight:700}#melding.fout{color:var(--hot)}
-.leeg{visibility:hidden}
+.leeg{display:none}
+#zoek{margin:0 0 24px}#zoek[hidden]{display:none}#zoek label{display:block;margin-bottom:4px}#zoek div{display:flex;gap:8px}
+#zoek input{flex:1;height:48px;padding:0 12px;font:inherit;border:1px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+#zoek button{flex:none;width:48px;height:48px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <div class="kop"><h1 id="plaats">Windroos</h1><button id="ververs" aria-label="Vernieuwen" title="Vernieuwen"><svg aria-hidden="true" width="24" height="24" viewBox="0 -960 960 960" fill="currentColor"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-110h80v280H520v-80h168q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q77 0 139-44t87-116h84q-28 106-114 173t-196 67Z"/></svg></button></div>
 <p id="melding" role="status">Locatie bepalen…</p>
+<form id="zoek" hidden><label for="plaatsnaam">Of kies een plaats</label><div><input id="plaatsnaam" type="search" autocomplete="off" maxlength="80"><button aria-label="Zoeken" title="Zoeken"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L20 20"/></svg></button></div></form>
 <section class="nu leeg" id="nu"><div class="l"><svg id="roos" viewBox="0 0 400 400" role="img" aria-label="Windroos: wind uit het zuidoosten, 4 Beaufort, 13 knopen"><circle cx="200" cy="200" r="160" fill="var(--sea)" stroke="var(--ink)" stroke-width="2"/><path d="M200.0 40.0L200.0 56.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M227.8 42.4L226.0 52.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M254.7 49.6L251.3 59.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M280.0 61.4L272.0 75.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M302.8 77.4L296.4 85.1" stroke="var(--ink)" stroke-width="1.5"/><path d="M322.6 97.2L314.9 103.6" stroke="var(--ink)" stroke-width="1.5"/><path d="M338.6 120.0L324.7 128.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M350.4 145.3L341.0 148.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M357.6 172.2L347.7 174.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M360.0 200.0L344.0 200.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M357.6 227.8L347.7 226.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M350.4 254.7L341.0 251.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M338.6 280.0L324.7 272.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M322.6 302.8L314.9 296.4" stroke="var(--ink)" stroke-width="1.5"/><path d="M302.8 322.6L296.4 314.9" stroke="var(--ink)" stroke-width="1.5"/><path d="M280.0 338.6L272.0 324.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M254.7 350.4L251.3 341.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M227.8 357.6L226.0 347.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M200.0 360.0L200.0 344.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M172.2 357.6L174.0 347.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M145.3 350.4L148.7 341.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M120.0 338.6L128.0 324.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M97.2 322.6L103.6 314.9" stroke="var(--ink)" stroke-width="1.5"/><path d="M77.4 302.8L85.1 296.4" stroke="var(--ink)" stroke-width="1.5"/><path d="M61.4 280.0L75.3 272.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M49.6 254.7L59.0 251.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M42.4 227.8L52.3 226.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M40.0 200.0L56.0 200.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M42.4 172.2L52.3 174.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M49.6 145.3L59.0 148.7" stroke="var(--ink)" stroke-width="1.5"/><path d="M61.4 120.0L75.3 128.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M77.4 97.2L85.1 103.6" stroke="var(--ink)" stroke-width="1.5"/><path d="M97.2 77.4L103.6 85.1" stroke="var(--ink)" stroke-width="1.5"/><path d="M120.0 61.4L128.0 75.3" stroke="var(--ink)" stroke-width="1.5"/><path d="M145.3 49.6L148.7 59.0" stroke="var(--ink)" stroke-width="1.5"/><path d="M172.2 42.4L174.0 52.3" stroke="var(--ink)" stroke-width="1.5"/><g opacity="0.75"><path d="M200 200L200.0 154.0L279.2 120.8Z" fill="var(--r1)"/><path d="M200 200L246.0 200.0L279.2 120.8Z" fill="var(--r2)"/></g><g opacity="0.75"><path d="M200 200L246.0 200.0L279.2 279.2Z" fill="var(--r1)"/><path d="M200 200L200.0 246.0L279.2 279.2Z" fill="var(--r2)"/></g><g opacity="0.75"><path d="M200 200L200.0 246.0L120.8 279.2Z" fill="var(--r1)"/><path d="M200 200L154.0 200.0L120.8 279.2Z" fill="var(--r2)"/></g><g opacity="0.75"><path d="M200 200L154.0 200.0L120.8 120.8Z" fill="var(--r1)"/><path d="M200 200L200.0 154.0L120.8 120.8Z" fill="var(--r2)"/></g><g opacity="1"><path d="M200 200L167.5 167.5L200.0 62.0Z" fill="var(--r1)"/><path d="M200 200L232.5 167.5L200.0 62.0Z" fill="var(--r2)"/></g><g opacity="1"><path d="M200 200L232.5 167.5L338.0 200.0Z" fill="var(--r1)"/><path d="M200 200L232.5 232.5L338.0 200.0Z" fill="var(--r2)"/></g><g opacity="1"><path d="M200 200L232.5 232.5L200.0 338.0Z" fill="var(--r1)"/><path d="M200 200L167.5 232.5L200.0 338.0Z" fill="var(--r2)"/></g><g opacity="1"><path d="M200 200L167.5 232.5L62.0 200.0Z" fill="var(--r1)"/><path d="M200 200L167.5 167.5L62.0 200.0Z" fill="var(--r2)"/></g><text x="200.0" y="27.0" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">N</text><text x="327.3" y="78.7" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">NO</text><text x="380.0" y="207.0" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">O</text><text x="327.3" y="333.3" text-anchor="middle" font-size="22" font-weight="800" fill="var(--hot)">ZO</text><text x="200.0" y="387.0" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">Z</text><text x="72.7" y="333.3" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">ZW</text><text x="20.0" y="207.0" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink)">W</text><text x="72.7" y="78.7" text-anchor="middle" font-size="16" font-weight="400" fill="var(--ink)">NW</text><g id="pijl" style="transform:rotate(135deg)" fill="var(--hot)"><path d="M193 46H207V122H193Z"/><path d="M178 112H222L200 142Z"/><path d="M193 262H207V340H193Z"/></g><circle cx="200" cy="200" r="66" fill="#7fd6c4"/><g fill="#0c2233" text-anchor="middle" font-weight="800"><text x="200" y="199" font-size="44" id="bft">4 Bft</text><text x="200" y="230" font-size="23" id="kn">13 knopen</text></g></svg>
 <div class="regen" id="regen" aria-hidden="true"></div>
 <label for="uur">Schuif door de komende 3 uur</label>
@@ -77,9 +81,9 @@ tr.hier{outline:2px solid var(--hot);outline-offset:-1px}tr.hier th,tr.hier td{f
 <p>m/s × 3,6<br>knopen × 1,852<br>mph × 1,609</p>
 <p>Beaufort geldt voor de gemiddelde wind over 10 minuten. Windstoten liggen hoger.</p>
 
-<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>. Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>. Je locatie gaat, afgerond op ongeveer 1 km, naar deze twee diensten. De app zelf heeft geen server. Versie 1.0.0</p>
+<p class="bron">Weermodelgegevens, geen meting ter plaatse: <a href="https://open-meteo.com/">Open-Meteo</a>. Plaatsnaam: <a href="https://www.bigdatacloud.com/">BigDataCloud</a>. Je locatie gaat, afgerond op ongeveer 1 km, naar deze twee diensten. De app zelf heeft geen server. Versie 1.0.1</p>
 </main><script>'use strict';
-const APP_VERSION='1.0.0';
+const APP_VERSION='1.0.1';
 const R=['noorden','noordnoordoosten','noordoosten','oostnoordoosten','oosten','oostzuidoosten','zuidoosten','zuidzuidoosten','zuiden','zuidzuidwesten','zuidwesten','westzuidwesten','westen','westnoordwesten','noordwesten','noordnoordwesten'];
 const G=[.3,1.6,3.4,5.5,8,10.8,13.9,17.2,20.8,24.5,28.5,32.7],L=['N','NO','O','ZO','Z','ZW','W','NW'];
 const WIND=['Windstil','Zwakke wind','Zwakke wind','Matige wind','Matige wind','Vrij krachtige wind','Krachtige wind','Harde wind','Stormachtige wind','Storm','Zware storm','Zeer zware storm','Orkaan'];
@@ -119,6 +123,11 @@ async function weer(la,lo){
 async function naam(la,lo){
   try{const j=await haal(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${lo}&localityLanguage=nl`);return j.locality||j.city||j.principalSubdivision||''}catch{return''}
 }
+async function zoekPlaats(q){
+  const j=await haal('https://geocoding-api.open-meteo.com/v1/search?count=1&language=nl&format=json&name='+encodeURIComponent(q)),p=j.results&&j.results[0];
+  if(!p)throw new Error('Plaats niet gevonden. Controleer de spelling.');
+  return{la:+p.latitude.toFixed(2),lo:+p.longitude.toFixed(2),naam:p.name+(p.country_code&&p.country_code!=='NL'?', '+(p.country||p.country_code):'')};
+}
 function samen(){
   const nat=D.U.filter(u=>u.mm>=.1),tot=D.U.slice(0,12).reduce((s,u)=>s+u.mm,0);
   if(!nat.length)return'De komende 3 uur blijft het droog.';
@@ -146,20 +155,24 @@ function teken(){
   $('uren').innerHTML=[0,4,8,12].map(i=>`<span>${klok(D.U[i].at)}</span>`).join('');
   $('samen').textContent=samen();$('nu').classList.remove('leeg');toon();
 }
-async function ververs(){
-  if(bezig)return;bezig=true;$('ververs').disabled=true;meld('Locatie bepalen…');
+async function ververs(zoek){
+  if(bezig)return;bezig=true;$('ververs').disabled=true;meld(zoek?'Plaats zoeken…':'Locatie bepalen…');
   try{
-    const[la,lo]=await plek();meld('Weer ophalen…');
+    let la,lo,vast='';
+    if(zoek){let z;try{z=await zoekPlaats(zoek)}catch(e){throw e.message.startsWith('Plaats')?e:new Error('Zoeken lukt nu niet. Controleer je internet en probeer het opnieuw.')}({la,lo}=z);vast=z.naam}
+    else{try{[la,lo]=await plek()}catch(e){$('zoek').hidden=false;throw e}$('zoek').hidden=true}
+    meld('Weer ophalen…');
     let w,p;
-    try{[w,p]=await Promise.all([weer(la,lo),naam(la,lo)])}catch{throw new Error('Het weer kon niet worden opgehaald. Controleer je internet en tik op vernieuwen.')}
+    try{[w,p]=await Promise.all([weer(la,lo),vast||naam(la,lo)])}catch{throw new Error('Het weer kon niet worden opgehaald. Controleer je internet en tik op vernieuwen.')}
     D={...w,naam:p};try{localStorage.setItem('windroos',JSON.stringify(D))}catch{}
-    $('uur').value=0;teken();meld('Bijgewerkt om '+klok(D.op)+' uur');
+    $('uur').value=0;teken();meld('Bijgewerkt om '+klok(D.op)+' uur'+(vast?' (gekozen plaats)':''));
   }catch(e){meld(e.message+(D?` Je ziet de gegevens van ${new Date(D.op*1000).toLocaleDateString('nl-NL',{timeZone:D.zone})}, ${klok(D.op)} uur.`:''),true)}
   finally{bezig=false;$('ververs').disabled=false}
 }
 try{const o=JSON.parse(localStorage.getItem('windroos'));if(o&&o.U&&o.U.length===13){D=o;teken()}}catch{D=null}
 $('uur').addEventListener('input',()=>D&&toon());
-$('ververs').addEventListener('click',ververs);
+$('ververs').addEventListener('click',()=>ververs());
+$('zoek').addEventListener('submit',e=>{e.preventDefault();const q=$('plaatsnaam').value.trim();if(q)ververs(q)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(!D||Date.now()/1000-D.op>300))ververs()});
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 ververs();
