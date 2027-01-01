@@ -9,6 +9,8 @@ Wind, neerslag en temperatuur op je huidige locatie, nu en 3, 12 of 24 uur vooru
 - **Plekken:** zoek een plaats en tik op de ster om die te bewaren. Bewaarde plekken staan alleen op je toestel.
 - **Zonder internet:** de laatst opgehaalde verwachting (2 dagen) blijft werken voor je locatie en voor bewaarde plekken die je eerder opende.
 - **Golven:** Open-Meteo Marine, zeemodel van 5 tot 8 km. Een indicatie, niet voor navigatie.
+- **Bruggen en sluizen:** Friesland, IJsselmeer, Markermeer en randmeren. Hoogtes boven het normale waterpeil, zonder schrikhoogte. Geen stremmingen, storingen of actuele waterstand. Staat het peil niet vast, dan geeft de app geen oordeel.
+- **Gegevensbestand:** `haal-vaarwegen.py` maakt elke maandag `vaarwegen.json` via `.github/workflows/windroos-vaarwegen.yml`. Niet met de hand wijzigen. Bij onvolledige gegevens blijft het oude bestand staan.
 - **Lawinegevaar:** alleen het niveau uit het officiële bericht (avalanche.report), voor Italië en Oostenrijk waar beschikbaar. Regiogrenzen: EAWS.
 - **Beperking:** modelgegevens, geen meting ter plaatse. In Nederland is wind per 15 minuten geinterpoleerd uit uurdata.
 - **Techniek:** een HTML-bestand, geen server, geen API-sleutel. Zie CHANGELOG.md.

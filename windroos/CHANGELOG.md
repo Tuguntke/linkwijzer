@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.6.0 (2027-01-01)
+Bruggen en sluizen (zeilen): op de kaart en in een lijst, met hoogte, bedientijden per datum, opmerkingen en telefoonnummer. Oordeel op basis van je masthoogte en marge. Werkt zonder internet. Gegevens worden wekelijks opgehaald door een GitHub-taak.
+
 ## 1.5.1 (2027-01-01)
 Melding noemt waarom de reservebron gebruikt wordt. Ontbreken windstoten per kwartier, dan telt de waarde van het uur.
 

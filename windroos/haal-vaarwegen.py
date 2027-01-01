@@ -76,15 +76,13 @@ def main():
     kolken = {}
     for c in alles(g, 'chamber'):
         kolken.setdefault(c.get('ParentId'), []).append(c)
-    sluizen, ruw = [], []
+    sluizen = []
     for s in alles(g, 'lock'):
         p = punt(s.get('Geometry'))
         if binnen(p) and s.get('Condition') in (None, 'CONSTRUCTED'):
             k = kolken.get(s['Id'], [])
-            if len(ruw) < 2:
-                ruw.append({'sluis': {a: v for a, v in s.items() if a != 'Geometry'}, 'kolk': [{a: v for a, v in c.items() if a != 'Geometry'} for c in k[:1]]})
             sluizen.append(kaal({'id': s['Id'], 'naam': s.get('Name'), 'x': p[0], 'y': p[1], 'plaats': s.get('City'), 'tijd': s.get('OperatingTimesId'), 'tel': s.get('PhoneNumber'),
-                                 'n': s.get('Note'), 'vak': s.get('FairwaySectionId'), 'kolk': [kaal({'l': c.get('Length'), 'b': c.get('Width')}) for c in k]}))
+                                 'n': s.get('Note'), 'vak': s.get('FairwaySectionId'), 'kolk': [kaal({'l': c.get('Length'), 'b': c.get('Width'), 'p': c.get('GateWidth')}) for c in k]}))
     nodig = {o['tijd'] for o in bruggen + sluizen if 'tijd' in o}
     tijden = {}
     for t in alles(g, 'operatingtimes'):
@@ -93,7 +91,7 @@ def main():
                                'feest': [kaal({'dag': h.get('Holiday'), 'plus': h.get('OffsetDays'), 'u': [kaal({'v': q.get('FromTime'), 't': q.get('ToTime'), 'a': q.get('Recommendation'), 'n': q.get('Note')}) for q in h.get('OperatingTimes') or []]}) for h in t.get('HolidaySchedules') or []],
                                **kaal({'uitz': t.get('ExceptionSchedules')})}
     nieuw = {'v': 1, 'opgehaald': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'bron': gen.get('PublicationDate'),
-             'gebied': [WEST, ZUID, OOST, NOORD], 'bruggen': bruggen, 'sluizen': sluizen, 'tijden': tijden, 'voorbeeld': ruw}
+             'gebied': [WEST, ZUID, OOST, NOORD], 'bruggen': bruggen, 'sluizen': sluizen, 'tijden': tijden}
     oud = json.loads(DOEL.read_text('utf-8')) if DOEL.exists() else {}
     for k, minimum in (('bruggen', 500), ('sluizen', 10), ('tijden', 100)):
         n = len(nieuw[k])
