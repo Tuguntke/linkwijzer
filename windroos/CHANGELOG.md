@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.10.1 (2027-01-01)
+Moet je lang wachten bij een brug of sluis, dan rekent het vaarplan uit of eerder vertrekken of de motor bijzetten helpt, en geeft het een tip.
+
 ## 1.10.0 (2027-01-01)
 Het vaarplan rekent met de wind: sneller met halve en ruime wind, langzamer tegen de wind in (laveren op ruim water, motor in smal water). Door bebouwing telt 6 km/u. Mast strijken kan, met eigen hoogte en tijd; de app kiest dan de snelste combinatie. Het plan toont hoe lang je zeilt, laveert, op de motor vaart en door bebouwing gaat.
 
