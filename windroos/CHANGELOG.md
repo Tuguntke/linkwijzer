@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.14.3 (2027-01-02)
+In de windroos staat nu voor welk tijdstip de wind geldt. "Nu" geeft bij 3, 12 en 24 uur dezelfde wind: die van het lopende kwartier.
+
 ## 1.14.2 (2027-01-01)
 De lijst Bruggen en sluizen is in te klappen. Tikken op een brug op de kaart opent de lijst bij die brug.
 
